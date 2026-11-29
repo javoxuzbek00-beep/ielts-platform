@@ -109,9 +109,28 @@ function addUsage(a, b) {
 // ==========================================
 // SUPABASE KESH (faqat server tomonida, service role kaliti bilan)
 // ==========================================
+// Kalitlarda hech qachon probel/qator bo'lmaydi — nusxalashda tushib qolganlarini olib tashlaymiz
+function cleanSecret(value) {
+  return String(value || '').replace(/\s+/g, '').replace(/^["']|["']$/g, '');
+}
+
+// Xato xabarlaridan maxfiy kalitlarni o'chirib tashlaydi (loglarga yoki foydalanuvchiga chiqmasin)
+function redact(message) {
+  let msg = String(message || '');
+  [process.env.SUPABASE_SERVICE_ROLE_KEY, process.env.GEMINI_API_KEY].forEach(raw => {
+    const k = cleanSecret(raw);
+    if (k && k.length > 8) msg = msg.split(k).join('[yashirin]');
+  });
+  return msg
+    .replace(/sb_(secret|publishable)_[A-Za-z0-9_\-\s]+/g, '[yashirin]')
+    .replace(/eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+/g, '[yashirin]')
+    .replace(/AIza[A-Za-z0-9_\-]{20,}/g, '[yashirin]')
+    .slice(0, 200);
+}
+
 function cacheConfig() {
   const url = String(process.env.SUPABASE_URL || '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '');
-  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().replace(/^["']|["']$/g, '');
+  const key = cleanSecret(process.env.SUPABASE_SERVICE_ROLE_KEY);
   return url && key ? { url, key } : null;
 }
 
@@ -152,7 +171,7 @@ async function cacheGet(keys) {
     const rows = await res.json();
     (Array.isArray(rows) ? rows : []).forEach(r => found.set(r.word_key, normalizeWord(r)));
   } catch (err) {
-    console.warn(JSON.stringify({ tag: 'cache_error', op: 'get', message: err.message }));
+    console.warn(JSON.stringify({ tag: 'cache_error', op: 'get', error: err.name, message: redact(err.message) }));
   }
   return found;
 }
@@ -174,7 +193,7 @@ async function cachePut(words, source) {
     });
     if (!res.ok) console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', status: res.status }));
   } catch (err) {
-    console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', message: err.message }));
+    console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', error: err.name, message: redact(err.message) }));
   }
 }
 
@@ -233,10 +252,10 @@ async function callGemini(apiKey, parts, mode) {
         lastError = data?.error?.message || `Model ${model} xatosi (${response.status})`;
       }
     } catch (err) {
-      lastError = err.message;
+      lastError = redact(err.message);
     }
   }
-  throw new Error(lastError || 'AI serveridan javob olinmadi');
+  throw new Error(redact(lastError) || 'AI serveridan javob olinmadi');
 }
 
 // ==========================================
@@ -357,7 +376,7 @@ export default async function handler(req, res) {
 
   const rawKey = process.env.GEMINI_API_KEY;
   if (!rawKey) return res.status(500).json({ error: 'Vercel sozlamalarida GEMINI_API_KEY topilmadi' });
-  const apiKey = rawKey.trim().replace(/^["']|["']$/g, '');
+  const apiKey = cleanSecret(rawKey);
 
   let body = req.body || {};
   if (typeof body === 'string') {
@@ -378,6 +397,6 @@ export default async function handler(req, res) {
     }
     return res.status(400).json({ error: "Noma'lum so'rov turi (mode: scan | enrich)" });
   } catch (error) {
-    return res.status(500).json({ error: error.message || 'Server xatosi' });
+    return res.status(500).json({ error: redact(error.message) || 'Server xatosi' });
   }
 }
