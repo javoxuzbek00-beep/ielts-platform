@@ -4,21 +4,27 @@
 // Eski klientlar uchun: body'da faqat { image } bo'lsa, avtomatik "scan" rejimi ishlaydi.
 //
 // TOKEN TEJASH:
-//   - AI endi "distractors" yozmaydi: o'yinlar noto'g'ri variantlarni boshqa so'zlarning
-//     ma'nolaridan o'zi oladi (chiquvchi tokenlar ~20–30% kam).
-//   - "Thinking" (ichki fikrlash) tokenlari past darajaga tushiriladi — ular chiquvchi token
-//     sifatida hisoblanadi. Model bu sozlamani qabul qilmasa, avtomatik ravishda usiz qayta so'raladi.
+//   - UMUMIY SO'Z BAZASI (Supabase kesh): AI bir marta to'ldirgan so'z barcha foydalanuvchilar
+//     uchun qayta ishlatiladi. Bazada bor so'z uchun AI umuman chaqirilmaydi.
+//     SUPABASE_URL va SUPABASE_SERVICE_ROLE_KEY o'rnatilmagan bo'lsa, kesh o'chiq va hammasi avvalgidek ishlaydi.
+//   - Kesh yoqilganda skanerlash ikki bosqichli: AI rasmdan faqat so'z + asl gapni oladi (arzon),
+//     ta'rif/tarjima esa keshdan yoki bitta kichik matnli so'rovdan keladi.
+//   - AI "distractors" yozmaydi; "thinking" tokenlari past darajada.
 //   - Har bir so'rovning token sarfi Vercel loglariga yoziladi va javobda "_usage" sifatida qaytadi.
 
 // 1-o'rinda: tezkor model, 2-o'rinda: zaxira
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 const MAX_ENRICH_WORDS = 25;
 
-// Qaysi model "thinkingConfig" ni qabul qilmasligini eslab qolamiz (keyingi so'rovlarda vaqt yo'qotmaslik uchun)
+// Qaysi model "thinkingConfig" ni qabul qilmasligini eslab qolamiz
 const noThinkingConfig = new Set();
 const THINKING_CONFIG = { thinkingLevel: 'low' };
 
-const SCAN_PROMPT = `Analyze this IELTS Reading passage page image.
+// ==========================================
+// PROMPTLAR
+// ==========================================
+// Kesh o'chiq bo'lganda: bitta so'rovda hammasi
+const SCAN_PROMPT_FULL = `Analyze this IELTS Reading passage page image.
 1. Create a concise TOPIC TITLE in CAPITAL LETTERS (e.g. "URBAN MIGRATION").
 2. Extract 10 to 14 essential B2/C1 academic words or collocations from the text.
 3. For each: word, British IPA, short English definition (max 12 words), natural Uzbek (Latin) translation, and the exact sentence from the text that contains it.
@@ -26,19 +32,45 @@ const SCAN_PROMPT = `Analyze this IELTS Reading passage page image.
 Return ONLY raw JSON:
 {"title":"TOPIC TITLE","words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something less severe","uz_meaning":"yumshatmoq","context_sentence":"Exact sentence from the text."}]}`;
 
+// Kesh yoqilganda: rasmdan faqat so'z va asl gap (chiquvchi tokenlar ~3 baravar kam)
+const SCAN_PROMPT_LIGHT = `Analyze this IELTS Reading passage page image.
+1. Create a concise TOPIC TITLE in CAPITAL LETTERS (e.g. "URBAN MIGRATION").
+2. Extract 10 to 14 essential B2/C1 academic words or collocations from the text, in their dictionary (base) form.
+3. For each give only the word and the exact sentence from the text that contains it.
+
+Return ONLY raw JSON:
+{"title":"TOPIC TITLE","words":[{"word":"mitigate","context_sentence":"Exact sentence from the text."}]}`;
+
+// Foydalanuvchining o'z tarjimasi AI'ga yuborilmaydi: umumiy bazaga faqat AI'ning
+// o'z natijasi yoziladi (bitta foydalanuvchi boshqalar uchun noto'g'ri tarjima kirita olmasin).
 function buildEnrichPrompt(words) {
   return `You are an IELTS vocabulary teacher for Uzbek-speaking B1-B2 learners.
-For EACH input item return learning data. Rules:
+For EACH input word return learning data. Rules:
 - "word": EXACTLY as given, same order.
 - "phonetic": British IPA between slashes.
-- "en_meaning": short learner-dictionary definition, max 12 words.
-- "uz_meaning": natural Uzbek (Latin script). If input "meaning" is Uzbek, keep it (fix spelling only); if English, translate it.
+- "en_meaning": short learner-dictionary definition of its most common academic/IELTS meaning, max 12 words.
+- "uz_meaning": natural Uzbek (Latin script) translation of that meaning.
 - "context_sentence": one natural IELTS-style sentence (10-18 words) containing the word EXACTLY as given.
 
 Input: ${JSON.stringify(words)}
 
 Return ONLY raw JSON:
 {"words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something bad less severe","uz_meaning":"yumshatmoq","context_sentence":"Governments must act to mitigate the effects of climate change."}]}`;
+}
+
+// ==========================================
+// YORDAMCHILAR
+// ==========================================
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+function normalizeWord(w) {
+  return {
+    word: str(w?.word, 80),
+    phonetic: str(w?.phonetic, 80),
+    en_meaning: str(w?.en_meaning, 300),
+    uz_meaning: str(w?.uz_meaning, 200),
+    context_sentence: str(w?.context_sentence, 400)
+  };
 }
 
 function parseJsonLoose(rawText) {
@@ -53,6 +85,100 @@ function parseJsonLoose(rawText) {
   return null;
 }
 
+// Kesh kaliti: kichik harf, bitta probel, to'g'ri apostrof
+function wordKey(word) {
+  return String(word || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
+}
+// Faqat oddiy inglizcha so'z/iboralar keshga yoziladi (g'alati matnlar bazani buzmasin)
+function isCacheable(key) {
+  return /^[a-z](?:[a-z' -]{0,58}[a-z])?$/.test(key);
+}
+
+function addUsage(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return {
+    model: b.model || a.model,
+    input: a.input + b.input,
+    output: a.output + b.output,
+    thinking: a.thinking + b.thinking,
+    total: a.total + b.total
+  };
+}
+
+// ==========================================
+// SUPABASE KESH (faqat server tomonida, service role kaliti bilan)
+// ==========================================
+function cacheConfig() {
+  const url = String(process.env.SUPABASE_URL || '').trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '');
+  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim().replace(/^["']|["']$/g, '');
+  return url && key ? { url, key } : null;
+}
+
+async function sbFetch(cfg, path, opts = {}, timeoutMs = 3500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(`${cfg.url}/rest/v1/${path}`, {
+      ...opts,
+      signal: controller.signal,
+      headers: {
+        apikey: cfg.key,
+        Authorization: `Bearer ${cfg.key}`,
+        'Content-Type': 'application/json',
+        ...(opts.headers || {})
+      }
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Bazadan so'zlarni o'qish. Xato bo'lsa — bo'sh natija (sayt baribir ishlaydi, faqat AI chaqiriladi)
+async function cacheGet(keys) {
+  const cfg = cacheConfig();
+  const found = new Map();
+  if (!cfg || !keys.length) return found;
+  try {
+    const list = keys.map(k => `"${k.replace(/"/g, '')}"`).join(',');
+    const res = await sbFetch(cfg,
+      `word_cache?select=word_key,word,phonetic,en_meaning,uz_meaning,context_sentence&word_key=in.(${encodeURIComponent(list)})`);
+    if (!res.ok) {
+      console.warn(JSON.stringify({ tag: 'cache_error', op: 'get', status: res.status }));
+      return found;
+    }
+    const rows = await res.json();
+    (Array.isArray(rows) ? rows : []).forEach(r => found.set(r.word_key, normalizeWord(r)));
+  } catch (err) {
+    console.warn(JSON.stringify({ tag: 'cache_error', op: 'get', message: err.message }));
+  }
+  return found;
+}
+
+// Yangi so'zlarni bazaga yozish (mavjudlari o'zgartirilmaydi)
+async function cachePut(words, source) {
+  const cfg = cacheConfig();
+  if (!cfg) return;
+  const seen = new Set();
+  const rows = words
+    .map(w => ({ ...normalizeWord(w), word_key: wordKey(w.word), source }))
+    .filter(r => isCacheable(r.word_key) && r.en_meaning && r.uz_meaning && !seen.has(r.word_key) && seen.add(r.word_key));
+  if (!rows.length) return;
+  try {
+    const res = await sbFetch(cfg, 'word_cache?on_conflict=word_key', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify(rows)
+    });
+    if (!res.ok) console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', status: res.status }));
+  } catch (err) {
+    console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', message: err.message }));
+  }
+}
+
+// ==========================================
+// GEMINI
+// ==========================================
 function readUsage(data) {
   const u = data?.usageMetadata || {};
   return {
@@ -79,7 +205,7 @@ async function requestModel(apiKey, model, parts, useThinking) {
   return { response, data };
 }
 
-// Gemini'ga so'rov: modellarni navbat bilan sinaydi, birinchi muvaffaqiyatli JSON'ni qaytaradi
+// Modellarni navbat bilan sinaydi, birinchi muvaffaqiyatli JSON'ni qaytaradi
 async function callGemini(apiKey, parts, mode) {
   let lastError = null;
   for (const model of MODELS) {
@@ -97,7 +223,6 @@ async function callGemini(apiKey, parts, mode) {
       const rawText = data?.candidates?.[0]?.content?.parts?.find(p => typeof p.text === 'string' && !p.thought)?.text;
       if (response.ok && rawText) {
         const usage = readUsage(data);
-        // Vercel → Logs bo'limida ko'rinadi: qaysi rejim qancha token sarflayotgani
         console.log(JSON.stringify({ tag: 'ai_usage', mode, model, thinkingLow: useThinking, ...usage }));
         const parsed = parseJsonLoose(rawText);
         if (parsed) return { parsed, usage: { model, ...usage } };
@@ -105,7 +230,6 @@ async function callGemini(apiKey, parts, mode) {
       } else {
         lastError = data?.error?.message || `Model ${model} xatosi (${response.status})`;
       }
-      // Model band bo'lsa — kutmasdan zaxiradagisiga o'tamiz
     } catch (err) {
       lastError = err.message;
     }
@@ -113,18 +237,48 @@ async function callGemini(apiKey, parts, mode) {
   throw new Error(lastError || 'AI serveridan javob olinmadi');
 }
 
-const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+// ==========================================
+// SO'ZLARNI TO'LDIRISH: avval kesh, keyin faqat yetishmaganlari uchun AI
+// ==========================================
+async function enrichWithCache(apiKey, words, mode) {
+  const items = words.map(w => str(w, 60)).filter(Boolean);
+  const keys = [...new Set(items.map(wordKey).filter(isCacheable))];
+  const cached = await cacheGet(keys);
 
-function normalizeWord(w) {
-  return {
-    word: str(w?.word, 80),
-    phonetic: str(w?.phonetic, 80),
-    en_meaning: str(w?.en_meaning, 300),
-    uz_meaning: str(w?.uz_meaning, 200),
-    context_sentence: str(w?.context_sentence, 400)
-  };
+  const missing = items.filter(w => !cached.has(wordKey(w)));
+  const fresh = new Map();
+  let usage = null;
+
+  if (missing.length) {
+    const r = await callGemini(apiKey, [{ text: buildEnrichPrompt(missing) }], mode);
+    usage = r.usage;
+    const list = (Array.isArray(r.parsed) ? r.parsed : r.parsed?.words) || [];
+    const normalized = list.map(normalizeWord).filter(w => w.word);
+    const byKey = new Map(normalized.map(w => [wordKey(w.word), w]));
+    // AI so'z yozilishini o'zgartirgan bo'lsa — tartib bo'yicha moslaymiz
+    missing.forEach((w, i) => {
+      const hit = byKey.get(wordKey(w)) || (normalized.length === missing.length ? normalized[i] : null);
+      if (hit) fresh.set(wordKey(w), { ...hit, word: w });
+    });
+    await cachePut([...fresh.values()], mode);
+  }
+
+  const out = items
+    .map(w => {
+      const k = wordKey(w);
+      const hit = cached.get(k) || fresh.get(k);
+      return hit ? { ...hit, word: w } : null;
+    })
+    .filter(Boolean);
+
+  const cache = { enabled: !!cacheConfig(), hits: items.filter(w => cached.has(wordKey(w))).length, misses: missing.length };
+  console.log(JSON.stringify({ tag: 'cache_stats', mode, ...cache }));
+  return { words: out, usage, cache };
 }
 
+// ==========================================
+// REJIMLAR
+// ==========================================
 async function handleScan(apiKey, image, res) {
   let cleanBase64 = image;
   let mimeType = 'image/jpeg';
@@ -133,18 +287,46 @@ async function handleScan(apiKey, image, res) {
     mimeType = parts[0].replace('data:', '') || 'image/jpeg';
     cleanBase64 = parts[1];
   }
+  const imagePart = { inlineData: { mimeType, data: cleanBase64 } };
 
-  const { parsed, usage } = await callGemini(apiKey, [
-    { text: SCAN_PROMPT },
-    { inlineData: { mimeType, data: cleanBase64 } }
-  ], 'scan');
+  // Kesh o'chiq: avvalgidek bitta to'liq so'rov
+  if (!cacheConfig()) {
+    const { parsed, usage } = await callGemini(apiKey, [{ text: SCAN_PROMPT_FULL }, imagePart], 'scan');
+    const list = Array.isArray(parsed) ? parsed : parsed?.words;
+    if (!Array.isArray(list)) throw new Error("AI javobi kutilgan formatda emas");
+    return res.status(200).json({
+      title: str(parsed?.title, 80) || 'IELTS READING PASSAGE',
+      words: list.map(normalizeWord).filter(w => w.word),
+      _usage: usage,
+      _cache: { enabled: false, hits: 0, misses: 0 }
+    });
+  }
 
-  const list = Array.isArray(parsed) ? parsed : parsed?.words;
-  if (!Array.isArray(list)) throw new Error("AI javobi kutilgan formatda emas");
+  // Kesh yoqilgan: 1) rasmdan faqat so'z + asl gap  2) ta'rif/tarjima keshdan yoki kichik so'rovdan
+  const scan = await callGemini(apiKey, [{ text: SCAN_PROMPT_LIGHT }, imagePart], 'scan');
+  const list = (Array.isArray(scan.parsed) ? scan.parsed : scan.parsed?.words) || [];
+  const extracted = list
+    .map(w => ({ word: str(w?.word, 60), context_sentence: str(w?.context_sentence, 400) }))
+    .filter(w => w.word)
+    .slice(0, 16);
+  if (!extracted.length) throw new Error("Rasmdan so'z topilmadi");
+
+  const enriched = await enrichWithCache(apiKey, extracted.map(w => w.word), 'scan-enrich');
+  const byKey = new Map(enriched.words.map(w => [wordKey(w.word), w]));
+  const words = extracted
+    .map(e => {
+      const info = byKey.get(wordKey(e.word));
+      if (!info) return null;
+      // Misol gap — kitobdagi asl gap (kontekst eng to'g'ri shunda)
+      return { ...info, word: e.word, context_sentence: e.context_sentence || info.context_sentence };
+    })
+    .filter(Boolean);
+
   return res.status(200).json({
-    title: str(parsed?.title, 80) || 'IELTS READING PASSAGE',
-    words: list.map(normalizeWord).filter(w => w.word),
-    _usage: usage
+    title: str(scan.parsed?.title, 80) || 'IELTS READING PASSAGE',
+    words,
+    _usage: addUsage(scan.usage, enriched.usage),
+    _cache: enriched.cache
   });
 }
 
@@ -155,17 +337,12 @@ async function handleEnrich(apiKey, words, res) {
   if (words.length > MAX_ENRICH_WORDS) {
     return res.status(400).json({ error: `Bir so'rovda ko'pi bilan ${MAX_ENRICH_WORDS} ta so'z yuborish mumkin` });
   }
-
-  const input = words
-    .map(w => ({ word: str(w?.word, 60), meaning: str(w?.meaning, 120) }))
-    .filter(w => w.word);
+  // Eski klientlar { word, meaning } yuboradi — faqat "word" olinadi
+  const input = words.map(w => (typeof w === 'string' ? w : w?.word)).map(w => str(w, 60)).filter(Boolean);
   if (!input.length) return res.status(400).json({ error: "Yaroqli so'z topilmadi" });
 
-  const { parsed, usage } = await callGemini(apiKey, [{ text: buildEnrichPrompt(input) }], 'enrich');
-  const list = Array.isArray(parsed) ? parsed : parsed?.words;
-  if (!Array.isArray(list)) throw new Error("AI javobi kutilgan formatda emas");
-
-  return res.status(200).json({ words: list.map(normalizeWord).filter(w => w.word), _usage: usage });
+  const result = await enrichWithCache(apiKey, input, 'enrich');
+  return res.status(200).json({ words: result.words, _usage: result.usage, _cache: result.cache });
 }
 
 export default async function handler(req, res) {

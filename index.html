@@ -2533,7 +2533,7 @@
 
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || 'Server xatosi');
-          if (data && data._usage) console.info('[AI tokenlar] scan', data._usage);
+          if (data && (data._usage || data._cache)) console.info('[AI tokenlar] scan', data._usage, data._cache || '');
 
           let wordsList = [];
           let deckTitle = "YANGI READING TO'PLAM";
@@ -2833,7 +2833,7 @@
         let data = null;
         try { data = await response.json(); } catch (_) { /* HTML xato sahifasi */ }
         if (!response.ok) throw new Error(data?.error || `Server xatosi (${response.status})`);
-        if (data && data._usage) console.info('[AI tokenlar]', body.mode || 'scan', data._usage);
+        if (data && (data._usage || data._cache)) console.info('[AI tokenlar]', body.mode || 'scan', data._usage || "AI chaqirilmadi (hammasi keshdan)", data._cache || '');
         return data || {};
       } catch (err) {
         if (err.name === 'AbortError') throw new Error("AI javobi juda uzoq kechikdi");
@@ -3591,7 +3591,8 @@
         if (!r) return;
         if (r.phonetic) w.phonetic = String(r.phonetic);
         if (r.en_meaning) w.en_meaning = String(r.en_meaning);
-        if (r.uz_meaning) w.uz_meaning = String(r.uz_meaning);
+        // Foydalanuvchi (ustoz) o'zi yozgan tarjima ustun turadi
+        if (r.uz_meaning && !w.userMeaning) w.uz_meaning = String(r.uz_meaning);
         if (r.context_sentence) w.context_sentence = String(r.context_sentence);
         if (Array.isArray(r.distractors) && r.distractors.length) w.distractors = r.distractors.slice(0, 3).map(String);
         if (w.en_meaning && w.context_sentence) delete w.needsAI;
@@ -3612,7 +3613,8 @@
           try {
             const data = await postAI({
               mode: 'enrich',
-              words: chunk.map(w => ({ word: w.word, meaning: w.uz_meaning || '' }))
+              // Faqat so'zning o'zi yuboriladi: shaxsiy tarjima umumiy bazaga tushmasin
+              words: chunk.map(w => ({ word: w.word }))
             });
             mergeEnriched(chunk, data.words);
           } catch (err) {
@@ -3717,6 +3719,7 @@
           phonetic: '',
           en_meaning: '',
           uz_meaning: e.meaning,
+          userMeaning: !!e.meaning,
           context_sentence: '',
           distractors: [],
           needsAI: true
