@@ -124,7 +124,9 @@ async function sbFetch(cfg, path, opts = {}, timeoutMs = 3500) {
       signal: controller.signal,
       headers: {
         apikey: cfg.key,
-        Authorization: `Bearer ${cfg.key}`,
+        // Eski "service_role" kaliti JWT (eyJ...) — Authorization'da ham yuboriladi.
+        // Yangi "sb_secret_..." kaliti JWT emas — faqat apikey sarlavhasi yetarli.
+        ...(cfg.key.startsWith('eyJ') ? { Authorization: `Bearer ${cfg.key}` } : {}),
         'Content-Type': 'application/json',
         ...(opts.headers || {})
       }
