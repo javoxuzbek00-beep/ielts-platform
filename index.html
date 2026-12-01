@@ -306,7 +306,7 @@
         <span class="nav-ic"><i class="fa-solid fa-rotate"></i></span>
         <span class="min-w-0">
           <span class="block font-black text-sm text-white">Takrorlash</span>
-          <span class="block text-[11px] text-slate-400 truncate">Kuniga 5–10 daqiqa</span>
+          <span class="block text-[11px] text-slate-400 truncate">Test orqali eslash</span>
         </span>
         <span class="review-badge hidden absolute -top-2 -right-2 min-w-[24px] h-6 px-1.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[11px] font-black items-center justify-center tab-badge-pulse border-2 border-slate-950">0</span>
       </button>
@@ -460,7 +460,16 @@
           <div class="relative min-w-0">
             <span class="text-[10px] uppercase font-black tracking-widest text-blue-400">Hozir qaysi to'plam bilan o'ynaysiz?</span>
             <h2 id="active-deck-title" class="text-lg md:text-2xl font-black text-white tracking-wide mt-0.5 truncate">WEANING & INFANT DIET</h2>
-            <span id="active-deck-count" class="inline-block mt-2 px-3 py-1 bg-blue-500/20 text-blue-300 font-black text-xs rounded-xl border border-blue-500/30">12 ta so'z mavjud</span>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span id="active-deck-count" class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 font-black text-xs rounded-xl border border-blue-500/30">12 ta so'z mavjud</span>
+              <label class="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-0.5 bg-amber-500/15 border border-amber-500/30 rounded-xl" title="To'plam darajasi o'yinlar (ayniqsa Fill the Gap) qiyinligini belgilaydi">
+                <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Daraja</span>
+                <select id="deck-level" onchange="changeDeckLevel(this.value)" class="bg-transparent [color-scheme:dark] text-amber-200 font-black text-xs py-0.5 focus:outline-none cursor-pointer">
+                  <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+                  <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div class="relative flex items-center gap-2 w-full md:w-auto">
             <div class="flex-1 min-w-0 md:flex-none flex items-center gap-2 bg-slate-950/80 border border-slate-700 rounded-2xl pl-3.5 pr-1.5 py-1.5">
@@ -489,7 +498,7 @@
           </div>
           <div id="scope-switch" class="grid grid-cols-3 gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-2xl w-full sm:w-auto">
             <button data-scope="today" onclick="setGameScope('today')" class="scope-btn">🎯 Bugungi <span class="scope-count" data-count-for="today">0</span></button>
-            <button data-scope="weak" onclick="setGameScope('weak')" class="scope-btn">🔴 Qiyin <span class="scope-count" data-count-for="weak">0</span></button>
+            <button data-scope="weak" onclick="setGameScope('weak')" class="scope-btn">❗ Xatolar <span class="scope-count" data-count-for="weak">0</span></button>
             <button data-scope="all" onclick="setGameScope('all')" class="scope-btn">📚 Hammasi <span class="scope-count" data-count-for="all">0</span></button>
           </div>
         </div>
@@ -584,7 +593,7 @@
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-white">Haftalik ro'yxatni qo'shing</h2>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Ustoz bergan 60+ so'zni shu yerga joylang. Sayt ularni <b class="text-orange-300">kuniga bo'laklarga</b> bo'lib, takrorlashni o'zi rejalashtiradi. Ta'rif, misol gap va tarjimani AI to'ldiradi.
+              Ustoz bergan so'zlarni shu yerga joylang — <b class="text-orange-300">xohlagancha</b>. Ta'rif, misol gap va tarjimani AI to'ldiradi. Keyin so'zlarni 7 ta o'yinda 10 tadan yodlaysiz, takrorlashni esa sayt o'zi rejalashtiradi.
             </p>
           </div>
 
@@ -594,10 +603,14 @@
               <input id="import-title" type="text" maxlength="60" placeholder="Masalan: 12-HAFTA RO'YXATI" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-orange-400 placeholder:text-slate-600">
             </label>
             <label class="block">
-              <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">Kuniga</span>
-              <select id="import-per-day" onchange="updateImportPreview()" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-orange-300 focus:outline-none focus:border-orange-400 cursor-pointer">
-                <option value="5">5 ta so'z</option>
-                <option value="10" selected>10 ta so'z</option>
+              <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">Lug'at darajasi</span>
+              <select id="import-level" onchange="updateImportPreview()" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-orange-300 focus:outline-none focus:border-orange-400 cursor-pointer">
+                <option value="A1">A1 · Boshlang'ich</option>
+                <option value="A2">A2 · Elementar</option>
+                <option value="B1">B1 · O'rta</option>
+                <option value="B2" selected>B2 · O'rtadan yuqori</option>
+                <option value="C1">C1 · Yuqori</option>
+                <option value="C2">C2 · Professional</option>
               </select>
             </label>
           </div>
@@ -836,12 +849,8 @@
     // ==========================================
     // SPACED REPETITION (SM-2) DVIGATELI
     // ==========================================
+    // Kunlik limitlar yo'q: foydalanuvchi xohlagancha so'z qo'shishi, yodlashi va takrorlashi mumkin.
     const SRS_CONFIG = {
-      DAILY_REVIEW_LIMIT: 30,   // kuniga max takrorlash
-      DAILY_NEW_LIMIT: 10,      // kuniga max yangi so'z
-      BACKLOG_BLOCK: 30,        // navbatda shuncha takrorlash bo'lsa yangi so'z berilmaydi
-      RESCUE_LIMIT: 20,         // qutqarish rejimida max takrorlash
-      RESCUE_AFTER_DAYS: 3,     // necha kun kirmasa qutqarish rejimi yoqiladi
       MASTERED_INTERVAL: 90,    // shu intervaldan keyin so'z o'zlashtirilgan hisoblanadi
       DEFAULT_EASE: 2.5,
       MIN_EASE: 1.3
@@ -1164,16 +1173,17 @@
     // O'YIN DVIGATELI (7 ta o'yin + Yodlash yo'li)
     // ==========================================
     const GAMES = [
-      { id: 'flashcards',       title: 'Flashcards',       short: 'Tanishish',  icon: 'fa-regular fa-clone',      accent: '59 130 246',  grad: 'from-blue-500 to-indigo-500',     shadow: '#1e3a8a', desc: "So'z, talaffuz, ta'rif va misol. Kartani aylantiring va o'zingizni tekshiring.", min: 1 },
+      { id: 'flashcards',       title: 'Flashcards',       short: 'Tanishish',  icon: 'fa-regular fa-clone',      accent: '59 130 246',  grad: 'from-blue-500 to-indigo-500',     shadow: '#1e3a8a', desc: "So'z, talaffuz, ta'rif va misol gap. Kartani aylantirib, so'z bilan bemalol tanishing.", min: 1 },
       { id: 'matching',         title: 'Matching Pairs',   short: 'Juftlash',   icon: 'fa-solid fa-puzzle-piece', accent: '20 184 166',  grad: 'from-teal-500 to-emerald-500',    shadow: '#134e4a', desc: "So'zni ma'nosi bilan juftlang. Xatosiz ketma-ketlik combo beradi.", min: 2 },
-      { id: 'multiple-choice',  title: 'Multiple Choice',  short: 'Test',       icon: 'fa-solid fa-square-check', accent: '16 185 129',  grad: 'from-emerald-500 to-green-500',   shadow: '#064e3b', desc: "4 ta variantdan to'g'ri ma'noni toping. Xato bo'lsa, to'g'risi darhol ko'rsatiladi.", min: 2 },
-      { id: 'fill-gap',         title: 'Fill The Gap',     short: 'Kontekst',   icon: 'fa-solid fa-pen-nib',      accent: '245 158 11',  grad: 'from-amber-500 to-orange-500',    shadow: '#78350f', desc: "Gapdagi bo'sh joyga mos so'zni yozing. Harf yordami bor.", min: 1 },
-      { id: 'typing-race',      title: 'Typing Race',      short: 'Yozish',     icon: 'fa-solid fa-keyboard',     accent: '99 102 241',  grad: 'from-indigo-500 to-violet-500',   shadow: '#312e81', desc: "Ma'nosiga qarab so'zni harfma-harf yozing. Imlo mustahkamlanadi.", min: 1 },
+      { id: 'multiple-choice',  title: 'Multiple Choice',  short: 'Test',       icon: 'fa-solid fa-square-check', accent: '16 185 129',  grad: 'from-emerald-500 to-green-500',   shadow: '#064e3b', desc: "4 ta variantdan to'g'ri ma'noni toping. Xato qilsangiz — yana bitta imkoniyat.", min: 2 },
+      { id: 'fill-gap',         title: 'Fill The Gap',     short: 'Kontekst',   icon: 'fa-solid fa-pen-nib',      accent: '245 158 11',  grad: 'from-amber-500 to-orange-500',    shadow: '#78350f', desc: "IELTS uslubidagi matnni to'ldiring. Qiyinligi to'plam darajasiga (A1–C2) moslashadi.", min: 1 },
+      { id: 'typing-race',      title: 'Typing Race',      short: 'Yozish',     icon: 'fa-solid fa-keyboard',     accent: '99 102 241',  grad: 'from-indigo-500 to-violet-500',   shadow: '#312e81', desc: "Ma'nosiga qarab so'zni yozing. Yordam — faqat bosh harf.", min: 1 },
       { id: 'sentence-builder', title: 'Sentence Builder', short: 'Gap tuzish', icon: 'fa-solid fa-cubes-stacked',accent: '217 70 239',  grad: 'from-fuchsia-500 to-pink-500',    shadow: '#701a75', desc: "Bo'laklardan gapni to'g'ri tartibda yig'ing. So'z kontekstda o'rganiladi.", min: 1 },
-      { id: 'word-rush',        title: 'Word Rush',        short: 'Tezlik',     icon: 'fa-solid fa-bolt',         accent: '244 63 94',   grad: 'from-rose-500 to-red-500',        shadow: '#881337', desc: "60 soniya: tarjima to'g'rimi yoki xato? To'g'ri +2s, xato −3s.", min: 2 }
+      { id: 'word-rush',        title: 'Word Rush',        short: 'Tezlik',     icon: 'fa-solid fa-bolt',         accent: '244 63 94',   grad: 'from-rose-500 to-red-500',        shadow: '#881337', desc: "60 soniyalik poyga: juftlik to'g'rimi yoki xato? Ketma-ket to'g'ri javoblar ballni ko'paytiradi.", min: 2 }
     ];
     const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
     const LEARN_STEPS = GAMES.map(g => g.id); // yodlash yo'li tartibi: osondan qiyinga
+    const LEARN_BATCH = 10;                    // bitta yodlash yo'lidagi so'zlar soni
 
     let currentGame = '';
     let gameSessionWords = [];
@@ -1185,6 +1195,20 @@
     let gameLocked = false;
     let gameScope = (stats.prefs && stats.prefs.gameScope) || 'today';
     let learnSession = null;
+    let gameMisses = new Map(); // shu o'yinda xato qilingan so'zlar (qayta yodlash tavsiyasi uchun)
+
+    // ---------- Darajalar (CEFR) ----------
+    const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const LEVEL_NAMES = { A1: "Boshlang'ich", A2: 'Elementar', B1: "O'rta", B2: "O'rtadan yuqori", C1: 'Yuqori', C2: 'Professional' };
+    function deckLevel(deck) {
+      if (deck && LEVELS.includes(deck.level)) return deck.level;
+      return deck && deck.source === 'scan' ? 'C1' : 'B2';
+    }
+    function levelRank(level) { return Math.max(0, LEVELS.indexOf(level)); }
+    function activeLevel() {
+      const deck = learnSession ? (decks.find(d => d.id === learnSession.deckId) || getActiveDeck()) : getActiveDeck();
+      return deckLevel(deck);
+    }
 
     // ---------- Yordamchilar ----------
     function shuffle(arr) {
@@ -1217,11 +1241,30 @@
       }
     }
 
+    // So'z bo'yicha natijani yozib boradi: xatolar "Xatolar" doirasi va qayta yodlash tavsiyasi uchun
+    function noteWord(w, ok) {
+      if (!w) return;
+      if (ok) {
+        if (w.missCount) {
+          w.missCount = Math.max(0, w.missCount - 1);
+          if (!w.missCount) delete w.lastMiss;
+        }
+        return;
+      }
+      w.missCount = (w.missCount || 0) + 1;
+      w.lastMiss = Date.now();
+      gameMisses.set(w.id, w);
+      if (learnSession) {
+        learnSession.errors = learnSession.errors || {};
+        learnSession.errors[w.id] = (learnSession.errors[w.id] || 0) + 1;
+      }
+    }
+
     const GAME_REQUIRES = {
       'flashcards': hasMeaning,
       'matching': hasMeaning,
       'multiple-choice': hasMeaning,
-      'fill-gap': w => hasMeaning(w) && !!(findWordInSentence(w.context_sentence, w.word) || w.en_meaning),
+      'fill-gap': w => hasMeaning(w) && !!findWordInSentence(w.context_sentence, w.word),
       'typing-race': hasMeaning,
       'sentence-builder': w => { const n = sentenceTokens(w.context_sentence).length; return !!w.word && n >= 3 && n <= 18; },
       'word-rush': hasMeaning
@@ -1250,6 +1293,12 @@
     }
 
     // ---------- So'z doirasi (Erkin mashq) ----------
+    function isWeakWord(w) {
+      if (w.mastered || !w.lastReviewed && !w.missCount) return false;
+      const recentMiss = w.missCount > 0 && w.lastMiss && (Date.now() - w.lastMiss) < 21 * 86400000;
+      return recentMiss || (w.lastQuality !== null && w.lastQuality !== undefined && w.lastQuality < 3) || (w.lapses || 0) > 0;
+    }
+
     function getScopeWords(scope, deck = getActiveDeck()) {
       if (!deck) return [];
       const today = DateUtil.today();
@@ -1257,20 +1306,16 @@
       const words = (deck.words || []).filter(hasMeaning);
       if (scope === 'today') {
         return words.filter(w => !w.mastered && (
-          (SRS.isNew(w) && w.learnDay <= today) ||
+          SRS.isNew(w) ||
           SRS.isDue(w, endOfToday) ||
           (w.lastReviewed && DateUtil.keyOf(new Date(w.lastReviewed)) === today)
         ));
       }
-      if (scope === 'weak') {
-        // Haqiqatan qiynalgan so'zlar: oxirgi marta "qiyin" deyilgan, unutilgan yoki ease past
-        return words.filter(w => !w.mastered && w.lastReviewed &&
-          ((w.lastQuality !== null && w.lastQuality < 3) || (w.lapses || 0) > 0 || w.ease < 2.3));
-      }
+      if (scope === 'weak') return words.filter(isWeakWord);
       return words;
     }
 
-    const SCOPE_LABELS = { today: "Bugungi so'zlar", weak: "Qiyin so'zlar", all: "Butun to'plam" };
+    const SCOPE_LABELS = { today: "Bugungi so'zlar", weak: "Xato qilingan so'zlar", all: "Butun to'plam" };
 
     function setGameScope(scope) {
       gameScope = SCOPE_LABELS[scope] ? scope : 'today';
@@ -1280,13 +1325,23 @@
       renderGamesHub();
     }
 
+    function changeDeckLevel(level) {
+      const deck = getActiveDeck();
+      if (!deck || !LEVELS.includes(level)) return;
+      deck.level = level;
+      saveDecks();
+      renderGamesHub();
+      showToast(`"${deck.title}" darajasi: ${level} · ${LEVEL_NAMES[level]}`, 'success');
+    }
+
     // ---------- O'yinlar markazi ----------
     function renderGamesHub() {
       const list = document.getElementById('games-list');
       if (!list) return;
       const deck = getActiveDeck();
+      const levelSel = document.getElementById('deck-level');
+      if (levelSel && deck) levelSel.value = deckLevel(deck);
 
-      // Doira tugmalari va sonlar
       ['today', 'weak', 'all'].forEach(sc => {
         const n = getScopeWords(sc, deck).length;
         document.querySelectorAll(`[data-count-for="${sc}"]`).forEach(el => { el.innerText = n; });
@@ -1300,6 +1355,7 @@
       list.innerHTML = GAMES.map((g, i) => {
         const n = playableFor(g.id, pool).length;
         const ok = n >= g.min;
+        const count = g.id === 'word-rush' ? '60 soniya' : `${Math.min(n, g.id === 'matching' ? 6 : 10)} ta so'z bilan`;
         return `
           <button onclick="startGame('${g.id}')" class="game-card group ${ok ? '' : 'is-disabled'}" style="--accent:${g.accent}">
             <div class="flex items-center justify-between">
@@ -1310,7 +1366,7 @@
             <p class="text-[11px] font-bold uppercase tracking-wider mt-0.5" style="color: rgb(${g.accent})">${g.short}</p>
             <p class="text-xs text-slate-400 mt-2 leading-relaxed flex-1">${g.desc}</p>
             <div class="mt-4 flex items-center justify-between text-[11px] font-bold">
-              <span class="${ok ? 'text-slate-300' : 'text-rose-400'}">${ok ? `${Math.min(n, g.id === 'matching' ? 6 : 10)} ta so'z bilan` : `Kamida ${g.min} ta so'z kerak`}</span>
+              <span class="${ok ? 'text-slate-300' : 'text-rose-400'}">${ok ? count : `Kamida ${g.min} ta so'z kerak`}</span>
               <i class="fa-solid fa-arrow-right opacity-0 group-hover:opacity-100 transition transform group-hover:translate-x-1" style="color: rgb(${g.accent})"></i>
             </div>
           </button>`;
@@ -1319,7 +1375,7 @@
           <div>
             <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Hozirgi doira</p>
             <p class="text-base font-black text-white mt-1">${SCOPE_LABELS[usingFallback ? 'all' : gameScope]}</p>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${pool.length} ta so'z. ${usingFallback ? "Tanlangan doirada so'z kam — butun to'plam ishlatilmoqda." : "O'yinlar har safar so'zlarni aralashtirib beradi."}</p>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${pool.length} ta so'z · daraja <b class="text-amber-300">${deckLevel(deck)}</b>. ${usingFallback ? "Tanlangan doirada so'z kam — butun to'plam ishlatilmoqda." : "O'yinlar har safar so'zlarni aralashtirib beradi."}</p>
           </div>
           <button onclick="switchTab('add')" class="text-xs font-black text-blue-300 hover:text-blue-200 text-left"><i class="fa-solid fa-plus mr-1"></i> Yangi so'z qo'shish</button>
         </div>`;
@@ -1331,7 +1387,7 @@
     function stopGameTimers() {
       clearInterval(gameTimer);
       gameTimer = null;
-      rushActive = false;
+      if (rush) rush.active = false;
     }
 
     function startGame(gameType, opts = {}) {
@@ -1366,19 +1422,22 @@
       correctCount = 0;
       gameLocked = false;
       advancePending = false;
+      gameMisses = new Map();
       // Har bir o'yinning ichki holatini tozalaymiz
       matchRounds = [];
       typingState = null;
       gapState = null;
       sbState = null;
+      mcState = null;
+      rush = null;
 
       if (currentTab !== 'vocab') switchTab('vocab');
       document.getElementById('games-grid').classList.add('hidden');
       document.getElementById('game-arena').classList.remove('hidden');
       document.getElementById('current-game-title').innerText = `${game.title} · ${game.short}`;
       document.getElementById('current-game-deck-name').innerText = learnSession
-        ? `🎓 Yodlash yo'li · ${learnSession.words.length} ta so'z`
-        : `${deck ? deck.title : ''} · ${SCOPE_LABELS[gameScope]}`;
+        ? `🎓 ${learnSession.practice ? 'Qayta yodlash' : "Yodlash yo'li"} · ${learnSession.words.length} ta so'z · ${activeLevel()}`
+        : `${deck ? deck.title : ''} · ${SCOPE_LABELS[gameScope]} · ${deckLevel(deck)}`;
       document.getElementById('game-progress-bar').className =
         `shine h-full rounded-full bg-gradient-to-r ${game.grad} transition-all duration-500`;
       setGameProgress(0);
@@ -1398,17 +1457,19 @@
       document.getElementById('game-header-stats').innerHTML = html;
     }
 
-    function counterBadge(game) {
+    function counterBadge(game, extra = '') {
       const g = GAME_BY_ID[game];
-      return `<span class="px-3 py-1 rounded-xl font-black text-xs border" style="color: rgb(${g.accent}); background: rgba(${g.accent}, .1); border-color: rgba(${g.accent}, .3)">${Math.min(currentIndex + 1, totalQuestions)} / ${totalQuestions}</span>`;
+      return `<span class="px-3 py-1 rounded-xl font-black text-xs border" style="color: rgb(${g.accent}); background: rgba(${g.accent}, .1); border-color: rgba(${g.accent}, .3)">${Math.min(currentIndex + 1, totalQuestions)} / ${totalQuestions}</span>${extra}`;
     }
 
     function closeGameArena() {
       stopGameTimers();
       currentGame = '';
+      Store.saveDecks(decks);
       if (learnSession) {
-        learnSession = null; // progress stats.learn ichida saqlanib qoladi
-        showToast("Yodlash yo'li saqlandi — xohlagan payt davom ettirasiz", 'info');
+        const wasPractice = learnSession.practice;
+        learnSession = null; // asosiy yo'l progressi stats.learn ichida saqlanib qoladi
+        if (!wasPractice) showToast("Yodlash yo'li saqlandi — xohlagan payt davom ettirasiz", 'info');
       }
       document.getElementById('learn-stepper').classList.add('hidden');
       document.getElementById('game-arena').classList.add('hidden');
@@ -1446,36 +1507,62 @@
     }
 
     // O'yin tugashi: erkin mashqda natija oynasi, yodlash yo'lida keyingi bosqich
-    function finishGame(title, subtitle, correct, total, xp) {
+    function finishGame(title, subtitle, correct, total, xp, opts = {}) {
       stopGameTimers();
       setGameProgress(1);
       correct = Math.max(0, Math.min(total, Math.round(correct)));
       xp = Math.max(0, Math.round(xp));
-      if (learnSession) { finishLearnStep(correct, total, xp); return; }
-      showResultModal(title, subtitle, correct, total, xp);
+      Store.saveDecks(decks); // so'zlardagi xato hisoblagichlarini saqlaymiz
+      if (learnSession) { finishLearnStep(correct, total, xp, opts); return; }
+      showResultModal(title, subtitle, correct, total, xp, { ...opts, recommend: true });
+    }
+
+    // Xato qilingan so'zlar bo'yicha "qayta yodlash" tavsiyasi bloki
+    function relearnBlock(words, strong) {
+      if (!words.length) return '';
+      const ids = words.map(w => w.id).join(',');
+      return `
+        <div class="p-3.5 rounded-2xl border-2 ${strong ? 'bg-rose-950/50 border-rose-500/40' : 'bg-amber-950/40 border-amber-500/30'} text-left">
+          <p class="text-sm font-black ${strong ? 'text-rose-200' : 'text-amber-200'}"><i class="fa-solid fa-lightbulb mr-1"></i> ${strong ? 'Natija past — qayta yodlash tavsiya etiladi' : 'Tavsiya: shu so\'zlarni yana bir bor mustahkamlang'}</p>
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            ${words.slice(0, 8).map(w => `<span class="px-2 py-1 rounded-lg bg-slate-950/70 border border-white/10 text-[11px] font-bold text-slate-200">${escapeHtml(w.word)} <span class="text-slate-500">— ${escapeHtml(meaningOf(w))}</span></span>`).join('')}
+            ${words.length > 8 ? `<span class="px-2 py-1 text-[11px] font-bold text-slate-400">+${words.length - 8}</span>` : ''}
+          </div>
+          <button onclick="relearnWords('${ids}')" class="btn-3d w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm" style="--btn-shadow:#3730a3"><i class="fa-solid fa-rotate-right mr-1"></i> ${words.length} ta so'zni 7 ta o'yinda qayta yodlash</button>
+        </div>`;
     }
 
     // ---------- Natija oynasi ----------
     function showResultModal(title, subtitle, correct, total, earnedXP, opts = {}) {
       sndComplete();
-      const ratio = total ? correct / total : 0;
+      const ratio = opts.noScore ? 1 : (total ? correct / total : 0);
       document.getElementById('modal-icon').innerHTML =
         `<div class="w-full h-full ${ratio >= 0.6 ? 'mascot-cheer' : 'mascot'}">${mascotSVG(ratio >= 0.6 ? 'cheer' : 'idle')}</div>`;
       document.getElementById('modal-title').innerText = title;
       document.getElementById('modal-subtitle').innerText = subtitle;
-      document.getElementById('modal-stat-correct').innerText = `${correct} / ${total}`;
+      const statEl = document.getElementById('modal-stat-correct');
+      statEl.previousElementSibling.innerText = opts.noScore ? "Ko'rilgan so'zlar" : "To'g'ri javoblar";
+      statEl.innerText = opts.noScore ? String(total) : `${correct} / ${total}`;
       document.getElementById('modal-stat-xp').innerText = `+${earnedXP}`;
-      document.getElementById('modal-extra').innerHTML = opts.extra || '';
+
+      let extra = opts.extra || '';
+      // Erkin mashqda natija past bo'lsa — xato qilingan so'zlarni qayta yodlashni taklif qilamiz
+      if (opts.recommend && !opts.noScore && total > 0 && gameMisses.size) {
+        const missed = [...gameMisses.values()];
+        if (ratio < 0.6) extra = relearnBlock(missed, true) + extra;
+        else if (ratio < 0.85) extra = relearnBlock(missed, false) + extra;
+      }
+      document.getElementById('modal-extra').innerHTML = extra;
       document.getElementById('modal-actions').innerHTML = opts.actions || `
         <button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
         <button onclick="replayCurrentGame()" class="btn-3d flex-1 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#1e3a8a"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta o'ynash</button>`;
       if (!opts.skipRecord) {
-        recordAnswers(correct, total);
+        if (!opts.noScore) recordAnswers(correct, total);
         addXP(earnedXP);
       }
       document.getElementById('result-modal').classList.remove('hidden');
       FX.replay(document.getElementById('modal-icon'), 'bounce-in');
-      if (total > 0 && ratio >= 0.5) FX.confetti(opts.big ? 200 : 120);
+      if (total > 0 && ratio >= 0.6) FX.confetti(opts.big ? 200 : 120);
     }
 
     function closeResultModal() {
@@ -1489,18 +1576,19 @@
     }
 
     // ==========================================
-    // 1. FLASHCARDS — tanishish
+    // 1. FLASHCARDS — tanishish (baho so'ralmaydi, shunchaki "Keyingi")
     // ==========================================
     let fcFlipped = false;
     function renderFlashcards(stage) {
       if (currentIndex >= totalQuestions) {
-        finishGame("Kartalar tugadi!", `${correctCount} ta so'zni bilasiz, qolganlari keyingi o'yinlarda mustahkamlanadi.`,
-          correctCount, totalQuestions, 20 + correctCount * 4);
+        finishGame("Tanishish tugadi!", `${totalQuestions} ta so'z bilan tanishdingiz. Endi ularni o'yinlarda mustahkamlaymiz.`,
+          totalQuestions, totalQuestions, 15 + totalQuestions * 2, { noScore: true });
         return;
       }
       fcFlipped = false;
       const item = gameSessionWords[currentIndex];
       setGameStats(counterBadge('flashcards'));
+      const isLast = currentIndex + 1 >= totalQuestions;
 
       stage.innerHTML = `
         <div class="w-full max-w-lg animate-pop">
@@ -1509,7 +1597,7 @@
               <div class="card-front absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 border-blue-500/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
                 <div class="flex items-center justify-between">
                   <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 font-black text-[10px] rounded-lg tracking-wider uppercase">So'z #${currentIndex + 1}</span>
-                  <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i> Bosing yoki Space</span>
+                  <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i> Aylantirish: bosing yoki Space</span>
                 </div>
                 <div class="text-center py-4">
                   <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(item.word)}</h2>
@@ -1518,12 +1606,12 @@
                     <i class="fa-solid fa-volume-high"></i> Tinglash
                   </button>
                 </div>
-                <p class="text-center text-[11px] text-slate-500">Ma'nosini eslashga harakat qiling, keyin aylantiring</p>
+                <p class="text-center text-[11px] text-slate-500">Ma'nosini eslashga harakat qiling, keyin kartani aylantiring</p>
               </div>
               <div class="card-back absolute inset-0 bg-slate-950 border-2 border-emerald-500/30 rounded-3xl p-5 sm:p-6 flex flex-col gap-3 shadow-2xl overflow-y-auto">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                   <span class="text-lg font-black text-white">${escapeHtml(item.word)}</span>
-                  <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Javob</span>
+                  <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Ma'nosi</span>
                 </div>
                 ${item.uz_meaning ? `
                   <div class="bg-emerald-950/40 border border-emerald-500/25 p-3 rounded-2xl">
@@ -1543,9 +1631,9 @@
               </div>
             </div>
           </div>
-          <div id="fc-actions" class="grid grid-cols-2 gap-3 mt-5 invisible">
-            <button onclick="answerFlashcard(false)" class="btn-3d py-3.5 rounded-2xl bg-rose-950 border border-rose-500/40 text-rose-300 font-black text-sm" style="--btn-shadow:#4c0519">😖 Hali bilmayman <span class="hidden sm:inline text-[10px] opacity-60">(1)</span></button>
-            <button onclick="answerFlashcard(true)" class="btn-3d py-3.5 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 font-black text-sm" style="--btn-shadow:#022c22">😎 Bilaman <span class="hidden sm:inline text-[10px] opacity-60">(2)</span></button>
+          <div class="flex items-center justify-between gap-3 mt-5">
+            <button onclick="flipFlashcard()" class="btn-3d px-5 py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm" style="--btn-shadow:#0f172a"><i class="fa-solid fa-rotate mr-1"></i> Aylantirish</button>
+            <button onclick="nextFlashcard()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-sm" style="--btn-shadow:#1e3a8a">${isLast ? 'Tugatish' : 'Keyingi'} <i class="fa-solid fa-arrow-right ml-1"></i></button>
           </div>
         </div>`;
     }
@@ -1555,32 +1643,33 @@
       if (!inner) return;
       fcFlipped = !fcFlipped;
       inner.classList.toggle('flipped', fcFlipped);
-      document.getElementById('fc-actions').classList.remove('invisible');
-      document.getElementById('fc-actions').classList.add('animate-slide-up');
       playTone(440, 'sine', 0.05);
     }
 
-    function answerFlashcard(known) {
+    function nextFlashcard() {
       if (gameLocked || currentGame !== 'flashcards') return;
-      const btns = document.querySelectorAll('#fc-actions button');
-      if (known) { correctCount++; sndCorrect(); FX.floatFrom(btns[1], '+4 XP', '#6ee7b7'); }
-      else { sndWrong(); FX.floatFrom(btns[0], 'Eslab qolamiz 💪', '#fda4af'); }
-      nextQuestion(350);
+      playTone(520, 'sine', 0.05);
+      nextQuestion(0);
     }
 
     // ==========================================
-    // 2. MULTIPLE CHOICE — test
+    // 2. MULTIPLE CHOICE — test (xato bo'lsa, ikkinchi imkoniyat)
     // ==========================================
+    let mcState = null;
+    function mcStats() {
+      return counterBadge('multiple-choice', ` <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`);
+    }
+
     function renderMultipleChoice(stage) {
       if (currentIndex >= totalQuestions) {
-        finishGame("Test yakunlandi!", "Ma'nolarni tanish darajangiz:", correctCount, totalQuestions, correctCount * 10);
+        finishGame("Test yakunlandi!", "Ma'nolarni tanish darajangiz:", correctCount, totalQuestions, mcStateXp());
         return;
       }
       const item = gameSessionWords[currentIndex];
-      setGameStats(counterBadge('multiple-choice') + ` <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`);
-
       const answer = item.uz_meaning || item.en_meaning;
       const options = shuffle([answer, ...distractorMeanings(item, 3)]);
+      mcState = { attempts: 0, done: false, xp: (mcState && mcState.xp) || 0 };
+      setGameStats(mcStats());
 
       stage.innerHTML = `
         <div class="max-w-lg w-full space-y-6 animate-pop">
@@ -1597,35 +1686,60 @@
                 <i class="fa-solid fa-angle-right text-slate-600"></i>
               </button>`).join('')}
           </div>
+          <p id="mc-hint" class="text-center text-xs font-bold text-amber-300 min-h-[1rem]"></p>
         </div>`;
     }
 
+    function mcStateXp() { return mcState ? mcState.xp : correctCount * 10; }
+
     function handleMultipleChoiceClick(btn) {
-      if (gameLocked || currentGame !== 'multiple-choice') return;
-      gameLocked = true;
+      if (gameLocked || currentGame !== 'multiple-choice' || !mcState || mcState.done) return;
+      if (btn.disabled) return;
       const isCorrect = btn.dataset.correct === '1';
       const all = document.querySelectorAll('#mc-options-container .mc-btn');
       const item = gameSessionWords[currentIndex];
+
       if (isCorrect) {
+        mcState.done = true;
+        gameLocked = true;
         correctCount++;
+        const gain = mcState.attempts ? 5 : 10;
+        mcState.xp += gain;
+        noteWord(item, mcState.attempts === 0);
         sndCorrect();
         btn.classList.add('!bg-emerald-950', '!border-emerald-500', 'card-correct');
         btn.querySelector('i').className = 'fa-solid fa-check text-emerald-400';
-        FX.floatFrom(btn, '+10', '#6ee7b7');
-      } else {
-        sndWrong();
-        btn.classList.add('!bg-rose-950', '!border-rose-500', 'animate-shake');
-        btn.querySelector('i').className = 'fa-solid fa-xmark text-rose-400';
-        all.forEach(b => {
-          if (b.dataset.correct === '1') {
-            b.classList.add('!bg-emerald-950/60', '!border-emerald-500');
-            b.querySelector('i').className = 'fa-solid fa-check text-emerald-400';
-          }
-        });
+        FX.floatFrom(btn, `+${gain}`, '#6ee7b7');
+        document.getElementById('mc-hint').innerText = mcState.attempts ? "To'g'ri! Ikkinchi urinishda topdingiz 👍" : "Zo'r! ✨";
+        playTTS(item.word);
+        setGameStats(mcStats());
+        nextQuestion(950);
+        return;
       }
+
+      // Xato javob
+      sndWrong();
+      btn.disabled = true;
+      btn.classList.add('!bg-rose-950', '!border-rose-500', 'animate-shake', 'opacity-70');
+      btn.querySelector('i').className = 'fa-solid fa-xmark text-rose-400';
+      if (mcState.attempts === 0) {
+        mcState.attempts = 1;
+        noteWord(item, false);
+        document.getElementById('mc-hint').innerText = "Afsus, bu emas. Yana bitta imkoniyat bor! 💪";
+        return;
+      }
+      // Ikkinchi xato: to'g'ri javobni ko'rsatib, keyingisiga o'tamiz
+      mcState.done = true;
+      gameLocked = true;
+      all.forEach(b => {
+        if (b.dataset.correct === '1') {
+          b.classList.add('!bg-emerald-950/60', '!border-emerald-500');
+          b.querySelector('i').className = 'fa-solid fa-check text-emerald-400';
+        }
+      });
+      document.getElementById('mc-hint').innerHTML = `To'g'ri javob: <span class="text-emerald-300">${escapeHtml(item.uz_meaning || item.en_meaning)}</span>`;
       playTTS(item.word);
-      setGameStats(counterBadge('multiple-choice') + ` <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`);
-      nextQuestion(isCorrect ? 900 : 1700);
+      nextQuestion(2000);
     }
 
     // ==========================================
@@ -1653,7 +1767,6 @@
         const chosen = unique.slice(0, total);
         matchRounds = [];
         for (let i = 0; i < chosen.length; i += 6) matchRounds.push(chosen.slice(i, i + 6));
-        // oxirgi raund 1 ta juftlikdan iborat bo'lmasin
         if (matchRounds.length > 1 && matchRounds[matchRounds.length - 1].length < 2) {
           matchRounds[matchRounds.length - 2].push(...matchRounds.pop());
         }
@@ -1704,15 +1817,17 @@
       const first = matchSelection;
       matchSelection = null;
       if (first.dataset.type === btn.dataset.type) {
-        // bir xil turdagi kartani bosdi — tanlovni almashtiramiz
         first.classList.remove('!border-teal-400', '!bg-teal-950/70', 'scale-[1.03]');
         matchSelection = btn;
         btn.classList.add('!border-teal-400', '!bg-teal-950/70', 'scale-[1.03]');
         return;
       }
+      const round = matchRounds[matchRoundIndex];
+      const wordBtn = first.dataset.type === 'word' ? first : btn;
       if (first.dataset.id === btn.dataset.id) {
         sndCorrect();
         matchedInRound++;
+        noteWord(round[Number(wordBtn.dataset.id)], true);
         FX.floatFrom(btn, comboMultiplier > 1 ? `+15 ×${comboMultiplier}` : '+15', '#5eead4');
         comboMultiplier++;
         [first, btn].forEach(b => {
@@ -1720,7 +1835,7 @@
           setTimeout(() => { b.style.transition = 'opacity .35s, transform .35s'; b.style.opacity = '0.15'; b.style.transform = 'scale(.92)'; }, 350);
         });
         updateMatchStats();
-        if (matchedInRound === matchRounds[matchRoundIndex].length) {
+        if (matchedInRound === round.length) {
           gameLocked = true;
           setTimeout(() => {
             if (currentGame !== 'matching') return;
@@ -1741,6 +1856,7 @@
         sndWrong();
         matchMistakes++;
         comboMultiplier = 1;
+        noteWord(round[Number(wordBtn.dataset.id)], false);
         [first, btn].forEach(b => b.classList.add('!border-rose-500', '!bg-rose-950/60', 'animate-shake'));
         updateMatchStats();
         setTimeout(() => {
@@ -1750,112 +1866,296 @@
     }
 
     // ==========================================
-    // 4. FILL THE GAP — kontekst
+    // 4. FILL THE GAP — IELTS "Summary completion"
+    // Bir nechta gapdan iborat qisqa matn, raqamlangan bo'shliqlar.
+    // Qiyinligi to'plam darajasiga moslashadi:
+    //   A1–A2: so'zlar qutisidan tanlash + o'zbekcha ishora
+    //   B1:    qutidan tanlash, ortiqcha so'zlar ko'proq, ishorasiz
+    //   B2:    qutidagi so'zni KERAKLI SHAKLDA yozish (-s, -ed, -ing)
+    //   C1:    qutisiz, o'zingiz yozasiz (harflar soni ko'rinadi)
+    //   C2:    qutisiz, harflar soni ham ko'rinmaydi
+    // Yordam — faqat bosh harf. Har bir bo'shliqqa 2 ta urinish.
     // ==========================================
     let gapState = null;
+
+    function gapConfig(level) {
+      const r = levelRank(level);
+      return {
+        level,
+        type: r >= 3,                        // B2+ yozish, A1–B1 tanlash
+        bankBase: r === 3,                   // B2: qutida lug'aviy shakl, yozishda to'g'ri shakl kerak
+        showBank: r <= 3,
+        extra: [1, 2, 3, 2, 0, 0][r],        // qutidagi ortiqcha (chalg'ituvchi) so'zlar
+        showUz: r <= 1,                      // A1–A2: har bir bo'shliq uchun o'zbekcha ishora
+        showLength: r <= 4,                  // C2: harflar soni ko'rsatilmaydi
+        perRound: r <= 1 ? 2 : 3             // A1–A2: 2 gapli, qolganlari 3 gapli matn
+      };
+    }
+
     function renderFillGap(stage) {
-      if (currentIndex >= totalQuestions) {
-        finishGame("Kontekst mashqi yakunlandi!", "So'zlarni gap ichida ishlata olasiz.", correctCount, totalQuestions, correctCount * 12);
+      if (!gapState) {
+        const cfg = gapConfig(activeLevel());
+        const words = gameSessionWords.slice(0, totalQuestions);
+        const rounds = [];
+        for (let i = 0; i < words.length; i += cfg.perRound) rounds.push(words.slice(i, i + cfg.perRound));
+        if (rounds.length > 1 && rounds[rounds.length - 1].length === 1) rounds[rounds.length - 2].push(...rounds.pop());
+        gapState = { cfg, rounds, roundIndex: 0, doneWords: 0, xp: 0, gaps: [], bank: [], selected: 0, roundDone: false };
+      }
+      if (gapState.roundIndex >= gapState.rounds.length) {
+        const lv = gapState.cfg.level;
+        finishGame("Kontekst mashqi yakunlandi!", `${lv} · ${LEVEL_NAMES[lv]} darajasida`, correctCount, totalQuestions, gapState.xp);
         return;
       }
-      const item = gameSessionWords[currentIndex];
-      const found = findWordInSentence(item.context_sentence, item.word);
-      const answer = found ? found.text : item.word;
-      gapState = { answer, attempts: 0, hints: 0, solved: false };
-      setGameStats(counterBadge('fill-gap'));
-
-      const prompt = found
-        ? `${escapeHtml(item.context_sentence.slice(0, found.start))}<span class="inline-block min-w-[90px] border-b-4 border-amber-400 mx-1 text-amber-300 font-black" id="gap-slot">&nbsp;</span>${escapeHtml(item.context_sentence.slice(found.end))}`
-        : `<span class="text-slate-400">Ta'rif:</span> ${escapeHtml(item.en_meaning)}`;
-
-      stage.innerHTML = `
-        <div class="max-w-xl w-full space-y-5 animate-pop">
-          <div class="bg-slate-950 p-5 sm:p-6 rounded-3xl border-2 border-amber-500/25">
-            <span class="text-[10px] text-amber-400 font-black uppercase tracking-wider">${found ? "Bo'sh joyni to'ldiring" : "Ta'rifga mos so'zni yozing"}</span>
-            <p class="text-base sm:text-lg text-slate-100 font-semibold mt-3 leading-relaxed">${prompt}</p>
-            <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-slate-400 font-bold">Ma'nosi: <b class="text-amber-300">${escapeHtml(meaningOf(item))}</b></span>
-              <span id="gap-hint" class="text-slate-400 font-mono">${answer.length} ta harf</span>
-            </div>
-          </div>
-          <div class="flex gap-2">
-            <input type="text" id="gap-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-              onkeydown="if(event.key==='Enter'){event.preventDefault(); gapState && gapState.solved ? nextQuestion(0) : checkGapAnswer();}"
-              class="flex-1 min-w-0 bg-slate-950 border-2 border-slate-800 rounded-2xl px-4 py-3.5 text-center text-base sm:text-lg font-black text-white focus:outline-none focus:border-amber-400 tracking-wide" placeholder="So'zni yozing...">
-            <button onclick="checkGapAnswer()" id="gap-check" class="btn-3d px-5 sm:px-6 py-3.5 bg-amber-500 text-slate-950 font-black rounded-2xl text-sm" style="--btn-shadow:#92400e">Tekshirish</button>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <button onclick="gapHint()" class="text-xs font-black text-slate-400 hover:text-amber-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Harf ochish</button>
-            <button onclick="gapReveal()" class="text-xs font-black text-slate-500 hover:text-rose-300 transition">Javobni ko'rsatish</button>
-          </div>
-          <div id="gap-feedback"></div>
-        </div>`;
-      setTimeout(() => document.getElementById('gap-input')?.focus(), 60);
+      if (!gapState.gaps.length) gapStartRound();
+      gapRender(stage);
     }
 
-    function gapHint() {
-      if (!gapState || gapState.solved) return;
-      gapState.hints = Math.min(gapState.answer.length - 1, gapState.hints + 1);
-      const shown = gapState.answer.slice(0, gapState.hints);
-      document.getElementById('gap-hint').innerHTML = `<b class="text-amber-300">${escapeHtml(shown)}</b>${'_'.repeat(Math.max(0, gapState.answer.length - gapState.hints))}`;
-      const input = document.getElementById('gap-input');
-      if (!normText(input.value).startsWith(normText(shown))) input.value = shown;
-      input.focus();
-      playTone(600, 'triangle', 0.05);
-    }
-
-    function gapFeedback(ok, text) {
-      document.getElementById('gap-feedback').innerHTML = `
-        <div class="p-4 rounded-2xl border-2 ${ok ? 'bg-emerald-950/60 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'} flex items-center justify-between gap-3 animate-slide-up">
-          <p class="text-sm font-black ${ok ? 'text-emerald-300' : 'text-rose-300'}">${text}</p>
-          <button onclick="nextQuestion(0)" class="btn-3d shrink-0 px-5 py-2.5 rounded-xl ${ok ? 'bg-emerald-500' : 'bg-rose-500'} text-white font-black text-sm" style="--btn-shadow:${ok ? '#065f46' : '#9f1239'}">Keyingi →</button>
-        </div>`;
-    }
-
-    function gapSolvedUI(ok) {
-      gapState.solved = true;
-      const slot = document.getElementById('gap-slot');
-      if (slot) { slot.textContent = gapState.answer; slot.classList.add(ok ? 'text-emerald-300' : 'text-rose-300'); }
-      const input = document.getElementById('gap-input');
-      input.readOnly = true;
-      document.getElementById('gap-check').classList.add('hidden');
-      playTTS(gameSessionWords[currentIndex].word);
-    }
-
-    function checkGapAnswer() {
-      if (!gapState || gapState.solved || currentGame !== 'fill-gap') return;
-      const input = document.getElementById('gap-input');
-      const val = normText(input.value);
-      if (!val) { FX.replay(input, 'animate-shake'); return; }
-      const item = gameSessionWords[currentIndex];
-      if (val === normText(gapState.answer) || val === normText(item.word)) {
-        correctCount++;
-        sndCorrect();
-        input.classList.add('!border-emerald-500', '!bg-emerald-950/40');
-        FX.floatFrom(input, gapState.hints ? '+8' : '+12', '#fcd34d');
-        gapSolvedUI(true);
-        gapFeedback(true, gapState.attempts ? "To'g'ri! Ikkinchi urinishda topdingiz 👍" : "Zo'r! Birinchi urinishda ✨");
-      } else {
-        gapState.attempts++;
-        sndWrong();
-        FX.replay(input, 'animate-shake');
-        input.classList.add('!border-rose-500');
-        setTimeout(() => input.classList.remove('!border-rose-500'), 600);
-        if (gapState.attempts >= 2) gapReveal();
-        else showToast("Deyarli! Yana bir marta urinib ko'ring yoki harf oching", 'info');
+    function gapStartRound() {
+      const s = gapState;
+      const round = s.rounds[s.roundIndex];
+      s.roundStart = s.rounds.slice(0, s.roundIndex).reduce((a, r) => a + r.length, 0); // raqamlash uchun
+      s.gaps = round.map(w => {
+        const f = findWordInSentence(w.context_sentence, w.word);
+        return { w, f, answer: f.text, value: '', bankId: null, attempts: 0, state: 'open', hinted: false };
+      });
+      s.selected = 0;
+      s.roundDone = false;
+      s.bank = [];
+      if (s.cfg.showBank) {
+        const used = new Set(round.map(w => normText(w.word)));
+        const extras = shuffle(gamePool.concat(allWords().map(x => x.w)).filter(w => {
+          const k = normText(w.word);
+          if (!w.word || used.has(k)) return false;
+          used.add(k);
+          return true;
+        })).slice(0, s.cfg.extra);
+        const items = [
+          ...s.gaps.map(g => (s.cfg.bankBase ? g.w.word : g.answer)),
+          ...extras.map(w => w.word)
+        ];
+        s.bank = shuffle(items).map((text, id) => ({ id, text, used: false }));
       }
     }
 
-    function gapReveal() {
-      if (!gapState || gapState.solved) return;
-      sndWrong();
-      gapSolvedUI(false);
-      document.getElementById('gap-input').value = gapState.answer;
-      gapFeedback(false, `To'g'ri javob: <span class="text-white">${escapeHtml(gapState.answer)}</span>`);
+    function gapInstruction(cfg) {
+      if (!cfg.type) return `Qutidagi so'zlardan mosini tanlab, bo'sh joylarni to'ldiring.${cfg.extra ? ` Diqqat: qutida ${cfg.extra} ta ortiqcha so'z bor!` : ''}`;
+      if (cfg.bankBase) return "Matnni to'ldiring. Qutidagi so'zlarni KERAKLI SHAKLDA yozing (masalan: -s, -ed, -ing). Ortiqcha so'zlar ham bor.";
+      return `Matnni mos so'zlar bilan to'ldiring. So'zni gapga mos shaklda yozing.${cfg.showLength ? '' : ' Harflar soni ko\'rsatilmaydi.'}`;
+    }
+
+    function gapRender(stage = document.getElementById('game-stage')) {
+      const s = gapState;
+      const cfg = s.cfg;
+      const g0 = s.roundStart || 0;
+      setGameStats(`<span class="px-3 py-1 rounded-xl font-black text-xs border" style="color: rgb(245 158 11); background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.3)">Matn ${s.roundIndex + 1} / ${s.rounds.length}</span> <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`);
+      setGameProgress(totalQuestions ? s.doneWords / totalQuestions : 0);
+
+      const gapHtml = (g, i) => {
+        const num = `<sup class="text-[10px] font-black text-amber-400 mr-0.5">${g0 + i + 1}</sup>`;
+        const stateCls = g.state === 'ok' ? 'border-emerald-500 bg-emerald-950/60 text-emerald-200'
+          : g.state === 'revealed' ? 'border-amber-500 bg-amber-950/60 text-amber-200'
+          : g.state === 'retry' ? 'border-rose-500 bg-rose-950/40 text-rose-200'
+          : (s.selected === i && !cfg.type) ? 'border-amber-400 bg-amber-500/10 text-white' : 'border-slate-600 bg-slate-900 text-white';
+        const locked = g.state === 'ok' || g.state === 'revealed';
+        if (!cfg.type) {
+          return `${num}<button onclick="gapSlotClick(${i})" ${locked ? 'disabled' : ''} class="inline-flex items-center justify-center min-w-[96px] px-2.5 py-0.5 mx-0.5 rounded-lg border-2 border-dashed font-black text-sm align-baseline transition ${stateCls}">${g.value ? escapeHtml(g.value) : '&nbsp;'}</button>`;
+        }
+        const len = g.answer.length;
+        const ph = g.hinted ? g.answer[0] + (cfg.showLength ? '_'.repeat(Math.max(0, len - 1)) : '…') : (cfg.showLength ? '_'.repeat(len) : '…');
+        return `${num}<input data-gi="${i}" value="${escapeHtml(locked ? g.answer : g.value)}" ${locked ? 'readonly' : ''} oninput="gapInput(${i}, this.value)" onfocus="gapState.selected=${i}"
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); gapState.roundDone ? gapNextRound() : gapCheck();}"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${escapeHtml(ph)}"
+          class="inline-block mx-0.5 px-2 py-0.5 rounded-lg border-2 font-black text-sm align-baseline focus:outline-none focus:border-amber-400 ${stateCls}" style="width:${Math.max(6, len + 2)}ch">`;
+      };
+
+      const passage = s.gaps.map((g, i) => {
+        const sent = g.w.context_sentence;
+        return `${escapeHtml(sent.slice(0, g.f.start))}${gapHtml(g, i)}${escapeHtml(sent.slice(g.f.end))}`;
+      }).join(' ');
+
+      const bankHtml = cfg.showBank ? `
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <p class="text-[10px] uppercase font-black tracking-widest text-slate-400 mb-2">${cfg.type ? "So'zlar qutisi (kerakli shaklda yozing)" : "So'zlar qutisi"}</p>
+          <div class="flex flex-wrap gap-2">
+            ${s.bank.map(b => cfg.type
+              ? `<span class="px-3 py-1.5 rounded-xl text-sm font-black bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(b.text)}</span>`
+              : `<button onclick="gapBankClick(${b.id})" ${b.used ? 'disabled' : ''} class="btn-3d px-3.5 py-2 rounded-xl text-sm font-black border ${b.used ? 'bg-slate-900 text-slate-600 border-slate-800 opacity-40' : 'bg-slate-800 text-slate-100 border-slate-600'}" style="--btn-shadow:#0f172a">${escapeHtml(b.text)}</button>`).join('')}
+          </div>
+        </div>` : '';
+
+      const uzHtml = cfg.showUz ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          ${s.gaps.map((g, i) => `<p class="text-xs text-slate-400"><b class="text-amber-400">${g0 + i + 1}.</b> ${escapeHtml(g.w.uz_meaning || g.w.en_meaning)}</p>`).join('')}
+        </div>` : '';
+
+      const canHint = cfg.type && !s.roundDone;
+      stage.innerHTML = `
+        <div class="max-w-2xl w-full space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-amber-400 font-black uppercase tracking-widest">IELTS · Summary completion</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-[10px] font-black text-amber-300">${cfg.level} · ${LEVEL_NAMES[cfg.level]}</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">${gapInstruction(cfg)}</p>
+          <div class="p-5 sm:p-6 rounded-3xl bg-slate-950 border-2 border-amber-500/25 text-base sm:text-lg leading-[2.4] text-slate-100 font-medium">${passage}</div>
+          ${uzHtml}
+          ${bankHtml}
+          <div class="flex items-center justify-between gap-3">
+            ${canHint ? `<button onclick="gapHint()" class="text-xs font-black text-slate-400 hover:text-amber-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Bosh harf</button>` : '<span></span>'}
+            ${s.roundDone
+              ? `<button onclick="gapNextRound()" class="btn-3d px-6 py-3 bg-emerald-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#065f46">${s.roundIndex + 1 >= s.rounds.length ? 'Natijani ko\'rish' : 'Keyingi matn'} <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+              : `<button onclick="gapCheck()" class="btn-3d px-7 py-3 bg-amber-500 text-slate-950 font-black rounded-2xl text-sm" style="--btn-shadow:#92400e">Tekshirish</button>`}
+          </div>
+          <div id="gap-feedback">${s.roundDone ? gapRoundSummary() : ''}</div>
+        </div>`;
+
+      if (cfg.type && !s.roundDone) {
+        const target = document.querySelector(`#game-stage input[data-gi="${s.selected}"]:not([readonly])`) || document.querySelector('#game-stage input[data-gi]:not([readonly])');
+        if (target) setTimeout(() => { target.focus(); const v = target.value; target.value = ''; target.value = v; }, 40);
+      }
+    }
+
+    function gapRoundSummary() {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5 animate-slide-up">
+          <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Shu matndagi so'zlar</p>
+          ${gapState.gaps.map(g => `
+            <p class="text-sm"><b class="${g.state === 'ok' ? 'text-emerald-300' : 'text-amber-300'}">${escapeHtml(g.answer)}</b>
+            <span class="text-slate-400">— ${escapeHtml(g.w.uz_meaning || g.w.en_meaning)}</span>
+            ${g.state === 'ok' ? '<i class="fa-solid fa-check text-emerald-400 ml-1"></i>' : '<i class="fa-solid fa-rotate-left text-amber-400 ml-1"></i>'}</p>`).join('')}
+        </div>`;
+    }
+
+    function gapInput(i, value) {
+      if (!gapState || !gapState.gaps[i]) return;
+      gapState.gaps[i].value = value;
+      if (gapState.gaps[i].state === 'retry') gapState.gaps[i].state = 'open';
+    }
+
+    function gapBankClick(bankId) {
+      const s = gapState;
+      if (!s || s.roundDone || s.cfg.type) return;
+      const b = s.bank.find(x => x.id === bankId);
+      if (!b || b.used) return;
+      const isOpen = g => g.state !== 'ok' && g.state !== 'revealed';
+      let idx = s.gaps[s.selected] && isOpen(s.gaps[s.selected]) ? s.selected : s.gaps.findIndex(g => isOpen(g) && !g.value);
+      if (idx < 0) idx = s.gaps.findIndex(isOpen);
+      if (idx < 0) return;
+      const g = s.gaps[idx];
+      if (g.bankId !== null) { const prev = s.bank.find(x => x.id === g.bankId); if (prev) prev.used = false; }
+      g.value = b.text;
+      g.bankId = b.id;
+      if (g.state === 'retry') g.state = 'open';
+      b.used = true;
+      playTone(560, 'sine', 0.04);
+      const nextEmpty = s.gaps.findIndex(x => isOpen(x) && !x.value);
+      s.selected = nextEmpty >= 0 ? nextEmpty : idx;
+      gapRender();
+    }
+
+    function gapSlotClick(i) {
+      const s = gapState;
+      if (!s || s.roundDone) return;
+      const g = s.gaps[i];
+      if (!g || g.state === 'ok' || g.state === 'revealed') return;
+      if (g.value && g.bankId !== null) {
+        const b = s.bank.find(x => x.id === g.bankId);
+        if (b) b.used = false;
+        g.value = '';
+        g.bankId = null;
+        playTone(420, 'sine', 0.04);
+      }
+      s.selected = i;
+      gapRender();
+    }
+
+    // Yordam: faqat bosh harf (har bir bo'shliq uchun bir marta)
+    function gapHint() {
+      const s = gapState;
+      if (!s || s.roundDone || !s.cfg.type) return;
+      const open = g => g.state !== 'ok' && g.state !== 'revealed';
+      let i = s.gaps[s.selected] && open(s.gaps[s.selected]) && !s.gaps[s.selected].hinted ? s.selected : s.gaps.findIndex(g => open(g) && !g.hinted);
+      if (i < 0) { showToast("Bosh harflar allaqachon ochilgan", 'info'); return; }
+      const g = s.gaps[i];
+      g.hinted = true;
+      if (!normText(g.value).startsWith(g.answer[0].toLowerCase())) g.value = g.answer[0];
+      s.selected = i;
+      playTone(600, 'triangle', 0.05);
+      gapRender();
+    }
+
+    function gapCheck() {
+      const s = gapState;
+      if (!s || s.roundDone || currentGame !== 'fill-gap') return;
+      // Yozish rejimida inputlardagi oxirgi qiymatlarni olamiz
+      document.querySelectorAll('#game-stage input[data-gi]').forEach(inp => {
+        const g = s.gaps[Number(inp.dataset.gi)];
+        if (g && g.state !== 'ok' && g.state !== 'revealed') g.value = inp.value;
+      });
+      const open = s.gaps.filter(g => g.state !== 'ok' && g.state !== 'revealed');
+      if (open.some(g => !normText(g.value))) {
+        showToast("Avval barcha bo'sh joylarni to'ldiring", 'info');
+        FX.replay(document.querySelector('#game-stage .rounded-3xl'), 'animate-shake');
+        return;
+      }
+      let wrongNow = 0;
+      let formHint = false;
+      open.forEach(g => {
+        const v = normText(g.value);
+        const ok = v === normText(g.answer);
+        if (ok) {
+          g.state = 'ok';
+          correctCount++;
+          const gain = g.attempts ? 6 : (g.hinted ? 9 : 12);
+          s.xp += gain;
+          noteWord(g.w, g.attempts === 0);
+          return;
+        }
+        if (s.cfg.type && v === normText(g.w.word) && normText(g.answer) !== normText(g.w.word)) formHint = true;
+        g.attempts++;
+        if (g.attempts === 1) noteWord(g.w, false);
+        if (g.attempts >= 2) {
+          g.state = 'revealed';
+          g.value = g.answer;
+        } else {
+          g.state = 'retry';
+          wrongNow++;
+          if (!s.cfg.type && g.bankId !== null) {
+            const b = s.bank.find(x => x.id === g.bankId);
+            if (b) b.used = false;
+            g.value = '';
+            g.bankId = null;
+          }
+        }
+      });
+
+      const allDone = s.gaps.every(g => g.state === 'ok' || g.state === 'revealed');
+      if (allDone) {
+        s.roundDone = true;
+        s.doneWords += s.gaps.length;
+        const allOk = s.gaps.every(g => g.state === 'ok');
+        if (allOk) { sndCorrect(); FX.confetti(40); } else sndWrong();
+      } else {
+        sndWrong();
+        const firstWrong = s.gaps.findIndex(g => g.state === 'retry');
+        if (firstWrong >= 0) s.selected = firstWrong;
+        showToast(formHint
+          ? "So'z to'g'ri, lekin shakli emas — gapga mos qo'shimchani qo'shing (-s, -ed, -ing)"
+          : `${wrongNow} ta bo'shliq xato. Yana bitta urinish bor!`, 'info');
+      }
+      gapRender();
+      if (allDone) setGameProgress(s.doneWords / totalQuestions);
+    }
+
+    function gapNextRound() {
+      const s = gapState;
+      if (!s || !s.roundDone) return;
+      s.roundIndex++;
+      s.gaps = [];
+      renderCurrentStage();
     }
 
     // ==========================================
-    // 5. TYPING RACE — yozish
+    // 5. TYPING RACE — yozish (yordam: faqat bosh harf)
     // ==========================================
     let typingTarget = '';
     let typingState = null;
@@ -1863,21 +2163,34 @@
       if (currentIndex >= totalQuestions) {
         const mins = Math.max(1 / 60, (Date.now() - (typingState?.sessionStart || Date.now())) / 60000);
         const wpm = Math.round(((typingState?.chars || 0) / 5) / mins);
-        finishGame("Yozish mashqi yakunlandi!", `Tezlik: ~${wpm} WPM · imlo mustahkamlandi`, correctCount, totalQuestions, correctCount * 10);
+        const xp = typingState?.xp || correctCount * 10;
+        finishGame("Yozish mashqi yakunlandi!", `Tezlik: ~${wpm} WPM · imlo mustahkamlandi`, correctCount, totalQuestions, xp);
         typingState = null;
         return;
       }
       const item = gameSessionWords[currentIndex];
       typingTarget = item.word.trim();
-      typingState = { sessionStart: typingState?.sessionStart || Date.now(), chars: typingState?.chars || 0, hints: 0, done: false };
-      setGameStats(counterBadge('typing-race'));
+      typingState = {
+        sessionStart: typingState?.sessionStart || Date.now(),
+        chars: typingState?.chars || 0,
+        xp: typingState?.xp || 0,
+        hinted: false,
+        done: false
+      };
+      setGameStats(counterBadge('typing-race', ` <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`));
+
+      // Daraja: A1–B1 o'zbekcha, B2 ikkalasi, C1–C2 faqat inglizcha ta'rif
+      const r = levelRank(activeLevel());
+      const useEn = r >= 4 && item.en_meaning;
+      const mainPrompt = useEn ? item.en_meaning : meaningOf(item);
+      const subPrompt = r === 3 && item.uz_meaning && item.en_meaning ? item.en_meaning : '';
 
       stage.innerHTML = `
         <div class="max-w-xl w-full space-y-5 text-center animate-pop">
           <div>
-            <span class="text-[10px] text-indigo-400 font-black uppercase tracking-widest">Shu ma'noli so'zni yozing</span>
-            <p class="text-2xl sm:text-3xl font-black text-white mt-1">${escapeHtml(meaningOf(item))}</p>
-            ${item.uz_meaning && item.en_meaning ? `<p class="text-xs text-slate-400 mt-1 italic">${escapeHtml(item.en_meaning)}</p>` : ''}
+            <span class="text-[10px] text-indigo-400 font-black uppercase tracking-widest">${useEn ? 'Definition — so\'zni yozing' : "Shu ma'noli so'zni yozing"}</span>
+            <p class="text-2xl sm:text-3xl font-black text-white mt-1 leading-snug">${escapeHtml(mainPrompt)}</p>
+            ${subPrompt ? `<p class="text-xs text-slate-400 mt-1 italic">${escapeHtml(subPrompt)}</p>` : ''}
           </div>
           <div id="typing-display" class="p-4 bg-slate-950 border-2 border-indigo-500/30 rounded-2xl text-2xl sm:text-3xl font-black tracking-widest font-mono text-slate-700 flex flex-wrap justify-center gap-x-1 gap-y-2">
             ${typingTarget.split('').map((ch, i) => `<span id="char-${i}" class="${ch === ' ' ? 'w-3' : ''}">${ch === ' ' ? '&nbsp;' : '_'}</span>`).join('')}
@@ -1885,8 +2198,8 @@
           <input type="text" id="monkey-input" oninput="handleMonkeyType(this)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
             class="w-full bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 text-center text-xl font-black text-white focus:outline-none focus:border-indigo-400 tracking-widest font-mono" placeholder="Shu yerga yozing...">
           <div class="flex items-center justify-between">
-            <button onclick="typingHint()" class="text-xs font-black text-slate-400 hover:text-indigo-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Harf ochish</button>
-            <button onclick="typingSkip()" class="text-xs font-black text-slate-500 hover:text-rose-300 transition">Bilmayman — o'tkazish</button>
+            <button id="typing-hint-btn" onclick="typingHint()" class="text-xs font-black text-slate-400 hover:text-indigo-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Bosh harf</button>
+            <button onclick="typingSkip()" class="text-xs font-black text-slate-500 hover:text-rose-300 transition">O'tkazib yuborish <i class="fa-solid fa-forward ml-1"></i></button>
           </div>
         </div>`;
       setTimeout(() => document.getElementById('monkey-input')?.focus(), 60);
@@ -1901,9 +2214,9 @@
         const target = typingTarget[i];
         if (target === ' ') continue;
         if (i < val.length) {
-          el.textContent = target;
+          el.textContent = val[i];
           el.className = val[i].toLowerCase() === target.toLowerCase() ? 'text-emerald-400' : 'text-rose-500 underline';
-        } else if (i < typingState.hints) {
+        } else if (i === 0 && typingState.hinted) {
           el.textContent = target;
           el.className = 'text-indigo-300';
         } else {
@@ -1915,20 +2228,25 @@
         typingState.done = true;
         typingState.chars += typingTarget.length;
         correctCount++;
+        const gain = typingState.hinted ? 7 : 10;
+        typingState.xp += gain;
+        noteWord(gameSessionWords[currentIndex], !typingState.hinted);
         sndCorrect();
         input.classList.add('!border-emerald-400', '!bg-emerald-950/30');
-        FX.floatFrom(input, typingState.hints ? '+6' : '+10', '#a5b4fc');
+        FX.floatFrom(input, `+${gain}`, '#a5b4fc');
         playTTS(typingTarget);
         nextQuestion(650);
       }
     }
 
     function typingHint() {
-      if (!typingState || typingState.done) return;
-      typingState.hints = Math.min(typingTarget.length - 1, typingState.hints + 1);
+      if (!typingState || typingState.done || typingState.hinted) return;
+      typingState.hinted = true;
       const input = document.getElementById('monkey-input');
-      input.value = typingTarget.slice(0, typingState.hints);
+      if (!normText(input.value).startsWith(typingTarget[0].toLowerCase())) input.value = typingTarget[0];
       handleMonkeyType(input);
+      const btn = document.getElementById('typing-hint-btn');
+      if (btn) { btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-lightbulb mr-1"></i> Bosh harf: <b class="text-indigo-300">${escapeHtml(typingTarget[0])}</b>`; }
       input.focus();
       playTone(600, 'triangle', 0.05);
     }
@@ -1936,6 +2254,7 @@
     function typingSkip() {
       if (!typingState || typingState.done) return;
       typingState.done = true;
+      noteWord(gameSessionWords[currentIndex], false);
       sndWrong();
       typingTarget.split('').forEach((ch, i) => {
         const el = document.getElementById(`char-${i}`);
@@ -1943,7 +2262,7 @@
       });
       FX.replay(document.getElementById('typing-display'), 'animate-shake');
       playTTS(typingTarget);
-      nextQuestion(1600);
+      nextQuestion(1800);
     }
 
     // ==========================================
@@ -1960,7 +2279,7 @@
       let order = shuffle(tokens.map((t, i) => i));
       if (tokens.length > 1 && order.every((v, i) => v === i)) order = order.reverse();
       sbState = { tokens, order, picked: [], attempts: 0, solved: false, key: normText(item.word) };
-      setGameStats(counterBadge('sentence-builder'));
+      setGameStats(counterBadge('sentence-builder', ` <span class="ml-1 text-xs font-black text-emerald-300">✓ ${correctCount}</span>`));
 
       stage.innerHTML = `
         <div class="max-w-2xl w-full space-y-5 animate-pop">
@@ -2035,6 +2354,7 @@
       if (user.join(' ') === target.join(' ')) {
         s.solved = true;
         correctCount++;
+        noteWord(item, s.attempts === 0);
         sndCorrect();
         FX.replay(document.getElementById('sentence-dropzone'), 'card-correct');
         document.getElementById('sentence-dropzone').classList.add('!border-emerald-500', '!border-solid');
@@ -2044,8 +2364,8 @@
         playTTS(item.context_sentence);
       } else {
         s.attempts++;
+        if (s.attempts === 1) noteWord(item, false);
         sndWrong();
-        // Noto'g'ri joydagi bo'laklarni qizil ko'rsatamiz
         const zone = document.getElementById('sentence-dropzone');
         FX.replay(zone, 'animate-shake');
         zone.querySelectorAll('button').forEach((b, pos) => {
@@ -2063,120 +2383,213 @@
 
     // ==========================================
     // 7. WORD RUSH — tezlik
+    // Kirish ekrani → 3-2-1 → 60 soniya. Ketma-ket to'g'ri javob ballni ×2/×3/×4 qiladi.
+    // Xato bo'lsa — to'g'ri juftlik qisqa ko'rsatiladi (vaqt to'xtab turadi).
+    // Oxirida: ball, aniqlik, shaxsiy rekord va xatolar ro'yxati.
     // ==========================================
-    let rushTimeLeft = 60;
-    let rushScore = 0;
-    let rushCorrect = 0;
-    let rushAnswered = 0;
-    let rushStreak = 0;
-    let rushActive = false;
-    let rushCurrentTruth = null;
-    let rushLastWord = null;
+    const RUSH_SECONDS = 60;
+    let rush = null;
+
+    function rushBest() { return (stats.prefs && stats.prefs.rushBest) || 0; }
 
     function renderWordRush(stage) {
-      rushTimeLeft = 60;
-      rushScore = 0;
-      rushCorrect = 0;
-      rushAnswered = 0;
-      rushStreak = 0;
-      rushLastWord = null;
-      rushActive = true;
-      updateRushStats();
+      if (!rush) rush = { phase: 'intro' };
+      if (rush.phase === 'intro') {
+        setGameStats(`<span class="px-3 py-1 rounded-xl font-black text-xs bg-rose-500/10 text-rose-300 border border-rose-500/30">⏱ ${RUSH_SECONDS}s</span>`);
+        stage.innerHTML = `
+          <div class="max-w-md w-full text-center space-y-5 animate-pop">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center text-4xl text-white shadow-2xl shadow-rose-500/30"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h2 class="text-3xl font-black text-white">Word Rush</h2>
+              <p class="text-sm text-slate-400 mt-1">${RUSH_SECONDS} soniya ichida iloji boricha ko'p to'g'ri javob bering</p>
+            </div>
+            <div class="grid grid-cols-1 gap-2 text-left">
+              <p class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300"><b class="text-white">1.</b> So'z va tarjima chiqadi — ular <b class="text-emerald-300">mosmi</b> yoki <b class="text-rose-300">yo'qmi</b>?</p>
+              <p class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300"><b class="text-white">2.</b> Ketma-ket to'g'ri javoblar ballni <b class="text-orange-300">×2, ×3, ×4</b> qiladi.</p>
+              <p class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300"><b class="text-white">3.</b> To'g'ri: <b class="text-emerald-300">+1 soniya</b>. Xato: <b class="text-rose-300">−3 soniya</b> va combo yo'qoladi.</p>
+            </div>
+            <p class="text-xs text-slate-500">Shaxsiy rekord: <b class="text-amber-300">${rushBest()}</b> ball · Klaviatura: ← xato, → to'g'ri</p>
+            <button onclick="rushStart()" class="btn-3d shine w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-lg" style="--btn-shadow:#881337"><i class="fa-solid fa-play mr-1"></i> Boshlash</button>
+          </div>`;
+      }
+    }
+
+    function rushStart() {
+      if (!rush || rush.phase !== 'intro' || currentGame !== 'word-rush') return;
+      rush.phase = 'countdown';
+      const stage = document.getElementById('game-stage');
+      let n = 3;
+      const show = () => {
+        if (!rush || rush.phase !== 'countdown' || currentGame !== 'word-rush') return;
+        if (n === 0) { rushBegin(); return; }
+        stage.innerHTML = `<div class="text-8xl font-black text-white heading-font bounce-in">${n}</div>`;
+        playTone(n === 1 ? 880 : 660, 'triangle', 0.12);
+        n--;
+        setTimeout(show, 650);
+      };
+      show();
+    }
+
+    function rushBegin() {
+      Object.assign(rush, {
+        phase: 'play', active: true, paused: false,
+        timeLeft: RUSH_SECONDS * 1000, lastTick: Date.now(),
+        score: 0, correct: 0, answered: 0, streak: 0, bestStreak: 0,
+        mistakes: [], lastWord: null, truth: null, item: null
+      });
       clearInterval(gameTimer);
-      gameTimer = setInterval(() => {
-        if (!rushActive) return;
-        rushTimeLeft--;
-        updateRushStats();
-        if (rushTimeLeft <= 0) endWordRush();
-      }, 1000);
-      nextRushWord(stage);
+      gameTimer = setInterval(rushTick, 100);
+      rushNext();
     }
 
-    function updateRushStats() {
-      setGameProgress((60 - Math.min(60, rushTimeLeft)) / 60);
-      setGameStats(`<span class="px-3 py-1 rounded-xl font-black text-sm ${rushTimeLeft <= 10 ? 'bg-rose-500 text-white animate-pulse' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}">⏱ ${Math.max(0, rushTimeLeft)}s</span> <span class="ml-1 text-sm font-black text-white">${rushScore}</span>`);
+    function rushMultiplier() { return rush ? Math.min(4, 1 + Math.floor(rush.streak / 3)) : 1; }
+
+    function rushTick() {
+      if (!rush || !rush.active || currentGame !== 'word-rush') return;
+      const now = Date.now();
+      if (!rush.paused) rush.timeLeft -= (now - rush.lastTick);
+      rush.lastTick = now;
+      rushUpdateHud();
+      if (rush.timeLeft <= 0) rushEnd();
     }
 
-    function endWordRush() {
-      if (!rushActive) return;
-      rushActive = false;
-      clearInterval(gameTimer);
-      finishGame("Vaqt tugadi! ⏱", `${rushScore} ball · ${rushAnswered} ta javob`, rushCorrect, Math.max(1, rushAnswered), Math.min(150, Math.round(rushScore / 2)));
+    function rushUpdateHud() {
+      const secs = Math.max(0, Math.ceil(rush.timeLeft / 1000));
+      const bar = document.getElementById('rush-timebar');
+      if (bar) {
+        bar.style.width = `${Math.max(0, Math.min(1, rush.timeLeft / (RUSH_SECONDS * 1000))) * 100}%`;
+        bar.className = `h-full rounded-full transition-[width] duration-100 ${secs <= 10 ? 'bg-rose-500' : 'bg-gradient-to-r from-rose-500 to-orange-400'}`;
+      }
+      setGameStats(`<span class="px-3 py-1 rounded-xl font-black text-sm ${secs <= 10 ? 'bg-rose-500 text-white animate-pulse' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}">⏱ ${secs}s</span> <span class="ml-1 text-sm font-black text-white">${rush.score}</span>`);
     }
 
-    function nextRushWord(stage = document.getElementById('game-stage')) {
-      if (!rushActive) return;
-      let candidates = gameSessionWords.filter(w => w !== rushLastWord);
+    function rushNext() {
+      if (!rush || !rush.active) return;
+      let candidates = gameSessionWords.filter(w => w !== rush.lastWord);
       if (!candidates.length) candidates = gameSessionWords;
       const item = candidates[Math.floor(Math.random() * candidates.length)];
-      rushLastWord = item;
+      rush.lastWord = item;
+      rush.item = item;
       const wrong = distractorMeanings(item, 1)[0];
-      rushCurrentTruth = !wrong || Math.random() > 0.5;
-      const shown = rushCurrentTruth ? meaningOf(item) : wrong;
+      rush.truth = !wrong || Math.random() > 0.5;
+      rush.shown = rush.truth ? meaningOf(item) : wrong;
+      const mult = rushMultiplier();
 
-      stage.innerHTML = `
-        <div class="max-w-md w-full space-y-7 text-center animate-pop">
-          <div>
-            <span class="text-[10px] text-rose-400 font-black uppercase tracking-widest">To'g'rimi yoki xato?</span>
-            <h2 class="text-4xl sm:text-5xl font-black text-white heading-font mt-1 break-words">${escapeHtml(item.word)}</h2>
+      document.getElementById('game-stage').innerHTML = `
+        <div class="max-w-md w-full space-y-5 text-center">
+          <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="rush-timebar" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-400" style="width:100%"></div></div>
+          <div class="flex items-center justify-between text-xs font-black">
+            <span class="text-slate-400">Ball: <span class="text-white text-base">${rush.score}</span></span>
+            <span class="${mult > 1 ? 'text-orange-300' : 'text-slate-500'}">${mult > 1 ? `🔥 ×${mult} combo` : 'combo ×1'}</span>
+          </div>
+          <div id="rush-card" class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900 border-2 border-rose-500/25 animate-pop">
+            <h2 class="text-4xl sm:text-5xl font-black text-white heading-font break-words">${escapeHtml(item.word)}</h2>
             <p class="text-slate-500 font-black text-xl my-2">=</p>
-            <p class="text-xl sm:text-2xl text-slate-200 font-extrabold">${escapeHtml(shown)}</p>
-            ${rushStreak >= 3 ? `<p class="mt-2 text-xs font-black text-orange-300">🔥 ${rushStreak} ketma-ket</p>` : ''}
+            <p class="text-xl sm:text-2xl text-slate-200 font-extrabold leading-snug">${escapeHtml(rush.shown)}</p>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <button onclick="handleRushChoice(false)" id="rush-no" class="btn-3d py-4 bg-rose-600 font-black rounded-2xl text-base text-white flex items-center justify-center gap-2" style="--btn-shadow:#881337"><i class="fa-solid fa-xmark"></i> XATO</button>
-            <button onclick="handleRushChoice(true)" id="rush-yes" class="btn-3d py-4 bg-emerald-600 font-black rounded-2xl text-base text-white flex items-center justify-center gap-2" style="--btn-shadow:#065f46"><i class="fa-solid fa-check"></i> TO'G'RI</button>
+            <button onclick="handleRushChoice(false)" id="rush-no" class="btn-3d py-5 bg-rose-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2" style="--btn-shadow:#881337"><i class="fa-solid fa-xmark"></i> XATO</button>
+            <button onclick="handleRushChoice(true)" id="rush-yes" class="btn-3d py-5 bg-emerald-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2" style="--btn-shadow:#065f46"><i class="fa-solid fa-check"></i> TO'G'RI</button>
           </div>
           <p class="hidden sm:block text-[11px] text-slate-500">Klaviatura: ← xato · → to'g'ri</p>
         </div>`;
+      rushUpdateHud();
     }
 
     function handleRushChoice(userSaidTrue) {
-      if (!rushActive || currentGame !== 'word-rush') return;
-      rushAnswered++;
+      if (!rush || !rush.active || rush.paused || currentGame !== 'word-rush') return;
+      rush.answered++;
       const btn = document.getElementById(userSaidTrue ? 'rush-yes' : 'rush-no');
-      if (userSaidTrue === rushCurrentTruth) {
-        rushCorrect++;
-        rushStreak++;
-        const pts = 10 + Math.min(10, Math.floor(rushStreak / 3) * 2);
-        rushScore += pts;
-        rushTimeLeft += 2;
+      const item = rush.item;
+      if (userSaidTrue === rush.truth) {
+        const mult = rushMultiplier();
+        const pts = 10 * mult;
+        rush.correct++;
+        rush.streak++;
+        rush.bestStreak = Math.max(rush.bestStreak, rush.streak);
+        rush.score += pts;
+        rush.timeLeft += 1000;
+        noteWord(item, true);
         sndCorrect();
-        FX.floatFrom(btn, `+${pts} · +2s`, '#6ee7b7');
-      } else {
-        rushStreak = 0;
-        rushTimeLeft = Math.max(0, rushTimeLeft - 3);
-        sndWrong();
-        FX.floatFrom(btn, '−3s', '#fda4af');
-        FX.replay(document.getElementById('game-stage'), 'animate-shake');
+        FX.floatFrom(btn, `+${pts}`, '#6ee7b7');
+        if (rushMultiplier() > mult) FX.combo(rush.streak);
+        rushNext();
+        return;
       }
-      updateRushStats();
-      if (rushTimeLeft <= 0) { endWordRush(); return; }
-      nextRushWord();
+      // Xato: combo yo'qoladi, −3s, to'g'ri juftlik qisqa ko'rsatiladi (vaqt to'xtaydi)
+      rush.streak = 0;
+      rush.timeLeft = Math.max(0, rush.timeLeft - 3000);
+      noteWord(item, false);
+      if (!rush.mistakes.some(m => m === item)) rush.mistakes.push(item);
+      sndWrong();
+      FX.floatFrom(btn, '−3s', '#fda4af');
+      if (rush.timeLeft <= 0) { rushEnd(); return; }
+      rush.paused = true;
+      const card = document.getElementById('rush-card');
+      if (card) {
+        card.classList.add('animate-shake');
+        card.classList.replace('border-rose-500/25', 'border-rose-500');
+        card.innerHTML = `
+          <p class="text-[10px] uppercase font-black tracking-widest text-rose-300">${rush.truth ? "Bu juftlik to'g'ri edi" : "Bu juftlik xato edi"}</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-white heading-font mt-2 break-words">${escapeHtml(item.word)}</h2>
+          <p class="text-lg sm:text-xl text-emerald-300 font-extrabold mt-2">= ${escapeHtml(meaningOf(item))}</p>`;
+      }
+      document.querySelectorAll('#rush-no, #rush-yes').forEach(b => { b.disabled = true; b.classList.add('opacity-50'); });
+      setTimeout(() => {
+        if (!rush || !rush.active) return;
+        rush.paused = false;
+        rush.lastTick = Date.now();
+        rushNext();
+      }, 1300);
+    }
+
+    function rushEnd() {
+      if (!rush || !rush.active) return;
+      rush.active = false;
+      clearInterval(gameTimer);
+      const best = rushBest();
+      const isRecord = rush.score > best;
+      if (isRecord) {
+        stats.prefs = stats.prefs || {};
+        stats.prefs.rushBest = rush.score;
+        saveStats();
+      }
+      const acc = rush.answered ? Math.round(rush.correct / rush.answered * 100) : 0;
+      const extra = `
+        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-400 font-bold">Ball</span><span class="font-black text-white text-lg">${rush.score} ${isRecord ? '<span class="ml-1 px-2 py-0.5 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black align-middle">YANGI REKORD!</span>' : ''}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs"><span class="text-slate-400 font-bold">Aniqlik</span><span class="font-black text-emerald-300">${acc}%</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-slate-400 font-bold">Eng uzun seriya</span><span class="font-black text-orange-300">🔥 ${rush.bestStreak}</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-slate-400 font-bold">Shaxsiy rekord</span><span class="font-black text-amber-300">${Math.max(best, rush.score)}</span></div>
+          ${rush.mistakes.length ? `
+            <div class="pt-2 border-t border-slate-800">
+              <p class="text-[10px] uppercase font-black text-rose-300 mb-1">Xato qilingan so'zlar</p>
+              ${rush.mistakes.slice(0, 6).map(w => `<p class="text-xs"><b class="text-white">${escapeHtml(w.word)}</b> <span class="text-slate-400">— ${escapeHtml(meaningOf(w))}</span></p>`).join('')}
+            </div>` : ''}
+        </div>`;
+      if (isRecord) setTimeout(() => FX.confetti(160), 300);
+      finishGame(isRecord ? "Yangi rekord! 🏆" : "Vaqt tugadi! ⏱", `${rush.answered} ta javob · ${rush.correct} tasi to'g'ri`,
+        rush.correct, Math.max(1, rush.answered), Math.min(150, Math.round(rush.score / 3)), { extra });
     }
 
     // ==========================================
-    // YODLASH YO'LI: yangi so'zlar 7 ta o'yinda ketma-ket
+    // YODLASH YO'LI: yangi so'zlar 7 ta o'yinda ketma-ket (10 tadan)
     // ==========================================
     function learnAvailability(deck = getActiveDeck()) {
       const today = DateUtil.today();
-      const plan = getDailyPlan();
-      const saved = stats.learn && stats.learn.day === today && deck && stats.learn.deckId === deck.id ? stats.learn : null;
       if (!deck) return { state: 'empty', words: [] };
+      const saved = stats.learn && stats.learn.day === today && stats.learn.deckId === deck.id && !stats.learn.practice ? stats.learn : null;
       if (saved) {
         const words = saved.wordIds.map(id => deck.words.find(w => w.id === id)).filter(Boolean);
         if (words.length) return { state: 'resume', words, saved };
       }
       const deckNew = deck.words.filter(w => SRS.isNew(w) && hasMeaning(w));
-      const availableNew = deckNew.filter(w => w.learnDay <= today).sort((a, b) => a.learnDay.localeCompare(b.learnDay));
       const pendingAI = deck.words.filter(w => SRS.isNew(w) && !hasMeaning(w)).length;
-      if (plan.rescue || plan.backlogBlocked) return { state: 'blocked', words: [], plan };
-      const slots = Math.max(0, SRS_CONFIG.DAILY_NEW_LIMIT - plan.day.news);
-      if (availableNew.length && slots > 0) return { state: 'new', words: availableNew.slice(0, slots), pendingAI };
+      if (deckNew.length) return { state: 'new', words: deckNew.slice(0, LEARN_BATCH), remaining: deckNew.length, pendingAI };
       const learnedToday = deck.words.filter(w => w.lastReviewed && DateUtil.keyOf(new Date(w.lastReviewed)) === today && hasMeaning(w));
-      if (availableNew.length && slots === 0) return { state: 'limit', words: learnedToday, upcoming: availableNew.length };
-      const nextDay = deckNew.map(w => w.learnDay).sort()[0];
-      return { state: deckNew.length ? 'later' : 'done', words: learnedToday.length >= 2 ? learnedToday : [], nextDay, pendingAI };
+      return { state: 'done', words: learnedToday.length >= 2 ? learnedToday : [], pendingAI };
     }
 
     function renderLearnHero() {
@@ -2184,14 +2597,15 @@
       if (!box) return;
       const deck = getActiveDeck();
       const info = learnAvailability(deck);
-      const chips = ws => ws.slice(0, 8).map(w => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${escapeHtml(w.word)}</span>`).join('') +
-        (ws.length > 8 ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">+${ws.length - 8}</span>` : '');
+      const chips = ws => ws.slice(0, 10).map(w => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${escapeHtml(w.word)}</span>`).join('') +
+        (ws.length > 10 ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">+${ws.length - 10}</span>` : '');
       const steps = (current = -1) => `
         <div class="flex items-center gap-1.5 sm:gap-2 mt-4">
           ${GAMES.map((g, i) => `
             <div title="${g.short}" class="flex-1 h-2 rounded-full ${i < current ? 'bg-emerald-400' : i === current ? 'bg-white animate-pulse' : 'bg-white/15'}"></div>`).join('')}
         </div>
         <div class="hidden sm:flex justify-between mt-1.5 text-[10px] font-bold text-slate-400">${GAMES.map(g => `<span>${g.short}</span>`).join('')}</div>`;
+      const weak = getScopeWords('weak', deck);
 
       let html;
       if (info.state === 'resume') {
@@ -2199,7 +2613,7 @@
         html = `
           <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · davom etish</p>
           <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">${step}/7 bosqich bajarildi</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[step]].title}</b> · ${info.words.length} ta so'z</p>
+          <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[Math.min(step, 6)]].title}</b> · ${info.words.length} ta so'z</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(step)}
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
@@ -2209,50 +2623,44 @@
       } else if (info.state === 'new') {
         const mins = Math.max(8, Math.round(info.words.length * 1.4));
         html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · 7 ta o'yin</p>
-          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">Bugungi ${info.words.length} ta yangi so'zni yodlang</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Tanishish → Juftlash → Test → Kontekst → Yozish → Gap tuzish → Tezlik · ~${mins} daqiqa</p>
+          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · 7 ta o'yin · ${deckLevel(deck)}</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
+          <p class="text-sm text-violet-100/80 mt-1">Tanishish → Juftlash → Test → Kontekst → Yozish → Gap tuzish → Tezlik · ~${mins} daqiqa${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(-1)}
           <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
             <button onclick="startLearnPath()" class="btn-3d shine px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
-            <p class="text-xs text-violet-100/70">Tugagach so'zlar ertangi takrorlashga avtomatik qo'shiladi.</p>
+            <p class="text-xs text-violet-100/70">Tugagach so'zlar takrorlash jadvaliga avtomatik qo'shiladi.</p>
           </div>`;
-      } else if (info.state === 'blocked') {
-        html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
-          <h3 class="text-2xl font-black text-white mt-1">Avval takrorlashni tugatamiz</h3>
-          <p class="text-sm text-violet-100/80 mt-1">${info.plan.rescue ? "Qaytganingiz yaxshi! Bugun faqat eng muhim so'zlarni takrorlaymiz." : "Takrorlash navbati katta. Eski so'zlar unutilmasligi uchun bugun yangi so'z berilmaydi."}</p>
-          <button onclick="openReview(true)" class="btn-3d mt-5 px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base inline-flex items-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-rotate"></i> Takrorlashga o'tish</button>`;
-      } else if (info.state === 'limit') {
-        html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
-          <h3 class="text-2xl font-black text-white mt-1">Bugungi yangi so'zlar yodlandi ✅</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Kuniga ${SRS_CONFIG.DAILY_NEW_LIMIT} ta — miya uchun eng to'g'ri me'yor. Yana ${info.upcoming} ta so'z keyingi kunlarda ochiladi.</p>
-          ${info.words.length >= 2 ? `<button onclick="startLearnPath(null, true)" class="btn-3d mt-5 px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center gap-2" style="--btn-shadow:#4c1d95"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}`;
-      } else if (info.state === 'later') {
-        html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
-          <h3 class="text-2xl font-black text-white mt-1">${info.words.length ? "Bugungi bo'lak yodlandi ✅" : "Keyingi bo'lak tez orada"}</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Keyingi yangi so'zlar ${info.nextDay ? `<b>${DateUtil.short(info.nextDay)}</b> kuni` : 'keyinroq'} ochiladi.${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
-          ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d mt-5 px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center gap-2" style="--btn-shadow:#4c1d95"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}`;
       } else {
         html = `
           <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
           <h3 class="text-2xl font-black text-white mt-1">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan 🎉" : "Hali so'z yo'q"}</h3>
-          <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni kunlarga bo'lib, 7 ta o'yinda yodlatadi."}</p>
-          <button onclick="switchTab('add')" class="btn-3d mt-5 px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>`;
+          <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni 7 ta o'yinda yodlatadi."}${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#4c1d95"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}
+            <button onclick="switchTab('add')" class="btn-3d px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
+          </div>`;
+      }
+
+      // Xato qilingan so'zlar bo'lsa — qayta yodlashni taklif qilamiz
+      if (weak.length >= 2 && info.state !== 'resume') {
+        html += `
+          <div class="mt-4 p-3 rounded-2xl bg-rose-500/15 border border-rose-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-white/90"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i> <b>${weak.length} ta so'zda</b> ko'p xato qilingansiz — ularni qayta yodlash tavsiya etiladi.</p>
+            <button onclick="relearnWords('${weak.slice(0, 12).map(w => w.id).join(',')}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-black text-xs" style="--btn-shadow:#fecdd3"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta yodlash</button>
+          </div>`;
       }
 
       // Faol to'plamda yangi so'z qolmagan, lekin boshqa to'plamda bor bo'lsa — o'sha yerga yo'naltiramiz
-      if (info.state !== 'new' && info.state !== 'resume' && info.state !== 'blocked') {
+      if (info.state === 'done') {
         const other = getDailyPlan().news.filter(x => !deck || x.deck.id !== deck.id);
         if (other.length) {
           const od = other[0].deck;
           const cnt = other.filter(x => x.deck.id === od.id).length;
           html += `
             <div class="mt-4 p-3 rounded-2xl bg-white/10 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p class="text-xs text-white/90"><b>"${escapeHtml(od.title)}"</b> to'plamida bugun yodlanadigan ${cnt} ta yangi so'z bor.</p>
+              <p class="text-xs text-white/90"><b>"${escapeHtml(od.title)}"</b> to'plamida ${cnt} ta yangi so'z bor.</p>
               <button onclick="startLearnPath('${od.id}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-violet-700 font-black text-xs" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-graduation-cap mr-1"></i> O'shani yodlash</button>
             </div>`;
         }
@@ -2270,7 +2678,7 @@
     }
 
     function persistLearn() {
-      if (learnSession) {
+      if (learnSession && !learnSession.practice) {
         const { words, ...rest } = learnSession;
         stats.learn = rest;
       }
@@ -2285,8 +2693,25 @@
       showToast("Yodlash yo'li qaytadan boshlanadi", 'info');
     }
 
+    // Xato qilingan so'zlarni 7 ta o'yinda qayta yodlash (takrorlash jadvali o'zgarmaydi)
+    function relearnWords(idList) {
+      const ids = String(idList || '').split(',').filter(Boolean);
+      const byId = new Map(allWords().map(x => [x.w.id, x]));
+      let words = ids.map(id => byId.get(id)).filter(Boolean).map(x => x.w).filter(hasMeaning);
+      if (!words.length) { showToast("Qayta yodlash uchun so'z topilmadi", 'error'); return; }
+      const owner = byId.get(words[0].id).deck;
+      // Juftlash va testlar uchun kamida 3 ta so'z kerak — kam bo'lsa, shu to'plamdan qo'shamiz
+      if (words.length < 3) {
+        const extra = shuffle(owner.words.filter(w => hasMeaning(w) && !words.includes(w))).slice(0, 3 - words.length);
+        words = words.concat(extra);
+      }
+      document.getElementById('result-modal').classList.add('hidden');
+      if (currentGame) { stopGameTimers(); currentGame = ''; }
+      startLearnPath(owner.id, true, words.slice(0, 12));
+    }
+
     // practice=true: allaqachon o'rganilgan so'zlarni qayta mashq (SRS jadvali o'zgarmaydi)
-    function startLearnPath(deckId, practice = false) {
+    function startLearnPath(deckId, practice = false, wordsOverride = null) {
       if (deckId && decks.some(d => d.id === deckId)) {
         activeDeckId = deckId;
         initDeckUI();
@@ -2296,19 +2721,19 @@
       const today = DateUtil.today();
 
       if (practice) {
-        const words = info.words.length ? info.words : getScopeWords('today', deck);
+        const words = wordsOverride || (info.words.length ? info.words : getScopeWords('today', deck));
         if (words.length < 2) { showToast("Mashq uchun kamida 2 ta so'z kerak", 'error'); return; }
-        learnSession = { day: today, deckId: deck.id, wordIds: words.map(w => w.id), step: 0, results: [], words: words.slice(0, 12), practice: true };
+        learnSession = { day: today, deckId: deck.id, wordIds: words.map(w => w.id), step: 0, results: [], errors: {}, words: words.slice(0, 12), practice: true };
       } else if (info.state === 'resume') {
-        learnSession = { ...info.saved, words: info.words };
+        learnSession = { errors: {}, ...info.saved, words: info.words };
       } else if (info.state === 'new') {
-        learnSession = { day: today, deckId: deck.id, wordIds: info.words.map(w => w.id), step: 0, results: [], words: info.words };
+        learnSession = { day: today, deckId: deck.id, wordIds: info.words.map(w => w.id), step: 0, results: [], errors: {}, words: info.words };
       } else {
         renderGamesHub();
         showToast("Hozir yodlash uchun yangi so'z yo'q", 'info');
         return;
       }
-      if (!learnSession.practice) persistLearn();
+      persistLearn();
       switchTab('vocab');
       startLearnStep();
     }
@@ -2321,7 +2746,7 @@
         // bu o'yin uchun mos so'z bo'lmasa (masalan, misol gaplar yo'q) — bosqichni o'tkazamiz
         learnSession.results[learnSession.step] = { skipped: true };
         learnSession.step++;
-        if (!learnSession.practice) persistLearn();
+        persistLearn();
       }
       completeLearnPath();
     }
@@ -2329,13 +2754,13 @@
     function renderLearnStepper() {
       const box = document.getElementById('learn-stepper');
       if (!learnSession) { box.classList.add('hidden'); return; }
-      const cur = learnSession.step;
+      const cur = Math.min(learnSession.step, 6);
       box.classList.remove('hidden');
       box.innerHTML = `
         <div class="flex items-center justify-between gap-1 sm:gap-2">
           ${GAMES.map((g, i) => {
-            const done = i < cur;
-            const active = i === cur;
+            const done = i < learnSession.step;
+            const active = i === learnSession.step;
             return `
               <div class="flex-1 flex flex-col items-center gap-1 min-w-0">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-sm border-2 transition ${done
@@ -2351,21 +2776,26 @@
         <p class="sm:hidden text-center text-xs font-black text-slate-300 mt-2">${cur + 1}/7 · ${GAME_BY_ID[LEARN_STEPS[cur]].short}</p>`;
     }
 
-    function finishLearnStep(correct, total, xp) {
+    function finishLearnStep(correct, total, xp, opts = {}) {
       const step = learnSession.step;
       const game = GAME_BY_ID[LEARN_STEPS[step]];
-      learnSession.results[step] = { correct, total };
+      learnSession.results[step] = opts.noScore ? { info: true, total } : { correct, total };
       learnSession.step++;
-      if (!learnSession.practice) persistLearn();
-      recordAnswers(correct, total);
+      persistLearn();
+      if (!opts.noScore) recordAnswers(correct, total);
       addXP(xp);
 
       if (learnSession.step >= LEARN_STEPS.length) { completeLearnPath(); return; }
       const next = GAME_BY_ID[LEARN_STEPS[learnSession.step]];
       renderLearnStepper();
+      const ratio = total ? correct / total : 1;
+      const lowNote = !opts.noScore && ratio < 0.6
+        ? `<p class="p-3 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-xs font-bold text-amber-200 text-left"><i class="fa-solid fa-lightbulb mr-1"></i> Bu bosqichda xatolar ko'p bo'ldi. Yo'l oxirida xato qilingan so'zlarni qayta yodlashni taklif qilamiz.</p>`
+        : '';
       showResultModal(`${game.short} bosqichi tugadi!`, `${learnSession.step}/7 bosqich bajarildi`, correct, total, xp, {
         skipRecord: true,
-        extra: `
+        noScore: opts.noScore,
+        extra: `${opts.extra || ''}${lowNote}
           <div class="p-3 rounded-2xl border-2 flex items-center gap-3 text-left" style="border-color: rgba(${next.accent}, .4); background: rgba(${next.accent}, .1)">
             <span class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background: rgb(${next.accent})"><i class="${next.icon}"></i></span>
             <div class="min-w-0"><p class="text-[10px] uppercase font-black text-slate-400">Keyingi bosqich</p><p class="text-sm font-black text-white truncate">${next.title} · ${next.short}</p></div>
@@ -2386,12 +2816,12 @@
       closeGameArena();
     }
 
-    // Kun rejasi to'liq bajarilgan bo'lsa, kunni yopamiz va streakni oshiramiz
+    // Kun yopiladi: barcha takrorlashlar bajarilgan va (yangi so'z qolmagan yoki bugun yodlangan)
     function markDayIfComplete() {
       const today = DateUtil.today();
       const plan = getDailyPlan();
       const day = getDayLog(today);
-      if (plan.queue.length === 0 && plan.news.length === 0 && (day.reviews + day.news) > 0) {
+      if (plan.queue.length === 0 && (plan.news.length === 0 || day.news > 0) && (day.reviews + day.news) > 0) {
         day.completed = true;
         if (stats.lastStreakDay !== today) {
           stats.streak = stats.lastStreakDay === DateUtil.addDays(today, -1) ? (stats.streak || 0) + 1 : 1;
@@ -2406,18 +2836,26 @@
 
     function completeLearnPath() {
       const session = learnSession;
-      const results = session.results.filter(r => r && !r.skipped);
+      const results = session.results.filter(r => r && !r.skipped && !r.info);
       const sumC = results.reduce((s, r) => s + r.correct, 0);
       const sumT = results.reduce((s, r) => s + r.total, 0);
       const acc = sumT ? sumC / sumT : 1;
       let introduced = 0;
+      const today = DateUtil.today();
+
+      // So'zlar bo'yicha xatolar: eng ko'p xato qilinganlari birinchi
+      const errors = session.errors || {};
+      const weak = session.words
+        .filter(w => (errors[w.id] || 0) > 0)
+        .sort((a, b) => (errors[b.id] || 0) - (errors[a.id] || 0));
+      const veryWeak = weak.filter(w => errors[w.id] >= 2);
 
       if (!session.practice) {
-        // So'zlar SRS ga kiradi: natijaga qarab birinchi baho
-        const q = acc >= 0.85 ? 5 : acc >= 0.6 ? 4 : 3;
-        const today = DateUtil.today();
+        // So'zlar takrorlash jadvaliga kiradi: so'zning o'z xatolariga qarab birinchi baho
         session.words.forEach(w => {
           if (SRS.isNew(w)) {
+            const e = errors[w.id] || 0;
+            const q = e === 0 ? 5 : e === 1 ? 4 : 3;
             Object.assign(w, SRS.schedule(w, q, today));
             w.lastReviewed = Date.now();
             w.lastQuality = q;
@@ -2427,8 +2865,8 @@
         getDayLog(today).news += introduced;
         stats.lastReviewDay = today;
         stats.learn = null;
-        saveDecks();
       }
+      saveDecks();
       learnSession = null;
       document.getElementById('learn-stepper').classList.add('hidden');
       const streakUp = session.practice ? false : markDayIfComplete();
@@ -2436,28 +2874,43 @@
       addXP(bonus);
       refreshReviewUI();
 
+      // Tavsiya: natija past yoki bir nechta so'zda ko'p xato bo'lsa — qayta yodlash
+      const low = acc < 0.7;
+      const recommend = (low || veryWeak.length >= 1 || weak.length >= 3) && weak.length
+        ? relearnBlock(low ? weak : (veryWeak.length ? veryWeak : weak), low)
+        : '';
+      const deck = decks.find(d => d.id === session.deckId);
+      const moreNew = !session.practice && deck ? deck.words.filter(w => SRS.isNew(w) && hasMeaning(w)).length : 0;
+
       currentGame = '';
       showResultModal(
-        session.practice ? "Mashq tugadi! 💪" : `🎓 ${introduced || session.words.length} ta so'z yodlandi!`,
-        session.practice ? "So'zlar yana bir bor mustahkamlandi." : "Ertaga ular Takrorlash bo'limida qayta so'raladi — shunda uzoq xotiraga o'tadi.",
+        session.practice ? "Qayta yodlash tugadi! 💪" : low ? "Yo'l tugadi — lekin hali mustahkam emas" : `🎓 ${introduced || session.words.length} ta so'z yodlandi!`,
+        session.practice
+          ? (weak.length ? "Ba'zi so'zlarda hali xato bor — ularni yana mashq qiling." : "Barcha so'zlar endi mustahkam!")
+          : "So'zlar takrorlash jadvaliga qo'shildi: ular kerakli kunlarda qayta so'raladi.",
         sumC, Math.max(1, sumT), bonus, {
           skipRecord: true,
-          big: true,
+          big: !low,
           extra: `
+            ${recommend}
             <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
-              <p class="text-[10px] uppercase font-black text-slate-400 mb-2">Bosqichlar natijasi</p>
+              <p class="text-[10px] uppercase font-black text-slate-400 mb-2">Bosqichlar natijasi · umumiy aniqlik ${Math.round(acc * 100)}%</p>
               <div class="grid grid-cols-7 gap-1.5">
                 ${GAMES.map((g, i) => {
                   const r = session.results[i];
-                  const pct = r && !r.skipped && r.total ? Math.round(r.correct / r.total * 100) : null;
-                  return `<div class="text-center"><div class="h-9 rounded-lg flex items-center justify-center text-xs text-white" style="background: rgba(${g.accent}, ${pct === null ? .15 : .25 + (pct / 100) * .6})"><i class="${g.icon}"></i></div><p class="text-[9px] font-black mt-1 ${pct === null ? 'text-slate-600' : 'text-slate-300'}">${pct === null ? '—' : pct + '%'}</p></div>`;
+                  const pct = r && !r.skipped && !r.info && r.total ? Math.round(r.correct / r.total * 100) : null;
+                  const label = r && r.info ? '✓' : pct === null ? '—' : pct + '%';
+                  const alpha = r && r.info ? .6 : pct === null ? .15 : .25 + (pct / 100) * .6;
+                  return `<div class="text-center"><div class="h-9 rounded-lg flex items-center justify-center text-xs text-white" style="background: rgba(${g.accent}, ${alpha})"><i class="${g.icon}"></i></div><p class="text-[9px] font-black mt-1 ${pct !== null && pct < 60 ? 'text-rose-300' : 'text-slate-300'}">${label}</p></div>`;
                 }).join('')}
               </div>
               ${streakUp ? `<p class="text-xs font-black text-orange-300 mt-3">🔥 Streak: ${currentStreak()} kun!</p>` : ''}
             </div>`,
-          actions: `
-            <button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
-            <button onclick="document.getElementById('result-modal').classList.add('hidden'); closeGameArena(); switchTab('home');" class="btn-3d flex-1 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#3730a3">Bosh sahifa</button>`
+          actions: moreNew && !low
+            ? `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
+               <button onclick="document.getElementById('result-modal').classList.add('hidden'); startLearnPath('${session.deckId}')" class="btn-3d flex-[2] py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#3730a3">Keyingi ${Math.min(LEARN_BATCH, moreNew)} ta so'z <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+            : `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
+               <button onclick="document.getElementById('result-modal').classList.add('hidden'); closeGameArena(); switchTab('home');" class="btn-3d flex-1 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#3730a3">Bosh sahifa</button>`
         });
     }
 
@@ -2467,18 +2920,21 @@
       if (!document.getElementById('result-modal').classList.contains('hidden')) return;
       const typing = e.target && e.target.matches && e.target.matches('input, textarea, select');
       if (currentGame === 'word-rush') {
+        if (rush && rush.phase === 'intro' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rushStart(); return; }
         if (e.key === 'ArrowLeft') { e.preventDefault(); handleRushChoice(false); }
         if (e.key === 'ArrowRight') { e.preventDefault(); handleRushChoice(true); }
         return;
       }
       if (typing) return;
       if (currentGame === 'flashcards') {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipFlashcard(); }
-        else if (fcFlipped && e.key === '1') answerFlashcard(false);
-        else if (fcFlipped && e.key === '2') answerFlashcard(true);
+        if (e.key === ' ') { e.preventDefault(); flipFlashcard(); }
+        else if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); nextFlashcard(); }
       } else if (currentGame === 'multiple-choice' && /^[1-4]$/.test(e.key)) {
         const btn = document.querySelector(`#mc-options-container [data-key="${e.key}"]`);
         if (btn) handleMultipleChoiceClick(btn);
+      } else if (currentGame === 'fill-gap' && e.key === 'Enter') {
+        e.preventDefault();
+        if (gapState && gapState.roundDone) gapNextRound(); else gapCheck();
       }
     });
 
@@ -2549,7 +3005,9 @@
             const newDeck = {
               id: 'deck-' + Date.now(),
               title: deckTitle.toUpperCase(),
-              date: new Date().toISOString().split('T')[0],
+              date: DateUtil.today(),
+              source: 'scan',
+              level: 'C1', // skaner B2/C1 akademik so'zlarni ajratadi; o'yinlar sahifasida o'zgartirish mumkin
               words: wordsList
                 .filter(w => w && typeof w.word === 'string' && w.word.trim())
                 .map(w => SRS.initWord({ ...w }, DateUtil.today()))
@@ -2852,42 +3310,31 @@
       return out;
     }
 
+    // Cheklovlar yo'q: vaqti kelgan barcha so'zlar takrorlanadi, barcha yangi so'zlar yodlash uchun ochiq.
+    // (Takrorlash 20 tadan, yodlash 10 tadan sessiyalarga bo'linadi — bu limit emas, qulaylik uchun.)
     function getDailyPlan() {
       const today = DateUtil.today();
       const endOfToday = DateUtil.startOf(DateUtil.addDays(today, 1));
       const day = stats.days[today] || { reviews: 0, news: 0, completed: false };
-      const rescue = stats.rescueDay === today;
       const items = allWords();
 
       // 1) Takrorlashlar: eng kechikkan, keyin eng past ease birinchi
-      const due = items
+      const reviews = items
         .filter(({ w }) => SRS.isDue(w, endOfToday))
         .sort((a, b) => (a.w.nextDate - b.w.nextDate) || (a.w.ease - b.w.ease));
 
-      const reviewCap = rescue ? SRS_CONFIG.RESCUE_LIMIT : SRS_CONFIG.DAILY_REVIEW_LIMIT;
-      const reviewSlots = Math.max(0, reviewCap - day.reviews);
-      const reviews = due.slice(0, reviewSlots);
-
-      // 2) Yangi so'zlar: faqat navbat kichik bo'lsa va qutqarish rejimi bo'lmasa
-      const newCandidates = items
-        .filter(({ w }) => SRS.isNew(w) && w.learnDay <= today)
-        .sort((a, b) => a.w.learnDay.localeCompare(b.w.learnDay));
-      // Kun boshidagi navbat hajmi (bugun bajarilganlar ham hisobga olinadi)
-      const backlogBlocked = (due.length + day.reviews) >= SRS_CONFIG.BACKLOG_BLOCK;
-      const newSlots = (rescue || backlogBlocked) ? 0 : Math.max(0, SRS_CONFIG.DAILY_NEW_LIMIT - day.news);
-      const news = newCandidates.slice(0, newSlots);
+      // 2) Yangi so'zlar: hammasi ochiq (7 ta o'yinda yodlanadi)
+      const news = items
+        .filter(({ w }) => SRS.isNew(w) && hasMeaning(w))
+        .sort((a, b) => String(a.w.learnDay).localeCompare(String(b.w.learnDay)));
 
       return {
         today,
         reviews,
-        news,             // bugun yodlash mumkin bo'lgan yangi so'zlar (7 ta o'yinda o'rganiladi)
+        news,             // yodlash kutayotgan yangi so'zlar
         queue: reviews,   // "Takrorlash" bo'limi faqat eski so'zlarni so'raydi
-        dueTotal: due.length,
-        deferredReviews: Math.max(0, due.length - reviews.length),
-        newWaiting: newCandidates.length,
-        upcomingNew: items.filter(({ w }) => SRS.isNew(w) && w.learnDay > today).length,
-        rescue,
-        backlogBlocked,
+        dueTotal: reviews.length,
+        rescue: false,
         day,
         totalWords: items.length
       };
@@ -2895,29 +3342,12 @@
 
     function tomorrowForecast() {
       const today = DateUtil.today();
-      const tomorrow = DateUtil.addDays(today, 1);
       const endOfTomorrow = DateUtil.startOf(DateUtil.addDays(today, 2));
       const items = allWords();
-      const reviews = items.filter(({ w }) => SRS.isDue(w, endOfTomorrow)).length;
-      const news = items.filter(({ w }) => SRS.isNew(w) && w.learnDay <= tomorrow).length;
       return {
-        reviews: Math.min(reviews, SRS_CONFIG.DAILY_REVIEW_LIMIT),
-        news: reviews >= SRS_CONFIG.BACKLOG_BLOCK ? 0 : Math.min(news, SRS_CONFIG.DAILY_NEW_LIMIT)
+        reviews: items.filter(({ w }) => SRS.isDue(w, endOfTomorrow)).length,
+        news: items.filter(({ w }) => SRS.isNew(w)).length
       };
-    }
-
-    // "Qutqarish rejimi": bir necha kun kirilmagan va navbat katta bo'lsa
-    function detectRescueMode() {
-      const today = DateUtil.today();
-      if (stats.rescueDay === today || !stats.lastReviewDay) return;
-      const gap = DateUtil.diffDays(stats.lastReviewDay, today);
-      if (gap < SRS_CONFIG.RESCUE_AFTER_DAYS) return;
-      const endOfToday = DateUtil.startOf(DateUtil.addDays(today, 1));
-      const dueCount = allWords().filter(({ w }) => SRS.isDue(w, endOfToday)).length;
-      if (dueCount > SRS_CONFIG.RESCUE_LIMIT) {
-        stats.rescueDay = today;
-        saveStats();
-      }
     }
 
     function memoryHealth() {
@@ -2959,7 +3389,7 @@
         const learnResume = stats.learn && stats.learn.day === DateUtil.today();
         if (!plan.totalWords) {
           title.innerText = "Hali so'zlar yo'q";
-          sub.innerText = "Ro'yxat qo'shing — sayt uni kunlarga bo'lib, 7 ta o'yinda yodlatadi va takrorlashni o'zi rejalashtiradi.";
+          sub.innerText = "Ro'yxat qo'shing — sayt so'zlarni 7 ta o'yinda yodlatadi va takrorlashni o'zi rejalashtiradi.";
           btnText.innerText = "Ro'yxat qo'shish";
         } else if (remaining > 0) {
           title.innerText = newsLeft
@@ -3022,7 +3452,7 @@
         say.innerText = !plan.totalWords
           ? "Keling, birinchi so'zlarni qo'shamiz! 📋"
           : plan.queue.length
-            ? (plan.rescue ? "Qaytganingiz yaxshi! Bugun yengil boshlaymiz 🤗" : `Avval ${plan.queue.length} ta takrorlash, keyin yangilari 💪`)
+            ? `Avval ${plan.queue.length} ta takrorlash, keyin yangilari 💪`
             : plan.news.length
               ? "Yangi so'zlarni o'yin orqali yodlaymiz! 🎮"
               : "Bugun zo'r ishladingiz! Ertaga kutaman 😉";
@@ -3057,9 +3487,9 @@
         missions.innerHTML = !plan.totalWords ? '' : [
           row('fa-solid fa-rotate', '249 115 22', '1. Takrorlash', plan.queue.length ? `${plan.queue.length} ta eski so'z · ~${Math.max(1, Math.round(plan.queue.length * 9 / 60))} daqiqa` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
           learnState === 'skip'
-            ? row('fa-solid fa-graduation-cap', '139 92 246', '2. Yangi so\'zlar', plan.upcomingNew ? `Keyingi bo'lak tez orada ochiladi` : "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
+            ? row('fa-solid fa-graduation-cap', '139 92 246', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
             : row('fa-solid fa-graduation-cap', '139 92 246', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 7 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
-          row('fa-solid fa-gamepad', '59 130 246', '3. Erkin mashq', "Ixtiyoriy · qiyin so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
+          row('fa-solid fa-gamepad', '59 130 246', '3. Erkin mashq', "Ixtiyoriy · xato qilingan so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
         ].join('');
       }
 
@@ -3146,23 +3576,28 @@
     const BTN_PRIMARY = 'btn-3d px-6 py-3.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2';
     const BTN_SECONDARY = 'btn-3d px-6 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#0f172a';
 
+    // Takrorlash: o'z-o'zini baholash yo'q — har bir so'z kichik test orqali tekshiriladi.
+    //   Tanlash rejimi (4 variant)  : birinchi urinishda to'g'ri → q=4, ikkinchisida → q=3, topilmasa → q=2
+    //   Yozish rejimi (so'zni yozish): birinchi urinishda → q=5 (bosh harf ochilgan bo'lsa q=4), ikkinchisida → q=3, topilmasa → q=2
+    // Yozish rejimi so'z yaxshi o'rganilgandan keyin (interval ≥ 3 kun) ishlatiladi — faol eslash xotirani kuchliroq mustahkamlaydi.
+    const REVIEW_BATCH = 20;
+
     function renderReviewOverview() {
       const root = document.getElementById('review-root');
       const plan = getDailyPlan();
 
       if (!plan.totalWords) {
         root.innerHTML = reviewEmptyState(mascotSVG('idle'), 'mascot !shadow-none', "Hali so'zlar yo'q",
-          "Haftalik ro'yxatni qo'shing yoki Cambridge reading sahifasini skanerlang. Sayt takrorlash jadvalini o'zi tuzadi.",
+          "Ro'yxat qo'shing yoki Cambridge reading sahifasini skanerlang. So'zlarni 7 ta o'yinda yodlaganingizdan keyin ular shu yerda takrorlanadi.",
           `<button onclick="switchTab('import')" class="${BTN_PRIMARY}"><i class="fa-solid fa-list-ul"></i> Ro'yxat qo'shish</button>
            <button onclick="switchTab('scanner')" class="${BTN_SECONDARY}"><i class="fa-solid fa-camera"></i> Skanerlash</button>`);
         return;
       }
 
       if (!plan.queue.length && plan.news.length) {
-        // Takrorlash yo'q, lekin yodlanadigan yangi so'zlar bor — yodlash yo'liga yo'naltiramiz
         root.innerHTML = reviewEmptyState(mascotSVG('cheer'), 'mascot-cheer !shadow-none',
-          (plan.day.reviews ? "Takrorlash tugadi! 🎉" : "Bugun takrorlash yo'q ✅"),
-          `Endi <b class="text-violet-300">${plan.news.length} ta yangi so'zni</b> 7 ta o'yinda yodlaymiz: tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik.`,
+          (plan.day.reviews ? "Takrorlash tugadi! 🎉" : "Hozircha takrorlash yo'q ✅"),
+          `Endi <b class="text-violet-300">yangi so'zlarni</b> 7 ta o'yinda yodlaymiz (${plan.news.length} ta kutmoqda): tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik.`,
           `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
            <button onclick="switchTab('vocab')" class="${BTN_SECONDARY}"><i class="fa-solid fa-gamepad"></i> Erkin mashq</button>`);
         return;
@@ -3171,76 +3606,64 @@
       if (!plan.queue.length) {
         const f = tomorrowForecast();
         const didToday = (plan.day.reviews + plan.day.news) > 0;
-        const forecast = (f.reviews + f.news) > 0
-          ? `Ertaga: <b class="text-orange-300">${f.reviews} ta takrorlash</b> va <b class="text-orange-300">${f.news} ta yangi so'z</b>.`
-          : (plan.upcomingNew ? `Keyingi kunlarda ${plan.upcomingNew} ta yangi so'z ochiladi.` : "Yangi so'zlar qo'shsangiz, ular shu yerda paydo bo'ladi.");
+        const forecast = f.reviews > 0
+          ? `Ertaga: <b class="text-orange-300">${f.reviews} ta takrorlash</b>.`
+          : "Yangi so'zlar qo'shsangiz, ular yodlangandan keyin shu yerda takrorlanadi.";
         root.innerHTML = reviewEmptyState(
           didToday ? mascotSVG('cheer') : mascotSVG('idle'),
           didToday ? 'mascot-cheer !shadow-none' : 'mascot !shadow-none',
-          didToday ? 'Bugunlik tamom! 🎉' : "Bugun takrorlash yo'q",
-          `${didToday ? "Bugungi reja to'liq bajarildi. Miya dam olishi ham o'rganishning bir qismi." : "Hozircha takrorlash vaqti kelgan so'z yo'q."} ${forecast}`,
+          didToday ? 'Bugunlik tamom! 🎉' : "Hozircha takrorlash yo'q",
+          `${didToday ? "Bugungi reja to'liq bajarildi. Miya dam olishi ham o'rganishning bir qismi." : "Takrorlash vaqti kelgan so'z yo'q."} ${forecast}`,
           `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>
            <button onclick="switchTab('import')" class="${BTN_SECONDARY}"><i class="fa-solid fa-plus"></i> Ro'yxat qo'shish</button>`);
         return;
       }
 
-      const minutes = Math.max(1, Math.round((plan.queue.length * 9) / 60));
-      const doneToday = plan.day.reviews + plan.day.news;
+      const batch = Math.min(REVIEW_BATCH, plan.queue.length);
+      const minutes = Math.max(1, Math.round((batch * 10) / 60));
+      const doneToday = plan.day.reviews;
 
       root.innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center text-center gap-5 py-4 animate-pop">
-          ${plan.rescue ? `
-            <div class="w-full max-w-lg p-4 rounded-2xl bg-gradient-to-r from-violet-950/60 to-indigo-950/40 border border-violet-500/30 text-left flex gap-3">
-              <span class="text-2xl">👋</span>
-              <div>
-                <p class="text-sm font-black text-violet-200">Qaytganingiz yaxshi!</p>
-                <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Bir necha kun tanaffus bo'ldi — hechqisi yo'q. Bugun faqat <b>eng muhim ${SRS_CONFIG.RESCUE_LIMIT} ta</b> so'zni takrorlaymiz, qolganlari keyingi kunlarga taqsimlanadi.</p>
-              </div>
-            </div>` : ''}
-
           <div>
             <div class="flex items-center justify-center gap-3 mb-4">
               <div class="w-20 h-20 mascot">${mascotSVG('idle')}</div>
-              <div class="speech text-left px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700">
+              <div class="speech text-left px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 max-w-xs">
                 <p class="text-sm font-black text-white">${doneToday ? 'Davom etamiz! 🚀' : 'Tayyormisiz? 💪'}</p>
-                <p class="text-xs text-slate-300">Kartani ko'ring, eslang, baholang.</p>
+                <p class="text-xs text-slate-300">Har bir so'zni kichik test bilan tekshiramiz — natijaga qarab keyingi takrorlash kunini o'zim belgilayman.</p>
               </div>
             </div>
-            <span class="text-[10px] uppercase font-black tracking-widest text-orange-400">${DateUtil.short(plan.today)} · Bugungi reja</span>
+            <span class="text-[10px] uppercase font-black tracking-widest text-orange-400">${DateUtil.short(plan.today)} · Takrorlash</span>
             <h2 class="text-5xl sm:text-6xl font-black text-white heading-font mt-2">${plan.queue.length}</h2>
-            <p class="text-sm text-slate-400 font-bold mt-1">ta karta · taxminan ${minutes} daqiqa</p>
+            <p class="text-sm text-slate-400 font-bold mt-1">ta so'z takrorlashni kutmoqda</p>
           </div>
 
           <div class="flex flex-wrap justify-center gap-2">
-            ${plan.reviews.length ? `<span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-black">🔁 ${plan.reviews.length} ta takrorlash</span>` : ''}
-            ${plan.news.length ? `<span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/25 text-violet-300 text-xs font-black">🎓 keyin: ${plan.news.length} ta yangi so'z yodlash</span>` : ''}
-            ${doneToday ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black">✓ bugun ${doneToday} ta bajarildi</span>` : ''}
+            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-black">⏱ ~${minutes} daqiqa${plan.queue.length > batch ? ` · ${batch} tadan` : ''}</span>
+            ${plan.news.length ? `<span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/25 text-violet-300 text-xs font-black">🎓 keyin: yangi so'zlar</span>` : ''}
+            ${doneToday ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black">✓ bugun ${doneToday} ta takrorlandi</span>` : ''}
           </div>
-
-          ${plan.backlogBlocked && !plan.rescue && plan.newWaiting ? `
-            <p class="max-w-md text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2.5 leading-relaxed">
-              <i class="fa-solid fa-shield-halved mr-1"></i> Takrorlash navbati katta, shuning uchun bugun yangi so'z berilmaydi. Avval eskilarini mustahkamlaymiz.
-            </p>` : ''}
-          ${plan.deferredReviews ? `<p class="text-[11px] text-slate-500">${plan.deferredReviews} ta takrorlash keyingi kunlarga qoldirildi (kunlik limit).</p>` : ''}
 
           <button onclick="startReview()" class="${BTN_PRIMARY} w-full sm:w-auto sm:min-w-[260px] text-base py-4">
             <i class="fa-solid fa-play"></i> ${doneToday ? 'Davom etish' : 'Takrorlashni boshlash'}
           </button>
-          <p class="hidden sm:block text-[11px] text-slate-500">Klaviatura: <b class="text-slate-400">Space</b> — javob, <b class="text-slate-400">1 / 2 / 3</b> — baholash</p>
+          <p class="hidden sm:block text-[11px] text-slate-500">Klaviatura: <b class="text-slate-400">1–4</b> — variant tanlash, <b class="text-slate-400">Enter</b> — tekshirish / keyingi</p>
         </div>`;
     }
 
     function startReview() {
       const plan = getDailyPlan();
       if (!plan.queue.length) { renderReviewOverview(); return; }
+      const batch = plan.queue.slice(0, REVIEW_BATCH);
       reviewSession = {
-        queue: plan.queue.map(({ w, deck }) => ({ w, deckTitle: deck.title, isNew: SRS.isNew(w), again: false })),
+        queue: batch.map(({ w, deck }) => ({ w, deckTitle: deck.title, again: false })),
         index: 0,
-        total: plan.queue.length,
+        total: batch.length,
         done: 0,
         good: 0,
-        revealed: false,
-        rescue: plan.rescue
+        combo: 0,
+        busy: false,
+        missed: []
       };
       playTone(520, 'sine', 0.08);
       renderReviewCard();
@@ -3263,74 +3686,121 @@
       }
     }
 
+    // Takrorlash uchun chalg'ituvchi ma'nolar: barcha to'plamlardagi boshqa so'zlardan
+    function reviewDistractors(w, n = 3) {
+      const useUz = !!w.uz_meaning;
+      const pick = x => (useUz ? x.uz_meaning : x.en_meaning) || '';
+      const seen = new Set([normText(pick(w))]);
+      const out = [];
+      shuffle(allWords().map(x => x.w).filter(x => x !== w)).forEach(x => {
+        const m = pick(x);
+        const k = normText(m);
+        if (m && !seen.has(k) && out.length < n) { seen.add(k); out.push(m); }
+      });
+      if (useUz) shuffle(w.distractors || []).forEach(m => {
+        const k = normText(m);
+        if (m && !seen.has(k) && out.length < n) { seen.add(k); out.push(m); }
+      });
+      return out;
+    }
+
+    function prepareReviewItem(item) {
+      if (item.mode) return;
+      const w = item.w;
+      const canType = !item.again && (w.interval || 0) >= 3 && w.word.length <= 30;
+      item.mode = canType ? 'type' : 'choice';
+      item.attempts = 0;
+      item.phase = 'ask';
+      item.hinted = false;
+      item.value = '';
+      if (item.mode === 'choice') {
+        const answer = meaningOf(w);
+        item.answer = answer;
+        item.options = shuffle([answer, ...reviewDistractors(w, 3)]);
+        item.disabled = [];
+      }
+    }
+
     function renderReviewCard() {
       const s = reviewSession;
       const root = document.getElementById('review-root');
       const item = s.queue[s.index];
+      prepareReviewItem(item);
       const w = item.w;
       const pct = Math.round((s.done / s.total) * 100);
-      const today = DateUtil.today();
 
       const tag = item.again
         ? `<span class="px-2.5 py-1 bg-rose-500/20 text-rose-300 font-black text-[10px] rounded-lg tracking-wider uppercase">↺ Yana bir bor</span>`
-        : item.isNew
-          ? `<span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 font-black text-[10px] rounded-lg tracking-wider uppercase">✨ Yangi so'z</span>`
-          : `<span class="px-2.5 py-1 bg-orange-500/20 text-orange-300 font-black text-[10px] rounded-lg tracking-wider uppercase">🔁 Takrorlash</span>`;
+        : item.mode === 'type'
+          ? `<span class="px-2.5 py-1 bg-indigo-500/20 text-indigo-300 font-black text-[10px] rounded-lg tracking-wider uppercase">⌨ So'zni yozing</span>`
+          : `<span class="px-2.5 py-1 bg-orange-500/20 text-orange-300 font-black text-[10px] rounded-lg tracking-wider uppercase">🔁 Ma'nosini toping</span>`;
 
-      const missing = !w.en_meaning && !w.uz_meaning;
-      const back = s.revealed ? `
-        <div class="space-y-3 animate-slide-up text-left">
-          ${missing ? `
-            <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400">
-              <i class="fa-solid fa-hourglass-half mr-1 text-amber-400"></i> Bu so'z uchun ta'rif hali yuklanmagan. "Ro'yxat qo'shish" bo'limida AI bilan to'ldirishingiz mumkin.
-            </div>` : ''}
-          ${w.en_meaning ? `
-            <div>
-              <p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">English Definition</p>
-              <p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(w.en_meaning)}</p>
-            </div>` : ''}
-          ${w.uz_meaning ? `
-            <div class="bg-emerald-950/30 border border-emerald-500/20 p-3 rounded-2xl">
-              <p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha tarjimasi</p>
-              <p class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(w.uz_meaning)}</p>
-            </div>` : ''}
-          ${w.context_sentence ? `
-            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
-              <p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">Misol gap</p>
-              <p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(w.context_sentence, w.word)}"</p>
-            </div>` : ''}
-        </div>` : '';
-
-      let controls;
-      if (!s.revealed) {
-        controls = `
-          <button onclick="revealAnswer()" class="btn-3d w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#1e3a8a">
-            <i class="fa-solid fa-eye"></i> Javobni ko'rish
-          </button>`;
-      } else if (item.again) {
-        controls = `
-          <button onclick="continueAgain()" class="btn-3d w-full py-4 bg-emerald-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#065f46">
-            <i class="fa-solid fa-check"></i> Endi esladim
-          </button>`;
-      } else {
-        const opts = [
-          { q: 2, emoji: '😖', label: 'Qiyin', key: '1', shadow: '#4c0519', cls: 'bg-rose-950 border-rose-500/40 text-rose-300' },
-          { q: 4, emoji: '🙂', label: "O'rtacha", key: '2', shadow: '#451a03', cls: 'bg-amber-950 border-amber-500/40 text-amber-300' },
-          { q: 5, emoji: '😎', label: 'Oson', key: '3', shadow: '#022c22', cls: 'bg-emerald-950 border-emerald-500/40 text-emerald-300' }
-        ];
-        controls = `
-          <div class="grid grid-cols-3 gap-2 sm:gap-3">
-            ${opts.map(o => {
-              const p = SRS.schedule(w, o.q, today);
+      let body;
+      if (item.phase === 'result') {
+        const r = item.result;
+        const banner = r.ok && r.firstTry
+          ? `<div class="p-3 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500/40 text-emerald-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> To'g'ri!${r.next ? ` <span class="font-bold text-emerald-300/80">· keyingi takrorlash: ${r.next}</span>` : ''}</div>`
+          : r.ok
+            ? `<div class="p-3 rounded-2xl bg-amber-950/50 border-2 border-amber-500/40 text-amber-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Ikkinchi urinishda topdingiz${r.next ? ` <span class="font-bold text-amber-300/80">· keyingi takrorlash: ${r.next}</span>` : ''}</div>`
+            : `<div class="p-3 rounded-2xl bg-rose-950/50 border-2 border-rose-500/40 text-rose-200 font-black text-sm"><i class="fa-solid fa-rotate-left mr-1"></i> Bu so'z hali mustahkam emas${item.again ? '' : ' — sessiya oxirida yana chiqadi'}</div>`;
+        body = `
+          <div class="text-center py-3">
+            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(w.word)}</h2>
+            ${w.phonetic ? `<p class="text-sm font-semibold text-indigo-400/90 mt-2 font-mono tracking-widest">${escapeHtml(w.phonetic)}</p>` : ''}
+            <button data-say="${escapeHtml(w.word)}" onclick="playTTS(this.dataset.say)" class="mt-3 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-full text-xs font-black transition inline-flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> Tinglash</button>
+          </div>
+          <div class="space-y-3 animate-slide-up text-left">
+            ${banner}
+            ${w.uz_meaning ? `<div class="bg-emerald-950/30 border border-emerald-500/20 p-3 rounded-2xl"><p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha</p><p class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(w.uz_meaning)}</p></div>` : ''}
+            ${w.en_meaning ? `<div><p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">English definition</p><p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(w.en_meaning)}</p></div>` : ''}
+            ${w.context_sentence ? `<div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl"><p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">Misol</p><p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(w.context_sentence, w.word)}"</p></div>` : ''}
+          </div>`;
+      } else if (item.mode === 'choice') {
+        body = `
+          <div class="text-center py-4">
+            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(w.word)}</h2>
+            ${w.phonetic ? `<p class="text-sm font-semibold text-indigo-400/90 mt-2 font-mono tracking-widest">${escapeHtml(w.phonetic)}</p>` : ''}
+            <button data-say="${escapeHtml(w.word)}" onclick="playTTS(this.dataset.say)" class="mt-3 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-full text-xs font-black transition inline-flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> Tinglash</button>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5" id="review-options">
+            ${item.options.map((opt, i) => {
+              const off = item.disabled.includes(i);
               return `
-                <button data-rate="${o.q}" onclick="rateCurrent(${o.q})" class="btn-3d py-3 px-1 rounded-2xl border ${o.cls} flex flex-col items-center gap-0.5 animate-slide-up" style="--btn-shadow:${o.shadow}">
-                  <span class="text-2xl leading-none">${o.emoji}</span>
-                  <span class="text-xs sm:text-sm font-black">${o.label}</span>
-                  <span class="text-[10px] font-semibold text-slate-400 leading-tight">keyingi: ${SRS.intervalLabel(p.interval, p.mastered)}</span>
+                <button onclick="reviewChoose(${i})" ${off ? 'disabled' : ''} data-ri="${i}" class="btn-3d w-full p-3.5 rounded-2xl border-2 text-sm font-bold text-left flex items-center gap-3 ${off ? 'bg-rose-950/60 border-rose-500/50 text-rose-300 opacity-60' : 'bg-slate-950 border-slate-800 text-slate-200'}" style="--btn-shadow:#020617">
+                  <span class="w-7 h-7 shrink-0 rounded-lg ${off ? 'bg-rose-900 text-rose-300' : 'bg-slate-800 text-slate-400'} flex items-center justify-center text-xs font-black">${off ? '✕' : i + 1}</span>
+                  <span class="flex-1">${escapeHtml(opt)}</span>
                 </button>`;
             }).join('')}
+          </div>
+          <p class="text-center text-xs font-bold text-amber-300 mt-3 min-h-[1rem]">${item.attempts ? "Afsus, bu emas. Yana bitta imkoniyat bor! 💪" : ''}</p>`;
+      } else {
+        const len = w.word.length;
+        const ph = item.hinted ? w.word[0] + '_'.repeat(Math.max(0, len - 1)) : '_'.repeat(len);
+        body = `
+          <div class="text-center py-3">
+            <p class="text-[10px] text-indigo-300 uppercase font-black tracking-widest">Shu ma'noli so'zni yozing</p>
+            <p class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug">${escapeHtml(meaningOf(w))}</p>
+            ${w.uz_meaning && w.en_meaning ? `<p class="text-xs text-slate-400 italic mt-1.5">${escapeHtml(w.en_meaning)}</p>` : ''}
+          </div>
+          <input id="review-input" type="text" value="${escapeHtml(item.value)}" oninput="reviewSession.queue[reviewSession.index].value=this.value"
+            onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); reviewTypeCheck();}"
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${escapeHtml(ph)}"
+            class="w-full bg-slate-950 border-2 ${item.attempts ? 'border-rose-500/60' : 'border-slate-800'} rounded-2xl p-4 text-center text-xl font-black text-white focus:outline-none focus:border-indigo-400 tracking-widest font-mono">
+          <div class="flex items-center justify-between mt-3">
+            <button onclick="reviewHint()" ${item.hinted ? 'disabled' : ''} class="text-xs font-black ${item.hinted ? 'text-indigo-300' : 'text-slate-400 hover:text-indigo-300'} transition"><i class="fa-solid fa-lightbulb mr-1"></i> ${item.hinted ? `Bosh harf: ${escapeHtml(w.word[0])}` : 'Bosh harf'}</button>
+            <span class="text-xs font-bold text-amber-300">${item.attempts ? 'Yana bitta urinish bor' : `${len} ta harf`}</span>
           </div>`;
       }
+
+      const controls = item.phase === 'result'
+        ? `<button onclick="reviewNext()" class="btn-3d w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#1e3a8a">Keyingi <i class="fa-solid fa-arrow-right"></i></button>`
+        : item.mode === 'type'
+          ? `<button onclick="reviewTypeCheck()" class="btn-3d w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#312e81"><i class="fa-solid fa-check"></i> Tekshirish</button>`
+          : '';
+
+      const borderCls = item.phase === 'result'
+        ? (item.result.ok ? 'border-emerald-500/40' : 'border-rose-500/40')
+        : 'border-orange-500/30';
 
       root.innerHTML = `
         <div class="flex items-center gap-3 mb-5">
@@ -3345,152 +3815,174 @@
 
         <div class="flex-1 flex flex-col items-center justify-center">
           <div class="w-full max-w-lg space-y-4">
-            <div id="review-card" class="animate-pop bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border ${s.revealed ? 'border-emerald-500/30' : 'border-orange-500/30'} rounded-3xl p-5 sm:p-7 shadow-2xl transition-colors">
-              <div class="flex items-center justify-between gap-2">
+            <div id="review-card" class="${item.phase === 'ask' && !item.attempts ? 'animate-pop' : ''} bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 ${borderCls} rounded-3xl p-5 sm:p-7 shadow-2xl transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 ${tag}
                 <span class="text-[10px] text-slate-500 font-bold truncate max-w-[55%]" title="${escapeHtml(item.deckTitle)}"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHtml(item.deckTitle)}</span>
               </div>
-              <div class="text-center ${s.revealed ? 'py-4' : 'py-10'}">
-                <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(w.word)}</h2>
-                ${w.phonetic ? `<p class="text-sm font-semibold text-indigo-400/90 mt-2 font-mono tracking-widest">${escapeHtml(w.phonetic)}</p>` : ''}
-                <button data-say="${escapeHtml(w.word)}" onclick="playTTS(this.dataset.say)" class="mt-3 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-full text-xs font-black transition inline-flex items-center gap-2">
-                  <i class="fa-solid fa-volume-high"></i> Tinglash
-                </button>
-              </div>
-              ${back}
+              ${body}
             </div>
-
             ${controls}
-
-            ${item.again ? '' : `
-              <div class="text-center">
-                <button onclick="markKnownCurrent()" class="text-[11px] font-bold text-slate-500 hover:text-emerald-400 transition inline-flex items-center gap-1.5 py-1">
-                  <i class="fa-solid fa-circle-check"></i> Bu so'zni bilaman — navbatdan chiqarish
-                </button>
-              </div>`}
           </div>
         </div>`;
+
+      if (item.phase === 'ask' && item.mode === 'type') {
+        setTimeout(() => { const inp = document.getElementById('review-input'); if (inp) { inp.focus(); const v = inp.value; inp.value = ''; inp.value = v; } }, 40);
+      }
     }
 
-    function revealAnswer() {
-      if (!reviewSession || reviewSession.revealed) return;
-      reviewSession.revealed = true;
-      playTone(440, 'sine', 0.06);
+    function reviewChoose(i) {
+      const s = reviewSession;
+      if (!s || s.busy) return;
+      const item = s.queue[s.index];
+      if (item.phase !== 'ask' || item.mode !== 'choice' || item.disabled.includes(i)) return;
+      const ok = item.options[i] === item.answer;
+      const btn = document.querySelector(`[data-ri="${i}"]`);
+      if (ok) {
+        if (btn) { btn.classList.add('!bg-emerald-950', '!border-emerald-500', 'card-correct'); }
+        reviewGrade(item.attempts ? 3 : 4, btn);
+        return;
+      }
+      sndWrong();
+      item.disabled.push(i);
+      if (item.attempts === 0) {
+        item.attempts = 1;
+        renderReviewCard();
+        FX.replay(document.getElementById('review-card'), 'animate-shake');
+        return;
+      }
+      reviewGrade(2, btn);
+    }
+
+    function reviewHint() {
+      const s = reviewSession;
+      if (!s) return;
+      const item = s.queue[s.index];
+      if (item.phase !== 'ask' || item.mode !== 'type' || item.hinted) return;
+      item.hinted = true;
+      if (!normText(item.value).startsWith(item.w.word[0].toLowerCase())) item.value = item.w.word[0];
+      playTone(600, 'triangle', 0.05);
       renderReviewCard();
     }
 
-    function nextReviewCard() {
+    function reviewTypeCheck() {
       const s = reviewSession;
-      s.index++;
-      s.revealed = false;
-      if (s.index >= s.queue.length) finishReview();
-      else renderReviewCard();
+      if (!s || s.busy) return;
+      const item = s.queue[s.index];
+      if (item.phase !== 'ask' || item.mode !== 'type') return;
+      const inp = document.getElementById('review-input');
+      if (inp) item.value = inp.value;
+      if (!normText(item.value)) { FX.replay(inp, 'animate-shake'); return; }
+      if (normText(item.value) === normText(item.w.word)) {
+        reviewGrade(item.attempts ? 3 : (item.hinted ? 4 : 5), inp);
+        return;
+      }
+      sndWrong();
+      if (item.attempts === 0) {
+        item.attempts = 1;
+        // Ikkinchi urinishdan oldin bosh harfni ko'rsatamiz
+        if (!item.hinted) { item.hinted = true; item.value = item.w.word[0]; }
+        renderReviewCard();
+        FX.replay(document.getElementById('review-card'), 'animate-shake');
+        return;
+      }
+      reviewGrade(2, inp);
     }
 
-    function rateCurrent(q) {
+    // Natijani takrorlash jadvaliga yozadi (SM-2) va javob ekranini ko'rsatadi
+    function reviewGrade(q, anchor) {
       const s = reviewSession;
-      if (!s || !s.revealed || s.busy) return;
       const item = s.queue[s.index];
-      if (item.again) { continueAgain(); return; }
-
       const w = item.w;
-      const today = DateUtil.today();
-      const wasNew = SRS.isNew(w);
+      const ok = q >= 3;
+      let next = '';
 
-      Object.assign(w, SRS.schedule(w, q, today));
-      if (q < 3 && !wasNew) w.lapses = (w.lapses || 0) + 1;
-      w.lastReviewed = Date.now();
-      w.lastQuality = q;
+      if (!item.again) {
+        const today = DateUtil.today();
+        Object.assign(w, SRS.schedule(w, q, today));
+        if (!ok) w.lapses = (w.lapses || 0) + 1;
+        w.lastReviewed = Date.now();
+        w.lastQuality = q;
+        if (ok) { if (w.missCount) { w.missCount = Math.max(0, w.missCount - 1); if (!w.missCount) delete w.lastMiss; } }
+        else { w.missCount = (w.missCount || 0) + 1; w.lastMiss = Date.now(); }
+        next = ok ? SRS.intervalLabel(w.interval, w.mastered) : '';
+        getDayLog(today).reviews++;
+        stats.lastReviewDay = today;
+        stats.answers.correct += ok ? 1 : 0;
+        stats.answers.total += 1;
+        saveStats();
+        saveDecks();
+        s.done++;
+        if (ok) s.good++; else s.missed.push(w);
+        if (!ok) {
+          // Xato qilingan so'z shu sessiya oxirida yana bir marta so'raladi (jadval o'zgarmaydi)
+          const pos = Math.min(s.index + 4, s.queue.length);
+          s.queue.splice(pos, 0, { w, deckTitle: item.deckTitle, again: true });
+        }
+      }
 
-      const day = getDayLog(today);
-      if (wasNew) day.news++; else day.reviews++;
-      stats.lastReviewDay = today;
-      stats.answers.correct += q >= 3 ? 1 : 0;
-      stats.answers.total += 1;
-      saveStats();
-      saveDecks();
-
-      s.done++;
-      const btn = document.querySelector(`[data-rate="${q}"]`);
-      const card = document.getElementById('review-card');
-      if (q >= 3) {
-        s.good++;
+      item.phase = 'result';
+      item.result = { ok, firstTry: ok && item.attempts === 0, next };
+      if (ok) {
         s.combo = (s.combo || 0) + 1;
         sndCorrect();
-        FX.floatFrom(btn, q === 5 ? '+3 XP ⚡' : '+3 XP', q === 5 ? '#6ee7b7' : '#fcd34d');
-        FX.replay(card, 'card-correct');
-        if ([3, 5, 10, 15, 20, 30].includes(s.combo)) FX.combo(s.combo);
+        if (!item.again) FX.floatFrom(anchor, q >= 4 ? '+3 XP ⚡' : '+3 XP', q >= 4 ? '#6ee7b7' : '#fcd34d');
+        if ([3, 5, 10, 15, 20].includes(s.combo)) FX.combo(s.combo);
       } else {
         s.combo = 0;
         sndWrong();
-        FX.replay(card, 'animate-shake');
-        FX.floatFrom(btn, 'Yana chiqadi ↺', '#fda4af');
-        // Qiyin so'z shu sessiyada yana bir marta ko'rsatiladi (jadval o'zgarmaydi)
-        const pos = Math.min(s.index + 4, s.queue.length);
-        s.queue.splice(pos, 0, { ...item, again: true });
       }
-      s.busy = true;
-      setTimeout(() => { s.busy = false; if (reviewSession === s) nextReviewCard(); }, FX.reduced ? 0 : 420);
+      playTTS(w.word);
+      renderReviewCard();
+      if (ok) FX.replay(document.getElementById('review-card'), 'card-correct');
+      else FX.replay(document.getElementById('review-card'), 'animate-shake');
     }
 
-    function continueAgain() {
-      const s = reviewSession;
-      if (!s || s.busy) return;
-      sndCorrect();
-      FX.replay(document.getElementById('review-card'), 'card-correct');
-      s.busy = true;
-      setTimeout(() => { s.busy = false; if (reviewSession === s) nextReviewCard(); }, FX.reduced ? 0 : 300);
-    }
-
-    function markKnownCurrent() {
+    function reviewNext() {
       const s = reviewSession;
       if (!s || s.busy) return;
       const item = s.queue[s.index];
-      if (item.again) return;
-      const w = item.w;
-      w.mastered = true;
-      w.lastReviewed = Date.now();
-      w.lastQuality = 5;
-      stats.lastReviewDay = DateUtil.today();
-      saveStats();
-      saveDecks();
-      // Shu so'zning keyingi "yana bir bor" nusxalarini olib tashlaymiz
-      s.queue = s.queue.filter((it, i) => i <= s.index || it.w !== w);
-      s.done++;
-      s.good++;
-      sndCorrect();
-      showToast(`"${w.word}" o'zlashtirilganlar ro'yxatiga o'tkazildi`, 'success');
-      nextReviewCard();
+      if (item.phase !== 'result') return;
+      s.busy = true;
+      setTimeout(() => {
+        s.busy = false;
+        if (reviewSession !== s) return;
+        s.index++;
+        if (s.index >= s.queue.length) finishReview();
+        else renderReviewCard();
+      }, 80);
     }
 
     function finishReview() {
       const s = reviewSession;
       reviewSession = null;
       const plan = getDailyPlan();
-      const reviewsDone = plan.queue.length === 0;
+      const reviewsLeft = plan.queue.length;
       const newsLeft = plan.news.length;
-      const finishedToday = reviewsDone && newsLeft === 0;
+      const finishedToday = reviewsLeft === 0 && newsLeft === 0;
       const streakUp = s.done > 0 ? markDayIfComplete() : false;
 
-      const xp = s.done > 0 ? 15 + s.done * 3 + (streakUp ? 10 : 0) : 0;
+      const xp = s.done > 0 ? 15 + s.good * 3 + (streakUp ? 10 : 0) : 0;
       if (xp) addXP(xp);
       sndComplete();
       refreshReviewUI();
 
       const acc = s.done ? Math.round((s.good / s.done) * 100) : 0;
       const f = tomorrowForecast();
+      const missed = [...new Set(s.missed)];
+      const recommend = missed.length && (acc < 70 || missed.length >= 3) ? relearnBlock(missed, acc < 70) : '';
       const root = document.getElementById('review-root');
       root.innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center text-center gap-5 py-4">
-          <div class="w-32 h-32 sm:w-36 sm:h-36 mascot-cheer">${mascotSVG('cheer')}</div>
+          <div class="w-32 h-32 sm:w-36 sm:h-36 ${acc >= 60 ? 'mascot-cheer' : 'mascot'}">${mascotSVG(acc >= 60 ? 'cheer' : 'idle')}</div>
           <div class="bounce-in" style="animation-delay:.15s">
-            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">${finishedToday ? 'Bugunlik tamom! 🎉' : reviewsDone ? 'Takrorlash tugadi! 🎉' : 'Sessiya yakunlandi!'}</h2>
-            <p class="text-sm text-slate-400 mt-2">${s.rescue ? "Ajoyib qaytish! Eng muhim so'zlar xavfsiz holatga keltirildi." : "So'zlar xotirangizda yana bir pog'ona mustahkamlandi."}</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">${reviewsLeft ? 'Sessiya yakunlandi!' : finishedToday ? 'Bugunlik tamom! 🎉' : 'Takrorlash tugadi! 🎉'}</h2>
+            <p class="text-sm text-slate-400 mt-2">${acc >= 80 ? "So'zlar xotirangizda yana bir pog'ona mustahkamlandi." : acc >= 60 ? "Yaxshi! Xato qilingan so'zlar tezroq qayta so'raladi." : "Bir nechta so'z unutila boshlagan — ularni qayta yodlash tavsiya etiladi."}</p>
           </div>
 
           <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-md stagger">
             <div class="p-3 rounded-2xl bg-slate-950 border-2 border-slate-700">
-              <p class="text-[10px] text-slate-400 uppercase font-black">Karta</p>
+              <p class="text-[10px] text-slate-400 uppercase font-black">So'z</p>
               <p class="text-2xl font-black text-white" data-count="${s.done}">0</p>
             </div>
             <div class="p-3 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500/40">
@@ -3503,48 +3995,47 @@
             </div>
           </div>
 
+          ${recommend ? `<div class="w-full max-w-md">${recommend}</div>` : ''}
+
           <p class="text-sm font-black ${streakUp ? 'text-orange-400 bounce-in' : 'text-slate-400'}" style="animation-delay:.5s">
             <span class="${streakUp ? 'flame-on' : ''} mr-1">🔥</span>
             ${streakUp ? `Streak: ${currentStreak()} kun! Zo'r ketyapsiz` : `Streak: ${currentStreak()} kun`}
           </p>
-          ${finishedToday && (f.reviews + f.news) ? `<p class="text-xs text-slate-500">Ertaga: ${f.reviews} ta takrorlash, ${f.news} ta yangi so'z</p>` : ''}
+          ${!reviewsLeft && f.reviews ? `<p class="text-xs text-slate-500">Ertaga: ${f.reviews} ta takrorlash</p>` : ''}
 
           <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto pt-1">
-            ${finishedToday
-              ? `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>`
-              : reviewsDone
-                ? `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Endi ${newsLeft} ta yangi so'zni yodlash</button>`
-                : `<button onclick="startReview()" class="${BTN_PRIMARY}"><i class="fa-solid fa-play"></i> Davom etish</button>`}
+            ${reviewsLeft
+              ? `<button onclick="startReview()" class="${BTN_PRIMARY}"><i class="fa-solid fa-play"></i> Yana ${Math.min(REVIEW_BATCH, reviewsLeft)} ta takrorlash</button>`
+              : newsLeft
+                ? `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Endi yangi so'zlarni yodlash</button>`
+                : `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>`}
             <button onclick="renderReviewOverview()" class="${BTN_SECONDARY}">Yopish</button>
           </div>
         </div>`;
       FX.countUp(root);
-      if (s.done > 0) FX.confetti(finishedToday ? 170 : 90);
+      if (s.done > 0 && acc >= 60) FX.confetti(finishedToday ? 170 : 90);
     }
 
     // Takrorlash uchun klaviatura
     window.addEventListener('keydown', (e) => {
       if (!reviewSession) return;
       if (document.getElementById('section-review').classList.contains('hidden')) return;
-      if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+      if (!document.getElementById('result-modal').classList.contains('hidden')) return;
       const item = reviewSession.queue[reviewSession.index];
-      if (!reviewSession.revealed) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); revealAnswer(); }
+      if (!item) return;
+      const inInput = e.target && e.target.matches && e.target.matches('input, textarea, select');
+      if (item.phase === 'result') {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reviewNext(); }
         return;
       }
-      if (item.again) {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); continueAgain(); }
-        return;
-      }
-      if (e.key === '1') rateCurrent(2);
-      else if (e.key === '2') rateCurrent(4);
-      else if (e.key === '3') rateCurrent(5);
+      if (inInput) return;
+      if (item.mode === 'choice' && /^[1-4]$/.test(e.key)) reviewChoose(Number(e.key) - 1);
     });
 
     // ==========================================
-    // RO'YXAT QO'SHISH (haftalik 60+ so'zni kunlarga bo'lish)
+    // RO'YXAT QO'SHISH (xohlagancha so'z, darhol yodlash uchun ochiq)
     // ==========================================
-    const MAX_IMPORT = 300;
+    const MAX_IMPORT = 1000; // bir martada; xohlagancha marta qo'shish mumkin
 
     function parseWordList(text) {
       const seen = new Set();
@@ -3571,16 +4062,16 @@
       const el = document.getElementById('import-preview');
       if (!el) return;
       const entries = parseWordList(document.getElementById('import-text').value);
-      const perDay = parseInt(document.getElementById('import-per-day').value, 10) || 10;
+      const level = document.getElementById('import-level').value || 'B2';
       if (!entries.length) {
         el.innerHTML = `Format: <span class="font-mono text-slate-300">so'z</span> yoki <span class="font-mono text-slate-300">so'z - tarjima</span>`;
         return;
       }
-      const days = Math.ceil(entries.length / perDay);
+      const sessions = Math.ceil(entries.length / LEARN_BATCH);
       const over = entries.length > MAX_IMPORT;
       el.innerHTML = over
-        ? `<span class="text-rose-400">${entries.length} ta so'z — bir martada ko'pi bilan ${MAX_IMPORT} ta qo'shish mumkin</span>`
-        : `<b class="text-orange-300">${entries.length} ta so'z</b> → <b class="text-white">${days} kun</b> (kuniga ${perDay} ta)`;
+        ? `<span class="text-rose-400">${entries.length} ta so'z — bir martada ko'pi bilan ${MAX_IMPORT} ta (qolganini keyingi marta qo'shing)</span>`
+        : `<b class="text-orange-300">${entries.length} ta so'z</b> · daraja <b class="text-white">${level}</b> · ${sessions} ta yodlash sessiyasi (10 tadan)`;
     }
 
     function mergeEnriched(targets, results) {
@@ -3643,14 +4134,12 @@
         </div>`;
     }
 
-    function renderImportResult(deck, perDay, skipped, failed, lastError) {
-      const today = DateUtil.today();
-      const byDay = {};
-      deck.words.forEach(w => { byDay[w.learnDay] = (byDay[w.learnDay] || 0) + 1; });
-      const dayChips = Object.keys(byDay).sort().map((k, i) => {
-        const label = k === today ? 'Bugun' : k === DateUtil.addDays(today, 1) ? 'Ertaga' : DateUtil.short(k);
-        return `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">${i + 1}-kun · ${label}: <b class="text-orange-300">${byDay[k]}</b></span>`;
-      }).join('');
+    function renderImportResult(deck, skipped, failed, lastError) {
+      const level = deckLevel(deck);
+      const sessions = Math.ceil(deck.words.length / LEARN_BATCH);
+      const dayChips = `
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">Daraja: <b class="text-amber-300">${level} · ${LEVEL_NAMES[level]}</b></span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">Yodlash: <b class="text-orange-300">${sessions} ta sessiya</b> (10 tadan)</span>`;
 
       document.getElementById('import-status').innerHTML = `
         <div class="p-5 rounded-2xl bg-slate-950 border ${failed ? 'border-amber-500/30' : 'border-emerald-500/30'} space-y-4 animate-pop">
@@ -3659,9 +4148,9 @@
               <i class="fa-solid ${failed ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-black text-white">"${escapeHtml(deck.title)}" rejalashtirildi</p>
+              <p class="text-sm font-black text-white">"${escapeHtml(deck.title)}" qo'shildi</p>
               <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                ${deck.words.length} ta so'z ${Object.keys(byDay).length} kunga bo'lindi (kuniga ${perDay} ta).
+                ${deck.words.length} ta so'z yodlash uchun tayyor.
                 ${skipped ? `${skipped} ta so'z allaqachon mavjud bo'lgani uchun o'tkazib yuborildi.` : ''}
               </p>
               ${failed ? `<p class="text-xs text-amber-300 mt-1">${failed} ta so'z uchun AI ma'lumot to'ldira olmadi${lastError ? ` (${escapeHtml(lastError)})` : ''}. So'zlar saqlangan — qayta urinib ko'ring.</p>` : ''}
@@ -3669,7 +4158,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5">${dayChips}</div>
           <div class="p-3 rounded-2xl bg-violet-950/40 border border-violet-500/25 text-xs text-violet-100/90 leading-relaxed">
-            <b>Keyingi qadam:</b> bugungi so'zlarni 7 ta o'yinda yodlang (tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik). Keyin ular avtomatik takrorlashga o'tadi.
+            <b>Keyingi qadam:</b> so'zlarni 7 ta o'yinda yodlang (tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik). Har sessiyada 10 ta so'z — tugagach, darhol keyingi 10 tasiga o'tishingiz mumkin.
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
             <button onclick="startLearnPath('${deck.id}')" class="btn-3d shine flex-1 px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> 7 ta o'yinda yodlashni boshlash</button>
@@ -3704,7 +4193,7 @@
         return;
       }
 
-      const perDay = Math.min(SRS_CONFIG.DAILY_NEW_LIMIT, parseInt(document.getElementById('import-per-day').value, 10) || 10);
+      const level = LEVELS.includes(document.getElementById('import-level').value) ? document.getElementById('import-level').value : 'B2';
       const today = DateUtil.today();
       const customTitle = document.getElementById('import-title').value.trim();
       const title = (customTitle || `HAFTALIK RO'YXAT · ${DateUtil.short(today)}`).toUpperCase().slice(0, 60);
@@ -3714,7 +4203,8 @@
         title,
         date: today,
         source: 'list',
-        words: fresh.map((e, i) => SRS.initWord({
+        level,
+        words: fresh.map(e => SRS.initWord({
           word: e.word,
           phonetic: '',
           en_meaning: '',
@@ -3723,7 +4213,7 @@
           context_sentence: '',
           distractors: [],
           needsAI: true
-        }, DateUtil.addDays(today, Math.floor(i / perDay))))
+        }, today))
       };
 
       // Avval saqlaymiz — AI xato bersa ham so'zlar yo'qolmaydi
@@ -3739,7 +4229,7 @@
       saveDecks();
       initDeckUI();
 
-      renderImportResult(deck, perDay, skipped, failed, lastError);
+      renderImportResult(deck, skipped, failed, lastError);
       if (!failed) {
         document.getElementById('import-text').value = '';
         document.getElementById('import-title').value = '';
@@ -3760,8 +4250,7 @@
       const { failed, lastError } = await enrichDeckWords(deck, renderImportProgress);
       setImportBusy(false);
       saveDecks();
-      const perDay = Math.max(...Object.values(deck.words.reduce((a, w) => (a[w.learnDay] = (a[w.learnDay] || 0) + 1, a), {})));
-      renderImportResult(deck, perDay, 0, failed, lastError);
+      renderImportResult(deck, 0, failed, lastError);
       if (!failed) showToast("Hammasi to'ldirildi!", 'success');
     }
 
@@ -3774,7 +4263,6 @@
       const today = DateUtil.today();
       if (today === lastSeenDay) return;
       lastSeenDay = today;
-      detectRescueMode();
       refreshReviewUI();
       if (!reviewSession && !document.getElementById('section-review').classList.contains('hidden')) {
         renderReviewOverview();
@@ -3786,7 +4274,6 @@
     });
     setInterval(onDayMaybeChanged, 60000);
 
-    detectRescueMode();
     initDeckUI();
     showAddPane('list');
     switchTab('home');
