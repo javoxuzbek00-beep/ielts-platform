@@ -593,7 +593,7 @@
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-white">Haftalik ro'yxatni qo'shing</h2>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Ustoz bergan so'zlarni shu yerga joylang — <b class="text-orange-300">xohlagancha</b>. Ta'rif, misol gap va tarjimani AI to'ldiradi. Keyin so'zlarni 7 ta o'yinda 10 tadan yodlaysiz, takrorlashni esa sayt o'zi rejalashtiradi.
+              Ustoz bergan so'zlarni <b class="text-orange-300">tarjimasi bilan</b> joylang — xohlagancha. Tarjima sizniki bo'lib qoladi; AI faqat talaffuz, inglizcha ta'rif va misol gapni qo'shadi. Keyin so'zlarni 7 ta o'yinda 10 tadan yodlaysiz.
             </p>
           </div>
 
@@ -616,12 +616,14 @@
           </div>
 
           <label class="block">
-            <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">So'zlar (har qatorda bittadan)</span>
-            <textarea id="import-text" rows="10" oninput="updateImportPreview()" placeholder="mitigate - yumshatmoq&#10;ubiquitous&#10;resilient: chidamli&#10;take into account&#10;..." class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-100 focus:outline-none focus:border-orange-400 placeholder:text-slate-600 font-mono leading-relaxed resize-y"></textarea>
+            <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">So'zlar — har qatorda: inglizcha so'z - tarjima</span>
+            <textarea id="import-text" rows="10" oninput="updateImportPreview()" placeholder="apple - olma&#10;mitigate - yumshatmoq&#10;well-being - farovonlik&#10;take into account - hisobga olmoq&#10;..." class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-100 focus:outline-none focus:border-orange-400 placeholder:text-slate-600 font-mono leading-relaxed resize-y"></textarea>
           </label>
 
+          <div id="import-parsed"></div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p id="import-preview" class="text-xs text-slate-400 font-semibold">Format: <span class="font-mono text-slate-300">so'z</span> yoki <span class="font-mono text-slate-300">so'z - tarjima</span></p>
+            <p id="import-preview" class="text-xs text-slate-400 font-semibold">Format: <span class="font-mono text-slate-300">inglizcha so'z - tarjima</span></p>
             <button id="import-btn" onclick="importWordList()" class="px-6 py-3.5 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-white font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none">
               <i class="fa-solid fa-wand-magic-sparkles"></i> Rejalashtirish
             </button>
@@ -4037,41 +4039,93 @@
     // ==========================================
     const MAX_IMPORT = 1000; // bir martada; xohlagancha marta qo'shish mumkin
 
+    // Bitta qatorni "inglizcha so'z" va "tarjima"ga ajratadi.
+    // Ajratuvchilar (ustuvorlik tartibida):
+    //   1) Tab                         apple<TAB>olma
+    //   2) Probelli chiziqcha           apple - olma,  well-being - farovonlik
+    //   3) : = – —                      apple: olma,  apple = olma,  apple—olma
+    //   4) Bir tomoni probelli chiziqcha apple -olma,  apple- olma
+    //   5) Probelsiz chiziqcha (OXIRGISI) apple-olma,  well-being-farovonlik → "well-being" | "farovonlik"
+    function splitWordLine(line) {
+      const rules = [
+        /^([^\t]+?)\t+(.+)$/,
+        /^(.+?)\s+[-–—]\s+(.+)$/,
+        /^(.+?)\s*[:=–—]\s*(.+)$/,
+        /^(.+?)\s+-\s*(.+)$/,
+        /^(.+?)\s*-\s+(.+)$/,
+        /^(.+)-(.+)$/              // ochko'z: oxirgi chiziqcha bo'yicha ajratadi
+      ];
+      for (const re of rules) {
+        const m = line.match(re);
+        if (m && m[1].trim() && m[2].trim()) return { word: m[1], meaning: m[2] };
+      }
+      return { word: line, meaning: '' };
+    }
+
+    // Ro'yxatni tahlil qiladi: { entries: [{word, meaning}], missing: [qatorlar], duplicates: n }
     function parseWordList(text) {
       const seen = new Set();
-      const out = [];
+      const entries = [];
+      const missing = [];
+      let duplicates = 0;
       String(text || '').split(/\r?\n/).forEach(raw => {
-        let line = raw.replace(/^\s*(?:\d+\s*[.)]|[-•*–—])\s*/, '').trim();
+        const line = raw.replace(/^\s*(?:\d+\s*[.)]|[•*]|[-–—](?=\s))\s*/, '').trim();
         if (!line) return;
-        let word = line;
-        let meaning = '';
-        const m = line.match(/^(.+?)\s*(?:\t|\s[-–—=]\s|:|=)\s*(.+)$/);
-        if (m) { word = m[1]; meaning = m[2]; }
+        let { word, meaning } = splitWordLine(line);
         word = word.replace(/\s+/g, ' ').trim().slice(0, 60);
         meaning = meaning.replace(/\s+/g, ' ').trim().slice(0, 120);
         if (!word) return;
+        if (!meaning) { missing.push(line.slice(0, 60)); return; }
         const key = word.toLowerCase();
-        if (seen.has(key)) return;
+        if (seen.has(key)) { duplicates++; return; }
         seen.add(key);
-        out.push({ word, meaning });
+        entries.push({ word, meaning });
       });
-      return out;
+      return { entries, missing, duplicates };
     }
 
     function updateImportPreview() {
       const el = document.getElementById('import-preview');
+      const box = document.getElementById('import-parsed');
       if (!el) return;
-      const entries = parseWordList(document.getElementById('import-text').value);
+      const { entries, missing, duplicates } = parseWordList(document.getElementById('import-text').value);
       const level = document.getElementById('import-level').value || 'B2';
-      if (!entries.length) {
-        el.innerHTML = `Format: <span class="font-mono text-slate-300">so'z</span> yoki <span class="font-mono text-slate-300">so'z - tarjima</span>`;
+      if (!entries.length && !missing.length) {
+        el.innerHTML = `Format: <span class="font-mono text-slate-300">inglizcha so'z - tarjima</span>`;
+        if (box) box.innerHTML = '';
         return;
       }
       const sessions = Math.ceil(entries.length / LEARN_BATCH);
-      const over = entries.length > MAX_IMPORT;
-      el.innerHTML = over
+      el.innerHTML = entries.length > MAX_IMPORT
         ? `<span class="text-rose-400">${entries.length} ta so'z — bir martada ko'pi bilan ${MAX_IMPORT} ta (qolganini keyingi marta qo'shing)</span>`
-        : `<b class="text-orange-300">${entries.length} ta so'z</b> · daraja <b class="text-white">${level}</b> · ${sessions} ta yodlash sessiyasi (10 tadan)`;
+        : `<b class="text-orange-300">${entries.length} ta so'z</b> · daraja <b class="text-white">${level}</b>${entries.length ? ` · ${sessions} ta yodlash sessiyasi` : ''}${missing.length ? ` · <span class="text-rose-400">${missing.length} ta qatorda tarjima yo'q</span>` : ''}`;
+
+      if (!box) return;
+      const shown = entries.slice(0, 12);
+      box.innerHTML = `
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/60">
+            <span class="text-[10px] uppercase font-black tracking-widest text-slate-400">Qanday tushunildi</span>
+            <span class="text-[10px] font-bold text-slate-500">${entries.length > shown.length ? `birinchi ${shown.length} tasi` : `${entries.length} ta`}</span>
+          </div>
+          ${shown.length ? `
+            <div class="divide-y divide-slate-800/70 max-h-64 overflow-y-auto">
+              ${shown.map((e, i) => `
+                <div class="grid grid-cols-[1.5rem_1fr_auto_1fr] items-center gap-2 px-4 py-1.5 text-sm">
+                  <span class="text-[10px] font-black text-slate-600">${i + 1}</span>
+                  <span class="font-black text-white truncate">${escapeHtml(e.word)}</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] text-orange-400"></i>
+                  <span class="font-semibold text-emerald-300 truncate">${escapeHtml(e.meaning)}</span>
+                </div>`).join('')}
+            </div>` : ''}
+          ${missing.length ? `
+            <div class="px-4 py-3 border-t border-rose-500/20 bg-rose-950/30">
+              <p class="text-xs font-black text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Tarjimasi yozilmagan qatorlar (qo'shilmaydi):</p>
+              <p class="text-xs text-rose-200/80 mt-1 font-mono break-words">${missing.slice(0, 8).map(escapeHtml).join(' · ')}${missing.length > 8 ? ` · +${missing.length - 8}` : ''}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Har bir so'zdan keyin tarjimasini yozing: <span class="font-mono text-slate-300">apple - olma</span></p>
+            </div>` : ''}
+          ${duplicates ? `<p class="px-4 py-2 border-t border-slate-800 text-[11px] text-slate-500">${duplicates} ta takroriy qator olib tashlandi.</p>` : ''}
+        </div>`;
     }
 
     function mergeEnriched(targets, results) {
@@ -4175,9 +4229,14 @@
 
     async function importWordList() {
       if (importBusy) return;
-      const entries = parseWordList(document.getElementById('import-text').value);
+      const { entries, missing } = parseWordList(document.getElementById('import-text').value);
+      if (missing.length) {
+        showToast(`${missing.length} ta qatorda tarjima yo'q. Har bir so'zni "apple - olma" ko'rinishida yozing.`, 'error');
+        updateImportPreview();
+        return;
+      }
       if (!entries.length) {
-        showToast("Ro'yxat bo'sh. Har qatorga bitta so'z yozing.", 'error');
+        showToast("Ro'yxat bo'sh. Har qatorga bitta so'z va tarjimasini yozing: apple - olma", 'error');
         return;
       }
       if (entries.length > MAX_IMPORT) {
@@ -4209,7 +4268,7 @@
           phonetic: '',
           en_meaning: '',
           uz_meaning: e.meaning,
-          userMeaning: !!e.meaning,
+          userMeaning: true, // tarjima faqat foydalanuvchidan — AI uni o'zgartirmaydi
           context_sentence: '',
           distractors: [],
           needsAI: true
