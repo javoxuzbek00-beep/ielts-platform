@@ -4,21 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IELTS Vocabulary Arena Pro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      slate: { 50:'#f8f4fc',100:'#f0e8f7',200:'#ddd0ea',300:'#c3b3d6',400:'#a492ba',500:'#7f6d97',600:'#5b4b73',700:'#3f3256',800:'#2a2040',900:'#1b1430',950:'#110b1e' },
+      orange: { 50:'#fff9e6',100:'#fff0bf',200:'#ffe38a',300:'#ffd451',400:'#ffc61a',500:'#f2a900',600:'#cc8600',700:'#a06600',800:'#7a4d05',900:'#5c3a08',950:'#3a2304' },
+      indigo: { 50:'#eef2ff',100:'#dde4ff',200:'#bccaff',300:'#94a9ff',400:'#7f96ff',500:'#4766ff',600:'#3f5fff',700:'#2539c4',800:'#1f319b',900:'#1d2d78',950:'#131b47' },
+      blue: { 50:'#eef2ff',100:'#dde4ff',200:'#bccaff',300:'#94a9ff',400:'#7f96ff',500:'#4766ff',600:'#3f5fff',700:'#2539c4',800:'#1f319b',900:'#1d2d78',950:'#131b47' }
+    }, fontWeight: { black: '800' } } } };
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     
     
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #020617 100%);
+      font-family: "Golos Text", system-ui, sans-serif;
+      background: #110b1e;
       min-height: 100vh;
       color: #f8fafc;
     }
-    .heading-font { letter-spacing: -0.02em; }
+    .heading-font, main h1, main h2, header h1 { font-family: "Unbounded", "Golos Text", sans-serif; font-weight: 700 !important; letter-spacing: -0.03em; }
     .card-flip { perspective: 1200px; }
     .card-inner {
       transition: transform 0.5s cubic-bezier(.22, 1, .36, 1);
@@ -84,14 +91,14 @@
       70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
       100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
     }
-    textarea, input, select { user-select: text; -webkit-user-select: text; caret-color: #fb923c; }
-    ::selection { background: rgba(249, 115, 22, .35); color: #fff; }
-    :root { accent-color: #f97316; color-scheme: dark; scrollbar-color: #334155 #020617; }
+    textarea, input, select { user-select: text; -webkit-user-select: text; caret-color: #ffc61a; }
+    ::selection { background: rgba(255, 198, 26, .4); color: #fff; }
+    :root { accent-color: #d6006f; color-scheme: dark; scrollbar-color: #3f3256 #110b1e; }
     ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; border: 2px solid #020617; }
+    ::-webkit-scrollbar-track { background: #110b1e; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; border: 2px solid #110b1e; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #ffc61a; outline-offset: 3px; }
     .tabular-nums, #hud-xp, #goal-done { font-variant-numeric: tabular-nums; }
 
     /* --- Navigatsiya kartalari (kompyuter) --- */
@@ -191,8 +198,8 @@
     .btn-3d:hover { filter: brightness(1.08); }
     .btn-3d:active { transform: scale(.97); }
     .btn-3d:disabled { filter: none; transform: none; cursor: not-allowed; }
-    .btn-primary { background-color: #f97316; color: #1c0a00 !important; }
-    .btn-primary:hover { background-color: #fb923c; filter: none; }
+    .btn-primary { background-color: #d6006f; color: #fff !important; }
+    .btn-primary:hover { background-color: #ec0a82; filter: none; }
 
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
@@ -266,15 +273,143 @@
     .text-balance { text-wrap: balance; }
     .text-pretty { text-wrap: pretty; }
     @media (prefers-reduced-motion: reduce) { .intro-in { animation: none; } }
+
+
+    /* --- Atlas in the app (restrained) --- */
+    .atlas-rule { position: relative; }
+    .atlas-rule::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--saffron) 0 14px, var(--ground) 14px 16px, var(--cobalt) 16px 30px, var(--ground) 30px 32px, var(--emerald) 32px 40px, var(--ground) 40px 42px, var(--ivory) 42px 46px, var(--ground) 46px 48px); opacity: .85; }
+    .atlas-panel { background: #1d0f33; border: 1px solid rgba(247, 240, 255, .08); }
+    .atlas-panel > .relative { z-index: 1; }
+    .atlas-panel-cloth { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%); mask-image: linear-gradient(90deg, transparent 0, #000 45%); }
+    .atlas-panel-cloth .atlas-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .atlas-disc { background: rgba(17, 11, 30, .92); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9); }
+    @media (max-width: 767px) {
+      .atlas-panel-cloth { width: 100%; top: auto; height: 42%; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); }
+    }
+    /* ================= ATLAS WORLD ================= */
+    @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/unbounded-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/unbounded-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/golos-text-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/golos-text-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    :root {
+      --ground: #110b1e; --silk: #1b1430; --plum: #2a0f3d; --ivory: #f7f0ff; --ink: #1b1430;
+      --saffron: #ffc61a; --cobalt: #3f5fff; --cobalt-soft: #7f96ff; --emerald: #19c48a; --magenta: #d6006f; --magenta-hi: #ec0a82;
+      --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+    }
+    .selvedge { height: 6px; background: repeating-linear-gradient(90deg, var(--saffron) 0 14px, var(--ground) 14px 16px, var(--cobalt) 16px 30px, var(--ground) 30px 32px, var(--emerald) 32px 40px, var(--ground) 40px 42px, var(--ivory) 42px 46px, var(--ground) 46px 48px); }
+    .selvedge--wide { width: 100%; max-width: 72rem; margin: 0 auto 3.5rem; border-radius: 1px; }
+
+    .atlas-intro { background: var(--ground); color: var(--ivory); font-family: "Golos Text", system-ui, sans-serif; }
+    .atlas-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 100svh; }
+    .atlas-nav { position: absolute; z-index: 3; top: 0; left: 0; width: 47.6%; display: flex; align-items: center; justify-content: space-between; padding: 1.75rem clamp(1.5rem, 4.5vw, 4.5rem); }
+    .atlas-logo { width: 2.5rem; height: 2.5rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center; background: var(--saffron); color: var(--ink); font-size: 1rem; }
+    .atlas-wordmark { font-family: var(--display); font-weight: 700; font-size: .95rem; letter-spacing: -.01em; }
+    .atlas-copy { grid-column: 1; grid-row: 1; align-self: center; padding: 7rem clamp(1.5rem, 4.5vw, 4.5rem) 4rem; max-width: 44rem; }
+    .atlas-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 5rem); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+    .atlas-lede { margin-top: 1.5rem; max-width: 34rem; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.6; color: #d6cae6; text-wrap: pretty; }
+    .atlas-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .atlas-actions--center { justify-content: center; }
+    .atlas-cta, .atlas-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; white-space: nowrap; border-radius: .75rem; font-weight: 800; font-size: 1rem; padding: 1rem 1.6rem; transition: transform .15s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease; }
+    .atlas-cta { background: var(--magenta); color: #fff; box-shadow: 0 14px 30px -14px rgba(214, 0, 111, .9); }
+    .atlas-cta:hover { background: var(--magenta-hi); }
+    .atlas-cta:hover i { transform: translateX(3px); }
+    .atlas-cta i { transition: transform .2s cubic-bezier(.22,1,.36,1); }
+    .atlas-ghost { color: var(--ivory); border: 1.5px solid rgba(247, 240, 255, .28); }
+    .atlas-ghost:hover { border-color: rgba(247, 240, 255, .6); }
+    .atlas-ghost--sm { padding: .55rem 1rem; font-size: .875rem; }
+    .atlas-cta:active, .atlas-ghost:active { transform: scale(.97); }
+    .atlas-note { margin-top: 1rem; font-size: .8rem; color: #a492ba; }
+
+    .atlas-cloth { grid-column: 2; grid-row: 1; position: relative; overflow: hidden; background: var(--plum); }
+    .atlas-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .atlas-cloth::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--ground) 0, rgba(17, 11, 30, 0) 14%); }
+
+    .memory-card { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(23rem, 82%); background: var(--ivory); color: var(--ink); border-radius: .5rem; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85), 0 2px 0 rgba(255,255,255,.4) inset; }
+    .mc-body { padding: 1.4rem 1.5rem 1.3rem; }
+    .mc-meta { display: flex; justify-content: space-between; gap: .75rem; font-size: .75rem; font-weight: 700; color: #6b5a84; }
+    .mc-state { color: #8a5a00; background: #fff1c2; border-radius: 999px; padding: .1rem .55rem; transition: background-color .3s, color .3s; }
+    .mc-state.is-sharp { color: #05603f; background: #c9f5e2; }
+    .mc-ink { margin-top: 1.1rem; filter: url(#ikat-word); }
+    .mc-word { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3.2vw, 2.6rem); letter-spacing: -.03em; line-height: 1.05; }
+    .mc-tr { margin-top: .35rem; font-size: 1.15rem; font-weight: 700; color: #4b3a66; }
+    .mc-def { margin-top: .6rem; font-size: .85rem; color: #6b5a84; font-style: italic; }
+    .mc-btn { margin-top: 1.2rem; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1rem; border-radius: .6rem; background: var(--ink); color: var(--ivory); font-weight: 800; font-size: .95rem; transition: transform .15s cubic-bezier(.22,1,.36,1), background-color .15s; }
+    .mc-btn:hover { background: #2a2040; }
+    .mc-btn:active { transform: scale(.97); }
+    .mc-next { margin-top: .7rem; min-height: 1.2rem; font-size: .78rem; color: #6b5a84; text-align: center; }
+
+    .atlas-section { padding: 6rem clamp(1.5rem, 4.5vw, 4.5rem); max-width: 80rem; margin: 0 auto; }
+    .atlas-h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.75rem); line-height: 1.08; letter-spacing: -.03em; max-width: 22ch; text-wrap: balance; }
+    .atlas-sub { margin-top: 1rem; color: #c3b3d6; font-size: 1.05rem; line-height: 1.6; max-width: 46ch; }
+    .atlas-steps { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #3f3256; }
+    .atlas-steps li { padding: 2rem 2rem 0 0; }
+    .atlas-steps li + li { padding-left: 2rem; border-left: 1px solid #3f3256; }
+    .atlas-steps h3 { margin-top: 1.25rem; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -.02em; }
+    .atlas-steps p { margin-top: .6rem; color: #c3b3d6; line-height: 1.6; font-size: .98rem; }
+    .atlas-step-ic { width: 3rem; height: 3rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--ink); background: var(--c); }
+
+    .atlas-schedule { margin-top: 3rem; display: flex; align-items: flex-end; gap: .6rem; }
+    .atlas-schedule > div { flex: var(--w) 1 0; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+    .atlas-schedule .warp { display: block; height: calc(3rem + var(--w) * 1.6rem); border-radius: .35rem; background:
+      repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, var(--saffron), #f29a00); }
+    .atlas-schedule > div:nth-child(2) .warp { background: repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px), linear-gradient(180deg, var(--emerald), #0a8f62); }
+    .atlas-schedule > div:nth-child(3) .warp { background: repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px), linear-gradient(180deg, var(--cobalt-soft), var(--cobalt)); }
+    .atlas-schedule > div:nth-child(4) .warp { background: repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px), linear-gradient(180deg, var(--ivory), #cbb8e6); }
+    .atlas-schedule > div:nth-child(5) .warp { background: repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px), linear-gradient(180deg, var(--saffron), #f29a00); }
+    .atlas-schedule > div:nth-child(6) .warp { background: repeating-linear-gradient(90deg, rgba(17,11,30,.55) 0 2px, transparent 2px 9px), linear-gradient(180deg, var(--emerald), #0a8f62); }
+    .atlas-schedule b { font-family: var(--display); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+
+    .atlas-close { padding: 5rem 1.5rem 7rem; text-align: center; display: flex; flex-direction: column; align-items: center; border-top: 1px solid #2a2040; }
+    .atlas-close .atlas-h2 { margin: 1.25rem auto 0; }
+    .atlas-close .atlas-sub { margin-left: auto; margin-right: auto; }
+    .atlas-close-mascot { width: 6rem; height: 6rem; }
+
+    @media (max-width: 900px) {
+      .atlas-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; min-height: 0; }
+      .atlas-nav { width: 100%; padding: 1rem 1.25rem; background: linear-gradient(180deg, rgba(17,11,30,.85), rgba(17,11,30,0)); }
+      .atlas-cloth { grid-column: 1; grid-row: 1; height: 46svh; min-height: 20rem; }
+      .atlas-cloth::after { background: linear-gradient(0deg, var(--ground) 0, rgba(17, 11, 30, 0) 18%); }
+      .memory-card { top: 58%; width: min(20rem, 84%); }
+      .mc-body { padding: 1rem 1.1rem 1rem; }
+      .mc-ink { margin-top: .7rem; }
+      .mc-def, .mc-next { display: none; }
+      .mc-btn { margin-top: .8rem; padding: .65rem 1rem; }
+      .atlas-copy { grid-column: 1; grid-row: 2; padding: 1.25rem 1.25rem 2.5rem; }
+      .atlas-lede { margin-top: .9rem; font-size: .98rem; }
+      .atlas-actions { margin-top: 1.25rem; flex-direction: column; }
+      .atlas-actions--center { align-items: stretch; width: 100%; max-width: 22rem; }
+      .atlas-section { padding: 4rem 1.25rem; }
+      .atlas-steps { grid-template-columns: minmax(0, 1fr); }
+      .atlas-steps li, .atlas-steps li + li { padding: 1.75rem 0; border-left: 0; border-bottom: 1px solid #3f3256; }
+      .atlas-schedule { gap: .35rem; }
+      .atlas-schedule b { font-size: .68rem; }
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-8 select-none">
+  <svg class="atlas-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="ikat-warp" x="-4%" y="-2%" width="108%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.2" numOctaves="2" seed="11" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="nx"/>
+        <feDisplacementMap id="ikat-warp-map" in="SourceGraphic" in2="nx" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="ikat-word" x="-12%" y="-20%" width="124%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.55" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="nx"/>
+        <feDisplacementMap id="ikat-word-map" in="SourceGraphic" in2="nx" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- Yuqori Header -->
-  <header class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-6 border-b border-slate-800/80">
+  <header class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-6 atlas-rule">
     <div class="flex items-center gap-3.5">
-      <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 flex items-center justify-center text-xl font-bold shadow-lg shadow-indigo-500/25">
-        <i class="fa-solid fa-bolt-lightning text-amber-300"></i>
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl" style="background: var(--saffron); color: var(--ink)">
+        <i class="fa-solid fa-bolt-lightning"></i>
       </div>
       <div>
         <h1 class="text-base sm:text-xl font-black tracking-tight flex items-center gap-2 whitespace-nowrap">
@@ -362,9 +497,8 @@
     <!-- 0. BOSH SAHIFA -->
     <section id="section-home" class="space-y-5 stagger">
       <!-- Hero: bugungi maqsad -->
-      <div class="relative overflow-hidden rounded-[2rem] p-6 sm:p-8 bg-gradient-to-br from-indigo-950/90 via-slate-900 to-slate-950 border border-indigo-500/20 shadow-2xl">
-        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-orange-500/15 blur-3xl pointer-events-none"></div>
+      <div class="relative overflow-hidden rounded-[1.25rem] p-6 sm:p-8 atlas-panel shadow-2xl">
+        <div class="atlas-panel-cloth" aria-hidden="true"><svg class="atlas-svg" data-atlas="11" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice"></svg></div>
 
         <div class="relative grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
           <div class="min-w-0 text-center md:text-left">
@@ -388,12 +522,12 @@
           </div>
 
           <!-- Maqsad halqasi -->
-          <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto">
+          <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-full atlas-disc">
             <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
               <defs>
                 <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f97316"/>
-                  <stop offset="100%" stop-color="#f43f5e"/>
+                  <stop offset="0%" stop-color="#ffc61a"/>
+                  <stop offset="100%" stop-color="#19c48a"/>
                 </linearGradient>
               </defs>
               <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(51,65,85,0.55)" stroke-width="10"/>
@@ -710,56 +844,95 @@
   </nav>
 
   <!-- ============ INTRO (birinchi tashrif) ============ -->
-  <div id="intro" class="hidden fixed inset-0 z-[70] overflow-y-auto bg-slate-950">
-    <div class="intro-glow" aria-hidden="true"></div>
-    <div class="relative min-h-full max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-10 flex flex-col">
-      <div class="flex items-center justify-between gap-3">
+  <div id="intro" class="hidden fixed inset-0 z-[70] overflow-y-auto atlas-intro">
+
+    <section class="atlas-hero">
+      <header class="atlas-nav">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 flex items-center justify-center"><i class="fa-solid fa-bolt-lightning text-amber-300"></i></div>
-          <span class="font-black tracking-tight text-white">IELTS VOCAB ARENA</span>
+          <span class="atlas-logo" aria-hidden="true"><i class="fa-solid fa-bolt-lightning"></i></span>
+          <span class="atlas-wordmark">IELTS Vocab Arena</span>
         </div>
-        <button onclick="openAuth('login')" class="px-4 py-2 rounded-xl border border-slate-700 text-sm font-black text-slate-200 hover:border-slate-500 transition">Kirish</button>
-      </div>
+        <button onclick="openAuth('login')" class="atlas-ghost atlas-ghost--sm">Kirish</button>
+      </header>
 
-      <div class="flex-1 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center py-10 lg:py-6">
-        <div class="intro-in">
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight text-balance">Ustoz bergan so'zlar endi esdan chiqmaydi.</h2>
-          <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl text-pretty">Ro'yxatni joylang yoki kitob sahifasini suratga oling. So'zlarni 6 ta qisqa o'yinda yodlaysiz, to'plam esa o'z vaqtida takrorlashga chaqiradi.</p>
-          <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-            <button onclick="openAuth('signup')" class="btn-3d px-7 py-4 rounded-2xl btn-primary font-black whitespace-nowrap">Bepul profil yaratish</button>
-            <button type="button" onclick="startGoogle()" class="google-login hidden px-7 py-4 rounded-2xl bg-white text-slate-900 font-black whitespace-nowrap flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
-            <button onclick="continueAsGuest()" class="px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-black hover:border-slate-500 transition whitespace-nowrap">Avval sinab ko'raman</button>
-          </div>
-          <p class="mt-3 text-xs text-slate-400">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanib qoladi.</p>
-        </div>
-
-        <div class="intro-in" style="animation-delay:.12s">
-          <div class="relative rounded-[2rem] border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-2xl">
-            <div class="flex items-center gap-3">
-              <div class="w-16 h-16 shrink-0 mascot">__MASCOT__</div>
-              <div class="px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700">
-                <p class="text-sm font-black text-white">10.12 kungi takrorlash vaqti keldi</p>
-                <p class="text-xs text-slate-400">"Cambridge 18 · Test 2" — 20 ta so'z</p>
-              </div>
+      <div class="atlas-cloth" aria-hidden="false">
+        <svg id="atlas-svg" class="atlas-svg" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <figure class="memory-card" aria-label="Namuna: so'z kartasi">
+          <div class="selvedge" aria-hidden="true"></div>
+          <div class="mc-body">
+            <div class="mc-meta">
+              <span>Cambridge 18 · Test 2</span>
+              <span id="mc-state" class="mc-state">Esdan chiqmoqda</span>
             </div>
-            <ol class="mt-6 space-y-3">
-              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                <span class="w-9 h-9 shrink-0 rounded-xl bg-orange-500/15 text-orange-300 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
-                <div><p class="text-sm font-black text-white">So'z qo'shing</p><p class="text-xs text-slate-400 mt-0.5">"apple - olma" ko'rinishida ro'yxat yoki kitob sahifasining surati.</p></div>
-              </li>
-              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                <span class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 text-violet-300 flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></span>
-                <div><p class="text-sm font-black text-white">6 ta o'yinda yodlang</p><p class="text-xs text-slate-400 mt-0.5">Tanishish, juftlash, test, kontekst, yozish va tezlik.</p></div>
-              </li>
-              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                <span class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center"><i class="fa-solid fa-calendar-check"></i></span>
-                <div><p class="text-sm font-black text-white">O'z vaqtida takrorlang</p><p class="text-xs text-slate-400 mt-0.5">Sayt sanani tavsiya qiladi — xohlasangiz o'zingiz o'zgartirasiz.</p></div>
-              </li>
-            </ol>
+            <div class="mc-ink">
+              <p class="mc-word">mitigate</p>
+              <p class="mc-tr">yumshatmoq</p>
+            </div>
+            <p class="mc-def">to make something less severe</p>
+            <button id="mc-review" type="button" class="mc-btn" onclick="toggleMemoryDemo()">
+              <i class="fa-solid fa-rotate"></i> <span id="mc-review-label">Takrorlash</span>
+            </button>
+            <p id="mc-next" class="mc-next" aria-live="polite">Bosib ko'ring: takrorlash so'zni yana tiniq qiladi.</p>
           </div>
-        </div>
+        </figure>
       </div>
-    </div>
+
+      <div class="atlas-copy">
+        <h1 class="atlas-h1">Ustoz bergan so'zlar endi esdan chiqmaydi.</h1>
+        <p class="atlas-lede">Ro'yxatni joylang yoki kitob sahifasini suratga oling. So'zlarni 6 ta qisqa o'yinda yodlaysiz, keyin sayt ularni o'z vaqtida takrorlashga chaqiradi.</p>
+        <div class="atlas-actions">
+          <button onclick="openAuth('signup')" class="atlas-cta">Bepul boshlash <i class="fa-solid fa-arrow-right"></i></button>
+          <button type="button" onclick="startGoogle()" class="google-login hidden atlas-ghost"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
+          <button onclick="continueAsGuest()" class="atlas-ghost">Avval sinab ko'raman</button>
+        </div>
+        <p class="atlas-note">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanadi.</p>
+      </div>
+    </section>
+
+    <section class="atlas-section">
+      <div class="selvedge selvedge--wide" aria-hidden="true"></div>
+      <h2 class="atlas-h2">Uch harakat. Bitta odat.</h2>
+      <ol class="atlas-steps">
+        <li>
+          <span class="atlas-step-ic" style="--c: var(--saffron)"><i class="fa-solid fa-list-check"></i></span>
+          <h3>So'z qo'shing</h3>
+          <p>Ustoz bergan ro'yxatni "apple - olma" ko'rinishida joylang yoki kitob sahifasini suratga oling. Tarjimangiz o'zingizniki bo'lib qoladi.</p>
+        </li>
+        <li>
+          <span class="atlas-step-ic" style="--c: var(--cobalt-soft)"><i class="fa-solid fa-gamepad"></i></span>
+          <h3>6 ta o'yinda yodlang</h3>
+          <p>Tanishish, juftlash, test, kontekst, yozish va tezlik. Har o'yin XP beradi, ketma-ket kunlar streak bo'lib yonadi.</p>
+        </li>
+        <li>
+          <span class="atlas-step-ic" style="--c: var(--emerald)"><i class="fa-solid fa-calendar-check"></i></span>
+          <h3>O'z vaqtida takrorlang</h3>
+          <p>To'plam takrorlash kuni kelganda o'zi chaqiradi. Sanani xohlasangiz o'zingiz surasiz.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="atlas-section">
+      <h2 class="atlas-h2">Har takrorlash so'zni uzoqroqqa mustahkamlaydi.</h2>
+      <p class="atlas-sub">Sayt keyingi sanani o'zi tavsiya qiladi: avval ertaga, keyin oraliq kengayib boradi.</p>
+      <div class="atlas-schedule" role="list">
+        <div role="listitem" style="--w: 1"><span class="warp"></span><b>1 kun</b></div>
+        <div role="listitem" style="--w: 1.7"><span class="warp"></span><b>3 kun</b></div>
+        <div role="listitem" style="--w: 2.6"><span class="warp"></span><b>7 kun</b></div>
+        <div role="listitem" style="--w: 3.7"><span class="warp"></span><b>14 kun</b></div>
+        <div role="listitem" style="--w: 5.5"><span class="warp"></span><b>30 kun</b></div>
+        <div role="listitem" style="--w: 7.7"><span class="warp"></span><b>60 kun</b></div>
+      </div>
+    </section>
+
+    <section class="atlas-close">
+      <div class="atlas-close-mascot mascot">__MASCOT__</div>
+      <h2 class="atlas-h2">Bugungi ro'yxatingizdan boshlang.</h2>
+      <p class="atlas-sub">Profil bepul. Ro'yxatni joylash bir daqiqa oladi.</p>
+      <div class="atlas-actions atlas-actions--center">
+        <button onclick="openAuth('signup')" class="atlas-cta">Bepul boshlash <i class="fa-solid fa-arrow-right"></i></button>
+        <button onclick="continueAsGuest()" class="atlas-ghost">Avval sinab ko'raman</button>
+      </div>
+    </section>
   </div>
 
   <!-- ============ KIRISH / RO'YXATDAN O'TISH ============ -->
@@ -2747,9 +2920,8 @@
       }
 
       box.innerHTML = `
-        <div class="relative overflow-hidden rounded-[2rem] p-6 sm:p-7 bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-700 border border-white/10 shadow-2xl shadow-indigo-900/40">
-          <div class="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-fuchsia-400/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-24 -left-10 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
+        <div class="relative overflow-hidden rounded-[1.25rem] p-6 sm:p-7 atlas-panel shadow-2xl">
+          <div class="atlas-panel-cloth" aria-hidden="true"><svg class="atlas-svg" data-atlas="23" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice"></svg></div>
           <div class="relative grid md:grid-cols-[1fr_auto] gap-5 items-center">
             <div class="min-w-0">${html}</div>
             <div class="hidden md:block w-32 h-32 mascot">${mascotSVG(info.state === 'new' || info.state === 'resume' ? 'idle' : 'cheer')}</div>
@@ -4924,12 +5096,91 @@
       return true;
     }
 
+
+    // ---------- Atlas (ikat) mato ----------
+    const ATLAS_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function weaveAtlas(svg, opts = {}) {
+      if (!svg || svg.dataset.woven) return;
+      svg.dataset.woven = '1';
+      const W = opts.w || 640, H = opts.h || 960, bands = opts.bands || 7;
+      let seed = opts.seed || 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const NS = 'http://www.w3.org/2000/svg';
+      const pal = ['#ffc61a', '#3f5fff', '#19c48a', '#f7f0ff', '#7f96ff', '#f29a00'];
+      const grounds = ['#1d0f33', '#2a0f3d', '#161039'];
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('filter', 'url(#ikat-warp)');
+      const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); g.appendChild(n); return n; };
+      const bw = W / bands;
+      for (let b = 0; b < bands; b++) {
+        const x0 = b * bw, cx = x0 + bw / 2;
+        el('rect', { x: x0 - 1, y: -20, width: bw + 2, height: H + 40, fill: grounds[b % grounds.length] });
+        const mh = [150, 190, 230][Math.floor(rnd() * 3)];
+        const off = (b % 2) * mh / 2 - mh / 2;
+        const c1 = pal[Math.floor(rnd() * pal.length)];
+        let c2 = pal[Math.floor(rnd() * pal.length)];
+        if (c2 === c1) c2 = pal[(pal.indexOf(c1) + 2) % pal.length];
+        const almond = rnd() > .5;
+        for (let y = off; y < H + mh; y += mh) {
+          const a = bw * .46, h2 = mh * .46;
+          if (almond) {
+            el('path', { d: `M${cx} ${y - h2} Q${cx + a * 1.25} ${y} ${cx} ${y + h2} Q${cx - a * 1.25} ${y} ${cx} ${y - h2}Z`, fill: c1 });
+            el('path', { d: `M${cx} ${y - h2 * .55} Q${cx + a * .7} ${y} ${cx} ${y + h2 * .55} Q${cx - a * .7} ${y} ${cx} ${y - h2 * .55}Z`, fill: c2 });
+          } else {
+            el('polygon', { points: `${cx},${y - h2} ${cx + a},${y} ${cx},${y + h2} ${cx - a},${y}`, fill: c1 });
+            el('polygon', { points: `${cx},${y - h2 * .6} ${cx + a * .6},${y} ${cx},${y + h2 * .6} ${cx - a * .6},${y}`, fill: grounds[(b + 1) % grounds.length] });
+            el('polygon', { points: `${cx},${y - h2 * .3} ${cx + a * .3},${y} ${cx},${y + h2 * .3} ${cx - a * .3},${y}`, fill: c2 });
+          }
+          el('rect', { x: cx - 3, y: y + h2 + 4, width: 6, height: mh - 2 * h2 - 8, fill: c2, opacity: .55 });
+        }
+        el('rect', { x: x0, y: -20, width: 2, height: H + 40, fill: '#f7f0ff', opacity: .12 });
+      }
+      svg.appendChild(g);
+    }
+    function weaveAll(root = document) {
+      root.querySelectorAll('svg[data-atlas]').forEach(svg => weaveAtlas(svg, { seed: +svg.dataset.atlas || 7, bands: 5 }));
+    }
+    function animateAttr(node, attr, from, to, ms, done) {
+      if (!node) return;
+      if (ATLAS_REDUCED) { node.setAttribute(attr, to); done && done(); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(2, -10 * p);
+        node.setAttribute(attr, (from + (to - from) * (p === 1 ? 1 : e)).toFixed(2));
+        if (p < 1) requestAnimationFrame(step); else done && done();
+      };
+      requestAnimationFrame(step);
+    }
+    let weaveQueued = false;
+    new MutationObserver(() => { if (weaveQueued) return; weaveQueued = true; requestAnimationFrame(() => { weaveQueued = false; weaveAll(); }); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', () => weaveAll());
+    let memorySharp = false;
+    function toggleMemoryDemo() {
+      const map = document.getElementById('ikat-word-map');
+      const state = document.getElementById('mc-state'), label = document.getElementById('mc-review-label'), next = document.getElementById('mc-next');
+      memorySharp = !memorySharp;
+      if (memorySharp) {
+        animateAttr(map, 'scale', 16, 0, 900);
+        state.textContent = 'Tiniq'; state.classList.add('is-sharp');
+        label.textContent = 'Vaqt o\'tsa-chi?';
+        next.textContent = 'Keyingi takrorlash: 7 kundan keyin.';
+      } else {
+        animateAttr(map, 'scale', 0, 16, 1400);
+        state.textContent = 'Esdan chiqmoqda'; state.classList.remove('is-sharp');
+        label.textContent = 'Takrorlash';
+        next.textContent = 'Takrorlanmagan so\'z shunday xiralashadi.';
+      }
+    }
+
     // ---------- Intro ----------
     function maybeShowIntro() {
       if (Account.get() || localStorage.getItem(INTRO_KEY)) return;
       const box = document.getElementById('intro');
       box.innerHTML = box.innerHTML.replace('__MASCOT__', mascotSVG('cheer'));
       box.classList.remove('hidden');
+      weaveAtlas(document.getElementById('atlas-svg'));
+      animateAttr(document.getElementById('ikat-warp-map'), 'scale', 70, 16, 1600);
       document.body.style.overflow = 'hidden';
     }
     function hideIntro() {
