@@ -241,26 +241,40 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+
+    /* ---------- Intro / profil ---------- */
+    .intro-glow { position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(60rem 30rem at 85% -10%, rgba(99,102,241,.22), transparent 60%),
+                  radial-gradient(40rem 26rem at -10% 110%, rgba(249,115,22,.14), transparent 60%); }
+    .intro-in { animation: introIn .6s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes introIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .auth-input { margin-top: .35rem; width: 100%; background: #020617; border: 1.5px solid #334155; border-radius: .9rem;
+      padding: .75rem .9rem; font-size: 16px; font-weight: 700; color: #fff; outline: none; transition: border-color .15s ease; user-select: text; }
+    .auth-input:focus { border-color: #fb923c; }
+    .auth-input::placeholder { color: #475569; font-weight: 600; }
+    .text-balance { text-wrap: balance; }
+    .text-pretty { text-wrap: pretty; }
+    @media (prefers-reduced-motion: reduce) { .intro-in { animation: none; } }
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-8 select-none">
 
   <!-- Yuqori Header -->
-  <header class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+  <header class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-6 border-b border-slate-800/80">
     <div class="flex items-center gap-3.5">
       <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 flex items-center justify-center text-xl font-bold shadow-lg shadow-indigo-500/25">
         <i class="fa-solid fa-bolt-lightning text-amber-300"></i>
       </div>
       <div>
-        <h1 class="text-xl font-black tracking-tight flex items-center gap-2">
+        <h1 class="text-base sm:text-xl font-black tracking-tight flex items-center gap-2 whitespace-nowrap">
           IELTS VOCAB ARENA <span class="px-2 py-0.5 text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-md font-bold">PRO</span>
         </h1>
-        <p class="text-xs text-slate-400">Autentik matnlar & O'ta yuqori retention tizimi</p>
+        <p class="hidden sm:block text-xs text-slate-400">IELTS lug'atini yodlash va o'z vaqtida takrorlash</p>
       </div>
     </div>
 
     <!-- Gamifikatsiya Statistikalari -->
-    <div class="w-full sm:w-auto grid grid-cols-[auto_1fr_auto] sm:flex items-stretch gap-2 sm:gap-2.5">
+    <div class="order-2 sm:order-none w-full sm:w-auto sm:ml-auto grid grid-cols-[auto_1fr_auto] sm:flex items-stretch gap-2 sm:gap-2.5">
       <!-- Streak -->
       <div title="Ketma-ket kunlar" class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-gradient-to-br from-orange-500/15 to-rose-500/5 border border-orange-500/25">
         <span id="hud-flame" class="text-xl leading-none">🔥</span>
@@ -288,6 +302,13 @@
         </div>
       </div>
     </div>
+    <button id="profile-btn" onclick="openProfile()" class="order-1 sm:order-none flex items-center gap-2 p-1.5 sm:pr-3 rounded-2xl bg-slate-900/90 border border-slate-700 hover:border-slate-500 transition" aria-label="Profil">
+      <span id="profile-avatar" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center font-black"><i class="fa-solid fa-user"></i></span>
+      <span class="hidden sm:block text-left leading-tight">
+        <span id="profile-btn-name" class="block text-xs font-black text-white max-w-[110px] truncate">Kirish</span>
+        <span id="profile-btn-sub" class="block text-[10px] font-bold text-slate-400">Mehmon rejimi</span>
+      </span>
+    </button>
   </header>
 
   <!-- Asosiy Boshqaruv / Tab Switcher -->
@@ -442,8 +463,8 @@
           <button onclick="switchTab('vocab')" class="step-card group" style="--accent: 59 130 246">
             <span class="step-num">3</span>
             <span class="text-2xl">🎮</span>
-            <span class="block font-black text-sm text-white mt-2">7 ta o'yinda yodlang</span>
-            <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 7 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
+            <span class="block font-black text-sm text-white mt-2">6 ta o'yinda yodlang</span>
+            <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
           </button>
         </div>
       </div>
@@ -487,7 +508,7 @@
           </div>
         </div>
 
-        <!-- YODLASH YO'LI: yangi so'zlar 7 ta o'yinda ketma-ket -->
+        <!-- YODLASH YO'LI: yangi so'zlar 6 ta o'yinda ketma-ket -->
         <div id="learn-hero"></div>
 
         <!-- Erkin mashq: so'z doirasini tanlash -->
@@ -534,7 +555,7 @@
     <section id="section-add" class="hidden space-y-5">
       <div class="text-center">
         <h2 class="text-2xl sm:text-3xl font-black text-white">So'zlarni qanday qo'shasiz?</h2>
-        <p class="text-sm text-slate-400 mt-1">Ikkala usulda ham ta'rif, misol gap va tarjimani AI o'zi yozadi.</p>
+        <p class="text-sm text-slate-400 mt-1">Ro'yxatda tarjimani o'zingiz yozasiz, AI talaffuz va misol gap qo'shadi. Suratdan esa hammasini AI tayyorlaydi.</p>
       </div>
       <div class="grid grid-cols-2 gap-3 max-w-2xl mx-auto">
         <button data-addmode="list" onclick="showAddPane('list')" class="mode-card" style="--accent: 249 115 22">
@@ -554,19 +575,33 @@
       <div class="bg-slate-900/80 border border-slate-800 p-6 md:p-10 rounded-3xl">
         <div class="max-w-2xl mx-auto text-center space-y-4">
           <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl shadow-xl shadow-blue-500/10">
-            <i class="fa-solid fa-brain"></i>
+            <i class="fa-solid fa-camera"></i>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">Cambridge Reading Sahifasini Yuklang</h2>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Kitobdan xohlagan sahifangizni suratga oling. Gemini AI avtomatik tarzda matnga mavzu sarlavhasi beradi va <b>kamida 10–15 ta eng muhim B2/C1 akademik so'zlar</b> to'plamini shakllantirib, o'yinlaringizga yuklaydi.
+          <h2 class="text-2xl sm:text-3xl font-black text-white text-balance">Sahifani suratga oling — so'zlarni AI ajratib beradi</h2>
+          <p class="text-sm text-slate-400 leading-relaxed text-pretty">
+            Kitob yoki Cambridge Reading sahifasini rasmga olsangiz bas. AI matnni o'qib, siz uchun yodlashga arziydigan so'zlarni tanlaydi: talaffuzi, ta'rifi, o'zbekcha tarjimasi va kitobdagi asl gapi bilan. So'zlar soni sahifaga qarab o'zgaradi: oddiy sahifadan bir nechta, murakkab matndan 40 tagacha chiqadi.
           </p>
 
-          <div class="pt-4">
-            <label class="cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-extrabold rounded-2xl shadow-xl shadow-blue-600/30 transition transform hover:scale-[1.02] active:scale-95 text-white">
-              <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
-              <span>Rasm Tanlash yoki Kamera Olish</span>
+          <!-- Qaysi so'zlar olinsin -->
+          <div class="grid sm:grid-cols-2 gap-3 text-left pt-2" role="radiogroup" aria-label="Qaysi so'zlar olinsin">
+            <button type="button" data-pick="auto" onclick="setScanPick('auto')" role="radio" class="scan-pick p-4 rounded-2xl border-2 transition">
+              <p class="text-sm font-black text-white"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-blue-300"></i> AI o'zi tanlasin</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Sahifadagi barcha muhim akademik so'zlar. Hech narsa belgilash shart emas.</p>
+            </button>
+            <button type="button" data-pick="marked" onclick="setScanPick('marked')" role="radio" class="scan-pick p-4 rounded-2xl border-2 transition">
+              <p class="text-sm font-black text-white"><i class="fa-solid fa-highlighter mr-1.5 text-amber-300"></i> Men belgilagan so'zlar</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Marker bilan bo'yagan, tagiga chizgan yoki aylantirgan so'zlaringizgina olinadi.</p>
+            </button>
+          </div>
+          <p id="scan-pick-tip" class="text-[11px] text-slate-500"></p>
+
+          <div class="pt-2">
+            <label class="cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-extrabold rounded-2xl shadow-xl shadow-blue-600/30 transition active:scale-[0.97] text-white">
+              <i class="fa-solid fa-camera text-lg"></i>
+              <span>Suratga olish yoki rasm tanlash</span>
               <input type="file" id="reading-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
             </label>
+            <p class="text-[11px] text-slate-500 mt-3">Maslahat: sahifani to'g'ri, yorug' joyda va butunligicha suratga oling — matn qancha aniq ko'rinsa, natija shuncha yaxshi.</p>
           </div>
 
           <!-- Skaner Holati Animatsiyasi -->
@@ -575,8 +610,8 @@
             <div id="laser-line" class="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent scanner-line"></div>
             <div id="scan-loading-text" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
               <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-400"></i>
-              <p class="text-sm font-bold text-slate-200">Gemini matndan B2/C1 lug'atlarni ajratmoqda...</p>
-              <p class="text-xs text-slate-400">Kamida 10 ta so'z va to'plam sarlavhasi yaratilmoqda</p>
+              <p id="scan-loading-main" class="text-sm font-bold text-slate-200">AI sahifani o'qimoqda...</p>
+              <p id="scan-loading-sub" class="text-xs text-slate-400">Muhim so'zlar, tarjima va misol gaplar tayyorlanmoqda</p>
             </div>
           </div>
         </div>
@@ -593,7 +628,7 @@
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-white">Haftalik ro'yxatni qo'shing</h2>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Ustoz bergan so'zlarni <b class="text-orange-300">tarjimasi bilan</b> joylang — xohlagancha. Tarjima sizniki bo'lib qoladi; AI faqat talaffuz, inglizcha ta'rif va misol gapni qo'shadi. Keyin so'zlarni 7 ta o'yinda 10 tadan yodlaysiz.
+              Ustoz bergan so'zlarni <b class="text-orange-300">tarjimasi bilan</b> joylang — xohlagancha. Tarjima sizniki bo'lib qoladi; AI faqat talaffuz, inglizcha ta'rif va misol gapni qo'shadi. Keyin butun ro'yxatni 6 ta o'yinda birdaniga yodlaysiz (30 tagacha), takrorlash sanasini esa o'zingiz boshqarasiz.
             </p>
           </div>
 
@@ -664,6 +699,96 @@
     </div>
   </nav>
 
+  <!-- ============ INTRO (birinchi tashrif) ============ -->
+  <div id="intro" class="hidden fixed inset-0 z-[70] overflow-y-auto bg-slate-950">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="relative min-h-full max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-10 flex flex-col">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 flex items-center justify-center"><i class="fa-solid fa-bolt-lightning text-amber-300"></i></div>
+          <span class="font-black tracking-tight text-white">IELTS VOCAB ARENA</span>
+        </div>
+        <button onclick="openAuth('login')" class="px-4 py-2 rounded-xl border border-slate-700 text-sm font-black text-slate-200 hover:border-slate-500 transition">Kirish</button>
+      </div>
+
+      <div class="flex-1 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center py-10 lg:py-6">
+        <div class="intro-in">
+          <p class="text-xs font-black uppercase tracking-[0.2em] text-orange-300">IELTS uchun lug'at — o'zbek tilida</p>
+          <h2 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight text-balance">Ustoz bergan so'zlar endi esdan chiqmaydi.</h2>
+          <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl text-pretty">Ro'yxatni joylang yoki kitob sahifasini suratga oling. So'zlarni 6 ta qisqa o'yinda yodlaysiz, to'plam esa o'z vaqtida takrorlashga chaqiradi.</p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <button onclick="openAuth('signup')" class="btn-3d px-7 py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black" style="--btn-shadow:#9a3412">Bepul profil yaratish</button>
+            <button onclick="continueAsGuest()" class="px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-black hover:border-slate-500 transition">Avval sinab ko'raman</button>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanib qoladi.</p>
+        </div>
+
+        <div class="intro-in" style="animation-delay:.12s">
+          <div class="relative rounded-[2rem] border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-16 shrink-0 mascot">__MASCOT__</div>
+              <div class="px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700">
+                <p class="text-sm font-black text-white">10.12 kungi takrorlash vaqti keldi</p>
+                <p class="text-xs text-slate-400">"Cambridge 18 · Test 2" — 20 ta so'z</p>
+              </div>
+            </div>
+            <ol class="mt-6 space-y-3">
+              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
+                <span class="w-9 h-9 shrink-0 rounded-xl bg-orange-500/15 text-orange-300 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+                <div><p class="text-sm font-black text-white">So'z qo'shing</p><p class="text-xs text-slate-400 mt-0.5">"apple - olma" ko'rinishida ro'yxat yoki kitob sahifasining surati.</p></div>
+              </li>
+              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
+                <span class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 text-violet-300 flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></span>
+                <div><p class="text-sm font-black text-white">6 ta o'yinda yodlang</p><p class="text-xs text-slate-400 mt-0.5">Tanishish, juftlash, test, kontekst, yozish va tezlik.</p></div>
+              </li>
+              <li class="flex gap-3 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
+                <span class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center"><i class="fa-solid fa-calendar-check"></i></span>
+                <div><p class="text-sm font-black text-white">O'z vaqtida takrorlang</p><p class="text-xs text-slate-400 mt-0.5">Sayt sanani tavsiya qiladi — xohlasangiz o'zingiz o'zgartirasiz.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ KIRISH / RO'YXATDAN O'TISH ============ -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if (event.target === this) closeAuth()">
+    <form id="auth-form" onsubmit="submitAuth(event)" class="bg-slate-900 border border-slate-700/80 rounded-[2rem] p-6 sm:p-8 max-w-sm w-full shadow-2xl animate-pop my-auto space-y-4" autocomplete="on">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="auth-title" class="text-2xl font-black text-white">Profil yaratish</h3>
+          <p id="auth-sub" class="text-sm text-slate-400 mt-1">Login va parol kifoya — email shart emas.</p>
+        </div>
+        <button type="button" onclick="closeAuth()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="auth-name-row">
+        <label for="auth-name" class="text-xs font-black text-slate-300">Ismingiz</label>
+        <input id="auth-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Masalan: Javohir" class="auth-input">
+      </div>
+      <div>
+        <label for="auth-login" class="text-xs font-black text-slate-300">Login</label>
+        <input id="auth-login" name="username" type="text" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="masalan: javohir_07" class="auth-input">
+        <p id="auth-login-hint" class="text-[11px] text-slate-500 mt-1">Kichik lotin harflari, raqam, _ yoki . (3–24 belgi)</p>
+      </div>
+      <div>
+        <label for="auth-pass" class="text-xs font-black text-slate-300">Parol</label>
+        <div class="relative">
+          <input id="auth-pass" name="password" type="password" required minlength="6" maxlength="72" autocomplete="new-password" placeholder="Kamida 6 ta belgi" class="auth-input pr-11">
+          <button type="button" onclick="togglePassVis()" class="absolute right-2 top-1/2 -translate-y-1/2 mt-0.5 w-8 h-8 text-slate-400 hover:text-white" aria-label="Parolni ko'rsatish"><i id="auth-eye" class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <p id="auth-error" class="hidden text-sm font-bold text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+      <button id="auth-submit" type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black" style="--btn-shadow:#9a3412">Profil yaratish</button>
+      <p class="text-center text-sm text-slate-400"><span id="auth-switch-text">Profilingiz bormi?</span> <button type="button" id="auth-switch" onclick="openAuth(authMode === 'signup' ? 'login' : 'signup')" class="font-black text-orange-300 hover:text-orange-200">Kirish</button></p>
+    </form>
+  </div>
+
+  <!-- ============ PROFIL ============ -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if (event.target === this) closeProfile()">
+    <div id="profile-body" class="bg-slate-900 border border-slate-700/80 rounded-[2rem] p-6 sm:p-8 max-w-md w-full shadow-2xl animate-pop my-auto"></div>
+  </div>
+
   <!-- Toast xabarlari -->
   <div id="toast-root" class="fixed bottom-24 md:bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none w-[calc(100%-2rem)] max-w-sm"></div>
 
@@ -694,95 +819,6 @@
     // ==========================================
     // DECK VA MA'LUMOTLAR BOSHQARUVI (STORAGE)
     // ==========================================
-    const DEFAULT_DECKS = [
-      {
-        id: "default-1",
-        title: "WEANING & INFANT NUTRITION",
-        date: "2026-10-07",
-        words: [
-          {
-            word: "deteriorate",
-            phonetic: "/dɪˈtɪəriəreɪt/",
-            en_meaning: "To become progressively worse in condition or quality",
-            uz_meaning: "yomonlashmoq, ahvoli og'irlashmoq",
-            context_sentence: "Without proper nutritional balance, infant digestive health may deteriorate.",
-            distractors: ["kuchaymoq", "yaxshilanmoq", "moslashmoq"]
-          },
-          {
-            word: "mitigate",
-            phonetic: "/ˈmɪtɪɡeɪt/",
-            en_meaning: "To make something bad or painful less severe",
-            uz_meaning: "yumshatmoq, ta'sirini kamaytirmoq",
-            context_sentence: "Exclusive breastfeeding helps mitigate initial infection hazards.",
-            distractors: ["keltirib chiqarmoq", "zararlamoq", "oshirib yubormoq"]
-          },
-          {
-            word: "ubiquitous",
-            phonetic: "/juːˈbɪkwɪtəs/",
-            en_meaning: "Present, appearing, or found everywhere",
-            uz_meaning: "hamma joyda uchraydigan, ommaviy",
-            context_sentence: "Processed weaning snacks are now ubiquitous in modern urban groceries.",
-            distractors: ["noyob", "qimmatbaho", "eskirgan"]
-          },
-          {
-            word: "resilient",
-            phonetic: "/rɪˈzɪliənt/",
-            en_meaning: "Able to recover quickly from difficult conditions",
-            uz_meaning: "chidamli, bardoshli, qayta tiklanuvchan",
-            context_sentence: "A baby's immune system becomes resilient through gradual food exposure.",
-            distractors: ["mo'rt", "zaif", "beqaror"]
-          },
-          {
-            word: "plausible",
-            phonetic: "/ˈplɔːzəbl/",
-            en_meaning: "Seeming reasonable or probable",
-            uz_meaning: "haqiqatga yaqin, aqlga sig'adigan",
-            context_sentence: "Pediatricians proposed a plausible hypothesis regarding early allergy onset.",
-            distractors: ["shubhali", "noto'g'ri", "tasodifiy"]
-          },
-          {
-            word: "inevitable",
-            phonetic: "/ɪnˈevɪtəbl/",
-            en_meaning: "Certain to happen; unavoidable",
-            uz_meaning: "muqarrar, qochib bo'lmas",
-            context_sentence: "Occasional feeding setbacks are inevitable during dietary transitions.",
-            distractors: ["ehtimolsiz", "qiyin", "vaqtinchalik"]
-          },
-          {
-            word: "subsequent",
-            phonetic: "/ˈsʌbsɪkwənt/",
-            en_meaning: "Coming after something in time; following",
-            uz_meaning: "keyingi, navbatdagi",
-            context_sentence: "Subsequent feeding trials demonstrated noticeable digestive improvements.",
-            distractors: ["oldingi", "dastlabki", "oxirgi"]
-          },
-          {
-            word: "susceptible",
-            phonetic: "/səˈseptəbl/",
-            en_meaning: "Likely or liable to be influenced or harmed",
-            uz_meaning: "ta'sirchan, moyil, tez chalinuvchi",
-            context_sentence: "Underdeveloped guts are susceptible to opportunistic microbial growth.",
-            distractors: ["himoyalangan", "chidamli", "beg'am"]
-          },
-          {
-            word: "advent",
-            phonetic: "/ˈædvent/",
-            en_meaning: "The arrival of a notable person, thing, or event",
-            uz_meaning: "kirib kelishi, paydo bo'lishi",
-            context_sentence: "The advent of fortified complementary cereals transformed infant survival rates.",
-            distractors: ["ketishi", "yo'qolishi", "tugashi"]
-          },
-          {
-            word: "predominantly",
-            phonetic: "/prɪˈdɒmɪnəntli/",
-            en_meaning: "Mainly; for the most part",
-            uz_meaning: "asosan, ko'pincha",
-            context_sentence: "Traditional communities rely predominantly on grain porridge for early weaning.",
-            distractors: ["kamdan-kam", "faqatgina", "umuman"]
-          }
-        ]
-      }
-    ];
 
     // ==========================================
     // STORAGE MODULI
@@ -802,7 +838,11 @@
       }
       function write(key, value) {
         try {
-          localStorage.setItem(key, JSON.stringify(value));
+          const str = JSON.stringify(value);
+          if (localStorage.getItem(key) === str) return true; // o'zgarish yo'q
+          localStorage.setItem(key, str);
+          localStorage.setItem('ielts_dirty', '1');          // bulutga hali yuborilmagan o'zgarish bor
+          if (typeof window.onStoreWrite === 'function') window.onStoreWrite(key);
           return true;
         } catch (e) {
           console.error('Storage write failed:', key, e);
@@ -949,10 +989,11 @@
       prefs: {}    // foydalanuvchi sozlamalari (masalan, o'yin doirasi)
     };
 
+    // Yangi foydalanuvchida katalog bo'sh: hech qanday namuna to'plam berilmaydi.
     let decks = Store.loadDecks();
-    if (!Array.isArray(decks) || decks.length === 0) {
-      decks = JSON.parse(JSON.stringify(DEFAULT_DECKS));
-    }
+    if (!Array.isArray(decks)) decks = [];
+    // Eski versiyadagi namuna to'plam ("default-1") hali o'rganilmagan bo'lsa — olib tashlanadi
+    decks = decks.filter(d => !(d.id === 'default-1' && (d.words || []).every(w => !w.lastReviewed && !w.mastered)));
 
     let stats = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATS)), Store.loadStats() || {});
     if (!stats.answers || typeof stats.answers !== 'object') stats.answers = { correct: 0, total: 0 };
@@ -964,11 +1005,12 @@
       decks.forEach(deck => {
         if (!Array.isArray(deck.words)) { deck.words = []; changed = true; }
         deck.words.forEach(w => { if (SRS.ensureFields(w, today)) changed = true; });
+        ensureDeckReview(deck); // to'plam bo'yicha takrorlash sanasi (eski to'plamlar uchun ham)
       });
-      if (changed) Store.saveDecks(decks);
+      Store.saveDecks(decks);
     })();
 
-    let activeDeckId = decks[0]?.id || 'default-1';
+    let activeDeckId = decks[0]?.id || null;
     let reviewSession = null;
     let importBusy = false;
 
@@ -998,6 +1040,13 @@
     function initDeckUI() {
       const selector = document.getElementById('deck-selector');
       selector.innerHTML = '';
+      const current = getActiveDeck();
+      if (!current) {
+        selector.innerHTML = `<option value="">To'plam yo'q</option>`;
+        document.getElementById('active-deck-title').innerText = "Hali to'plam yo'q";
+        document.getElementById('active-deck-count').innerText = "Sinab ko'rish uchun hoziroq o'zingiz lug'at qo'shing";
+        return;
+      }
       decks.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d.id;
@@ -1006,7 +1055,6 @@
         selector.appendChild(opt);
       });
 
-      const current = getActiveDeck();
       document.getElementById('active-deck-title').innerText = current.title;
       const learned = current.words.filter(w => w.lastReviewed || w.mastered).length;
       document.getElementById('active-deck-count').innerText = `${current.words.length} ta so'z · ${learned} tasi o'rganilgan`;
@@ -1020,15 +1068,15 @@
     }
 
     function deleteCurrentDeck() {
-      if (decks.length <= 1) {
-        showToast("Oxirgi to'plamni o'chira olmaysiz", 'error');
-        return;
-      }
-      if (confirm(`Rostdan ham "${getActiveDeck().title}" to'plamini o'chirmoqchimisiz?`)) {
-        decks = decks.filter(d => d.id !== activeDeckId);
-        activeDeckId = decks[0].id;
+      const deck = getActiveDeck();
+      if (!deck) return;
+      if (confirm(`Rostdan ham "${deck.title}" to'plamini o'chirmoqchimisiz? (${deck.words.length} ta so'z va ularning natijalari o'chadi)`)) {
+        decks = decks.filter(d => d.id !== deck.id);
+        activeDeckId = decks[0]?.id || null;
+        if (stats.learn && stats.learn.deckId === deck.id) { stats.learn = null; saveStats(); }
         saveDecks();
         initDeckUI();
+        renderGamesHub();
       }
     }
 
@@ -1165,6 +1213,7 @@
     function showAddPane(mode) {
       document.getElementById('add-pane-list').classList.toggle('hidden', mode !== 'list');
       document.getElementById('add-pane-scan').classList.toggle('hidden', mode !== 'scan');
+      if (mode === 'scan') setScanPick(scanPick);
       document.querySelectorAll('[data-addmode]').forEach(btn => {
         btn.classList.toggle('is-active', btn.dataset.addmode === mode);
       });
@@ -1184,8 +1233,11 @@
       { id: 'word-rush',        title: 'Word Rush',        short: 'Tezlik',     icon: 'fa-solid fa-bolt',         accent: '244 63 94',   grad: 'from-rose-500 to-red-500',        shadow: '#881337', desc: "60 soniyalik poyga: juftlik to'g'rimi yoki xato? Ketma-ket to'g'ri javoblar ballni ko'paytiradi.", min: 2 }
     ];
     const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
-    const LEARN_STEPS = GAMES.map(g => g.id); // yodlash yo'li tartibi: osondan qiyinga
-    const LEARN_BATCH = 10;                    // bitta yodlash yo'lidagi so'zlar soni
+    // Yodlash yo'li: 6 ta o'yin (Sentence Builder faqat erkin mashqda)
+    const LEARN_GAMES = GAMES.filter(g => g.id !== 'sentence-builder');
+    const LEARN_STEPS = LEARN_GAMES.map(g => g.id); // osondan qiyinga
+    const LEARN_N = LEARN_STEPS.length;
+    const LEARN_BATCH = 30;                    // bitta yodlash yo'lida ko'pi bilan shuncha so'z (20 talik ro'yxat birdaniga)
 
     let currentGame = '';
     let gameSessionWords = [];
@@ -1349,6 +1401,22 @@
         document.querySelectorAll(`[data-count-for="${sc}"]`).forEach(el => { el.innerText = n; });
       });
       document.querySelectorAll('[data-scope]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.scope === gameScope));
+
+      // Katalog bo'sh: o'yinlar o'rniga "o'zingiz qo'shing" taklifi
+      if (!deck) {
+        list.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-4 p-8 sm:p-10 rounded-3xl border-2 border-dashed border-slate-700 bg-slate-900/50 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/15 text-blue-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-layer-group"></i></div>
+            <h3 class="text-xl font-black text-white mt-4">Katalog hozircha bo'sh</h3>
+            <p class="text-sm text-slate-400 mt-1.5 max-w-md mx-auto leading-relaxed">Sinab ko'rish uchun hoziroq o'zingiz lug'at qo'shing — ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling. 7 ta o'yin shu so'zlar bilan ishlaydi.</p>
+            <div class="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
+              <button onclick="switchTab('import')" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-sm" style="--btn-shadow:#9a3412"><i class="fa-solid fa-list-check mr-1"></i> Ro'yxat joylash</button>
+              <button onclick="switchTab('scanner')" class="btn-3d px-6 py-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm" style="--btn-shadow:#0f172a"><i class="fa-solid fa-camera mr-1"></i> Rasmdan skanerlash</button>
+            </div>
+          </div>`;
+        renderLearnHero();
+        return;
+      }
 
       let pool = getScopeWords(gameScope, deck);
       const usingFallback = pool.length < 2 && gameScope !== 'all';
@@ -1530,7 +1598,7 @@
             ${words.slice(0, 8).map(w => `<span class="px-2 py-1 rounded-lg bg-slate-950/70 border border-white/10 text-[11px] font-bold text-slate-200">${escapeHtml(w.word)} <span class="text-slate-500">— ${escapeHtml(meaningOf(w))}</span></span>`).join('')}
             ${words.length > 8 ? `<span class="px-2 py-1 text-[11px] font-bold text-slate-400">+${words.length - 8}</span>` : ''}
           </div>
-          <button onclick="relearnWords('${ids}')" class="btn-3d w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm" style="--btn-shadow:#3730a3"><i class="fa-solid fa-rotate-right mr-1"></i> ${words.length} ta so'zni 7 ta o'yinda qayta yodlash</button>
+          <button onclick="relearnWords('${ids}')" class="btn-3d w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm" style="--btn-shadow:#3730a3"><i class="fa-solid fa-rotate-right mr-1"></i> ${words.length} ta so'zni 6 ta o'yinda qayta yodlash</button>
         </div>`;
     }
 
@@ -2577,7 +2645,7 @@
     }
 
     // ==========================================
-    // YODLASH YO'LI: yangi so'zlar 7 ta o'yinda ketma-ket (10 tadan)
+    // YODLASH YO'LI: yangi so'zlar 6 ta o'yinda ketma-ket (30 tagacha birdaniga)
     // ==========================================
     function learnAvailability(deck = getActiveDeck()) {
       const today = DateUtil.today();
@@ -2603,10 +2671,10 @@
         (ws.length > 10 ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">+${ws.length - 10}</span>` : '');
       const steps = (current = -1) => `
         <div class="flex items-center gap-1.5 sm:gap-2 mt-4">
-          ${GAMES.map((g, i) => `
+          ${LEARN_GAMES.map((g, i) => `
             <div title="${g.short}" class="flex-1 h-2 rounded-full ${i < current ? 'bg-emerald-400' : i === current ? 'bg-white animate-pulse' : 'bg-white/15'}"></div>`).join('')}
         </div>
-        <div class="hidden sm:flex justify-between mt-1.5 text-[10px] font-bold text-slate-400">${GAMES.map(g => `<span>${g.short}</span>`).join('')}</div>`;
+        <div class="hidden sm:flex justify-between mt-1.5 text-[10px] font-bold text-slate-400">${LEARN_GAMES.map(g => `<span>${g.short}</span>`).join('')}</div>`;
       const weak = getScopeWords('weak', deck);
 
       let html;
@@ -2614,8 +2682,8 @@
         const step = info.saved.step;
         html = `
           <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · davom etish</p>
-          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">${step}/7 bosqich bajarildi</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[Math.min(step, 6)]].title}</b> · ${info.words.length} ta so'z</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">${step}/${LEARN_N} bosqich bajarildi</h3>
+          <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[Math.min(step, LEARN_N - 1)]].title}</b> · ${info.words.length} ta so'z</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(step)}
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
@@ -2625,9 +2693,9 @@
       } else if (info.state === 'new') {
         const mins = Math.max(8, Math.round(info.words.length * 1.4));
         html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · 7 ta o'yin · ${deckLevel(deck)}</p>
+          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · ${LEARN_N} ta o'yin · ${deckLevel(deck)}</p>
           <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Tanishish → Juftlash → Test → Kontekst → Yozish → Gap tuzish → Tezlik · ~${mins} daqiqa${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
+          <p class="text-sm text-violet-100/80 mt-1">Tanishish → Juftlash → Test → Kontekst → Yozish → Tezlik · ~${mins} daqiqa${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(-1)}
           <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -2638,7 +2706,7 @@
         html = `
           <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
           <h3 class="text-2xl font-black text-white mt-1">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan 🎉" : "Hali so'z yo'q"}</h3>
-          <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni 7 ta o'yinda yodlatadi."}${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
+          <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni 6 ta o'yinda yodlatadi."}${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
             ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#4c1d95"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}
             <button onclick="switchTab('add')" class="btn-3d px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
@@ -2695,7 +2763,7 @@
       showToast("Yodlash yo'li qaytadan boshlanadi", 'info');
     }
 
-    // Xato qilingan so'zlarni 7 ta o'yinda qayta yodlash (takrorlash jadvali o'zgarmaydi)
+    // Xato qilingan so'zlarni 6 ta o'yinda qayta yodlash (takrorlash jadvali o'zgarmaydi)
     function relearnWords(idList) {
       const ids = String(idList || '').split(',').filter(Boolean);
       const byId = new Map(allWords().map(x => [x.w.id, x]));
@@ -2756,11 +2824,11 @@
     function renderLearnStepper() {
       const box = document.getElementById('learn-stepper');
       if (!learnSession) { box.classList.add('hidden'); return; }
-      const cur = Math.min(learnSession.step, 6);
+      const cur = Math.min(learnSession.step, LEARN_N - 1);
       box.classList.remove('hidden');
       box.innerHTML = `
         <div class="flex items-center justify-between gap-1 sm:gap-2">
-          ${GAMES.map((g, i) => {
+          ${LEARN_GAMES.map((g, i) => {
             const done = i < learnSession.step;
             const active = i === learnSession.step;
             return `
@@ -2775,7 +2843,7 @@
               </div>`;
           }).join('<div class="h-0.5 w-2 sm:w-4 bg-slate-800 rounded-full shrink-0 -mt-4 sm:-mt-5"></div>')}
         </div>
-        <p class="sm:hidden text-center text-xs font-black text-slate-300 mt-2">${cur + 1}/7 · ${GAME_BY_ID[LEARN_STEPS[cur]].short}</p>`;
+        <p class="sm:hidden text-center text-xs font-black text-slate-300 mt-2">${cur + 1}/${LEARN_N} · ${GAME_BY_ID[LEARN_STEPS[cur]].short}</p>`;
     }
 
     function finishLearnStep(correct, total, xp, opts = {}) {
@@ -2794,7 +2862,7 @@
       const lowNote = !opts.noScore && ratio < 0.6
         ? `<p class="p-3 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-xs font-bold text-amber-200 text-left"><i class="fa-solid fa-lightbulb mr-1"></i> Bu bosqichda xatolar ko'p bo'ldi. Yo'l oxirida xato qilingan so'zlarni qayta yodlashni taklif qilamiz.</p>`
         : '';
-      showResultModal(`${game.short} bosqichi tugadi!`, `${learnSession.step}/7 bosqich bajarildi`, correct, total, xp, {
+      showResultModal(`${game.short} bosqichi tugadi!`, `${learnSession.step}/${LEARN_N} bosqich bajarildi`, correct, total, xp, {
         skipRecord: true,
         noScore: opts.noScore,
         extra: `${opts.extra || ''}${lowNote}
@@ -2867,6 +2935,13 @@
         getDayLog(today).news += introduced;
         stats.lastReviewDay = today;
         stats.learn = null;
+        // To'plamning takrorlash sanasi: yangi yodlangan so'zlar ertaga birinchi marta takrorlanadi
+        const ownDeck = decks.find(d => d.id === session.deckId);
+        if (ownDeck && introduced) {
+          const r = ensureDeckReview(ownDeck);
+          const tomorrow = DateUtil.addDays(today, 1);
+          if (!r.next || r.next > tomorrow) { r.next = tomorrow; r.custom = false; }
+        }
       }
       saveDecks();
       learnSession = null;
@@ -2883,6 +2958,15 @@
         : '';
       const deck = decks.find(d => d.id === session.deckId);
       const moreNew = !session.practice && deck ? deck.words.filter(w => SRS.isNew(w) && hasMeaning(w)).length : 0;
+      const rinfo = !session.practice && deck ? deckReviewInfo(deck) : null;
+      const scheduleBlock = rinfo ? `
+        <div class="p-3 rounded-2xl bg-orange-950/40 border border-orange-500/30 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 Takrorlash sanasi (tavsiya)</p>
+            <p class="text-sm font-black text-white mt-0.5">${DateUtil.short(rinfo.next)} · ${relDayLabel(rinfo.inDays)} · ${rinfo.count} ta so'z</p>
+          </div>
+          ${dateInputHtml(deck, rinfo.next)}
+        </div>` : '';
 
       currentGame = '';
       showResultModal(
@@ -2895,10 +2979,11 @@
           big: !low,
           extra: `
             ${recommend}
+            ${scheduleBlock}
             <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
               <p class="text-[10px] uppercase font-black text-slate-400 mb-2">Bosqichlar natijasi · umumiy aniqlik ${Math.round(acc * 100)}%</p>
-              <div class="grid grid-cols-7 gap-1.5">
-                ${GAMES.map((g, i) => {
+              <div class="grid grid-cols-6 gap-1.5">
+                ${LEARN_GAMES.map((g, i) => {
                   const r = session.results[i];
                   const pct = r && !r.skipped && !r.info && r.total ? Math.round(r.correct / r.total * 100) : null;
                   const label = r && r.info ? '✓' : pct === null ? '—' : pct + '%';
@@ -2941,8 +3026,29 @@
     });
 
     // ==========================================
-    // SKANER: KAMIDA 10 TA SO'Z VA SARLAVHA YARATISH
+    // SKANER: sahifadagi muhim so'zlar (AI tanlaydi) yoki o'quvchi belgilagan so'zlar
     // ==========================================
+    let scanPick = (stats.prefs && stats.prefs.scanPick) || 'auto';
+    function setScanPick(pick) {
+      scanPick = pick === 'marked' ? 'marked' : 'auto';
+      stats.prefs = stats.prefs || {};
+      stats.prefs.scanPick = scanPick;
+      saveStats();
+      document.querySelectorAll('.scan-pick').forEach(b => {
+        const on = b.dataset.pick === scanPick;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.classList.toggle('border-blue-500', on && scanPick === 'auto');
+        b.classList.toggle('border-amber-400', on && scanPick === 'marked');
+        b.classList.toggle('bg-slate-800/60', on);
+        b.classList.toggle('border-slate-800', !on);
+        b.classList.toggle('bg-slate-950/60', !on);
+      });
+      const tip = document.getElementById('scan-pick-tip');
+      if (tip) tip.innerText = scanPick === 'marked'
+        ? "Kerakli so'zlarni marker bilan bo'yang yoki tagiga chizing, keyin sahifani suratga oling. Faqat shular olinadi."
+        : "AI sahifadagi barcha muhim so'zlarni oladi — sahifaga qarab bir nechtadan 40 tagacha.";
+    }
+
     function compressImage(file, callback) {
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -2978,6 +3084,9 @@
 
       document.getElementById('scan-preview-box').classList.remove('hidden');
       document.getElementById('scan-loading-text').classList.remove('hidden');
+      const pick = scanPick;
+      document.getElementById('scan-loading-main').innerText = pick === 'marked' ? "AI siz belgilagan so'zlarni qidirmoqda..." : "AI sahifani o'qimoqda...";
+      document.getElementById('scan-loading-sub').innerText = "Tarjima, talaffuz va kitobdagi asl gap tayyorlanmoqda";
 
       compressImage(file, async function(optimizedBase64) {
         document.getElementById('scan-preview-img').src = optimizedBase64;
@@ -2986,7 +3095,7 @@
           const response = await fetch('/api/ai', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ image: optimizedBase64 })
+            body: JSON.stringify({ mode: 'scan', pick, image: optimizedBase64 })
           });
 
           const data = await response.json();
@@ -3023,15 +3132,16 @@
 
             sndComplete();
             FX.confetti(120);
-            showToast(`"${newDeck.title}" to'plami yaratildi: ${newDeck.words.length} ta so'z. Endi ularni 7 ta o'yinda yodlang!`, 'success');
+            showToast(`"${newDeck.title}" to'plami yaratildi: ${newDeck.words.length} ta so'z${pick === 'marked' ? ' (siz belgilaganlar)' : ''}. Endi ularni 6 ta o'yinda yodlang!`, 'success');
             switchTab('vocab');
           } else {
-            showToast("Rasmdan so'z topilmadi. Aniqroq suratga olib, qayta urinib ko'ring.", 'error');
+            showToast(pick === 'marked' ? "Belgilangan so'z topilmadi. Marker yoki chiziq aniq ko'rinadigan qilib qayta suratga oling." : "Rasmdan so'z topilmadi. Aniqroq suratga olib, qayta urinib ko'ring.", 'error');
           }
         } catch (err) {
           showToast('Skanerlashda xatolik: ' + err.message, 'error');
         } finally {
           document.getElementById('scan-loading-text').classList.add('hidden');
+          e.target.value = ''; // o'sha rasmni qayta tanlash mumkin bo'lsin
         }
       });
     }
@@ -3119,7 +3229,7 @@
 
     const MASCOT_POKES = [
       "Hey! Bu qitiqlaydi 😆",
-      "Bugun 10 ta so'z — 1 kunda IELTS'ga 1 qadam yaqin!",
+      "Har kuni ozgina — IELTS'ga bir qadam yaqinroq!",
       "Takrorlash — xotiraning super kuchi ⚡",
       "Men sizga ishonaman! 💪",
       "Bitta karta = bitta g'alaba 🏆"
@@ -3312,20 +3422,92 @@
       return out;
     }
 
-    // Cheklovlar yo'q: vaqti kelgan barcha so'zlar takrorlanadi, barcha yangi so'zlar yodlash uchun ochiq.
-    // (Takrorlash 20 tadan, yodlash 10 tadan sessiyalarga bo'linadi — bu limit emas, qulaylik uchun.)
+    // ==========================================
+    // TO'PLAM BO'YICHA TAKRORLASH
+    // Har bir to'plamning o'z takrorlash sanasi bor (deck.review.next). Sana kelganda to'plamdagi
+    // BARCHA o'rganilgan so'zlar bir martada takrorlanadi. Sayt keyingi sanani tavsiya qiladi
+    // (1 → 3 → 7 → 14 → 30 → 60 → 120 kun), o'quvchi uni istalgancha o'zgartira oladi.
+    // ==========================================
+    const REVIEW_STEPS = [1, 3, 7, 14, 30, 60, 120];
+
+    function learnedWords(deck) {
+      return (deck && deck.words || []).filter(w => !SRS.isNew(w) && hasMeaning(w));
+    }
+
+    // To'plamga takrorlash jadvali biriktiradi (eski to'plamlar uchun — so'zlarning eng erta sanasidan)
+    function ensureDeckReview(deck) {
+      if (!deck.review || typeof deck.review !== 'object') deck.review = { stage: 0, next: null, custom: false };
+      const learned = learnedWords(deck);
+      if (learned.length && !deck.review.next) {
+        const earliest = Math.min(...learned.map(w => Number(w.nextDate) || Date.now()));
+        deck.review.next = DateUtil.keyOf(new Date(earliest));
+      }
+      return deck.review;
+    }
+
+    function deckReviewInfo(deck) {
+      if (!deck) return null;
+      const r = ensureDeckReview(deck);
+      const count = learnedWords(deck).length;
+      if (!count || !r.next) return null;
+      const inDays = DateUtil.diffDays(DateUtil.today(), r.next);
+      return { deck, count, next: r.next, stage: r.stage || 0, custom: !!r.custom, due: inDays <= 0, overdue: Math.max(0, -inDays), inDays };
+    }
+
+    function suggestedReviewDate(stage) {
+      return DateUtil.addDays(DateUtil.today(), REVIEW_STEPS[Math.max(0, Math.min(REVIEW_STEPS.length - 1, stage))]);
+    }
+
+    // Takrorlash tugagach: natijaga qarab bosqich va keyingi sana (tavsiya)
+    function scheduleDeckAfterReview(deck, acc) {
+      const r = ensureDeckReview(deck);
+      if (acc >= 0.8) r.stage = Math.min(REVIEW_STEPS.length - 1, (r.stage || 0) + 1);
+      else if (acc < 0.6) r.stage = Math.max(0, (r.stage || 0) - 1);
+      r.next = suggestedReviewDate(r.stage);
+      r.custom = false;
+      r.last = DateUtil.today();
+      r.history = (r.history || []).slice(-19).concat([{ day: DateUtil.today(), acc: Math.round(acc * 100) }]);
+      return r;
+    }
+
+    // O'quvchi sanani o'zi tanlaydi
+    function setDeckReviewDate(deckId, key) {
+      const deck = decks.find(d => d.id === deckId);
+      if (!deck || !/^\d{4}-\d{2}-\d{2}$/.test(String(key))) return;
+      const today = DateUtil.today();
+      if (key < today) { showToast("O'tib ketgan sanani tanlab bo'lmaydi", 'error'); refreshReviewUI(); return; }
+      const r = ensureDeckReview(deck);
+      r.next = key;
+      r.custom = true;
+      saveDecks();
+      showToast(`"${deck.title}" takrorlash sanasi: ${DateUtil.short(key)}`, 'success');
+      if (!reviewSession && !document.getElementById('section-review').classList.contains('hidden')) renderReviewOverview();
+    }
+
+    function dateInputHtml(deck, value) {
+      return `<input type="date" value="${value}" min="${DateUtil.today()}" onchange="setDeckReviewDate('${deck.id}', this.value)"
+        class="bg-slate-950 [color-scheme:dark] border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-black text-orange-200 focus:outline-none focus:border-orange-400 cursor-pointer" title="Takrorlash sanasini o'zgartirish">`;
+    }
+
+    function relDayLabel(inDays) {
+      if (inDays < 0) return `${-inDays} kun kechikdi`;
+      if (inDays === 0) return 'bugun';
+      if (inDays === 1) return 'ertaga';
+      return `${inDays} kundan keyin`;
+    }
+
     function getDailyPlan() {
       const today = DateUtil.today();
-      const endOfToday = DateUtil.startOf(DateUtil.addDays(today, 1));
       const day = stats.days[today] || { reviews: 0, news: 0, completed: false };
       const items = allWords();
 
-      // 1) Takrorlashlar: eng kechikkan, keyin eng past ease birinchi
-      const reviews = items
-        .filter(({ w }) => SRS.isDue(w, endOfToday))
-        .sort((a, b) => (a.w.nextDate - b.w.nextDate) || (a.w.ease - b.w.ease));
+      // 1) Takrorlash vaqti kelgan to'plamlar (eng kechikkani birinchi) va ularning barcha so'zlari
+      const infos = decks.map(deckReviewInfo).filter(Boolean);
+      const dueDecks = infos.filter(i => i.due).sort((a, b) => a.next.localeCompare(b.next));
+      const upcomingDecks = infos.filter(i => !i.due).sort((a, b) => a.next.localeCompare(b.next));
+      const reviews = dueDecks.flatMap(i => learnedWords(i.deck).map(w => ({ w, deck: i.deck })));
 
-      // 2) Yangi so'zlar: hammasi ochiq (7 ta o'yinda yodlanadi)
+      // 2) Yangi so'zlar: hammasi ochiq (6 ta o'yinda yodlanadi)
       const news = items
         .filter(({ w }) => SRS.isNew(w) && hasMeaning(w))
         .sort((a, b) => String(a.w.learnDay).localeCompare(String(b.w.learnDay)));
@@ -3334,7 +3516,9 @@
         today,
         reviews,
         news,             // yodlash kutayotgan yangi so'zlar
-        queue: reviews,   // "Takrorlash" bo'limi faqat eski so'zlarni so'raydi
+        queue: reviews,   // takrorlash vaqti kelgan to'plamlardagi barcha so'zlar
+        dueDecks,
+        upcomingDecks,
         dueTotal: reviews.length,
         rescue: false,
         day,
@@ -3343,12 +3527,12 @@
     }
 
     function tomorrowForecast() {
-      const today = DateUtil.today();
-      const endOfTomorrow = DateUtil.startOf(DateUtil.addDays(today, 2));
-      const items = allWords();
+      const tomorrow = DateUtil.addDays(DateUtil.today(), 1);
+      const infos = decks.map(deckReviewInfo).filter(Boolean).filter(i => i.next <= tomorrow);
       return {
-        reviews: items.filter(({ w }) => SRS.isDue(w, endOfTomorrow)).length,
-        news: items.filter(({ w }) => SRS.isNew(w)).length
+        reviews: infos.reduce((s, i) => s + i.count, 0),
+        decks: infos.length,
+        news: allWords().filter(({ w }) => SRS.isNew(w)).length
       };
     }
 
@@ -3366,6 +3550,33 @@
     // ==========================================
     // BOSH SAHIFA PANELI + BADGE
     // ==========================================
+    // Brauzer bildirishnomasi: kuniga bir marta, faqat o'quvchi ruxsat bergan bo'lsa
+    function notifyDueDecks(due) {
+      if (!due || !due.length || !('Notification' in window) || Notification.permission !== 'granted') return;
+      const key = DateUtil.today();
+      if (stats.prefs && stats.prefs.notifiedDay === key) return;
+      stats.prefs = stats.prefs || {};
+      stats.prefs.notifiedDay = key;
+      saveStats();
+      const d = due[0];
+      try {
+        new Notification(`${DateUtil.short(d.next)} kungi takrorlash vaqti keldi`, {
+          body: `"${d.deck.title}" — ${d.count} ta so'z${due.length > 1 ? ` va yana ${due.length - 1} ta to'plam` : ''}`,
+          tag: 'ielts-review'
+        });
+      } catch (e) { /* mobil brauzerlarda konstruktor bo'lmasligi mumkin */ }
+    }
+
+    function infosCount(plan) { return plan.dueDecks.length + plan.upcomingDecks.length; }
+
+    function enableReviewNotifications() {
+      if (!('Notification' in window)) { showToast("Bu brauzer bildirishnomalarni qo'llamaydi", 'error'); return; }
+      Notification.requestPermission().then(p => {
+        showToast(p === 'granted' ? "Bildirishnomalar yoqildi 🔔" : "Bildirishnomaga ruxsat berilmadi", p === 'granted' ? 'success' : 'error');
+        renderReviewOverview();
+      });
+    }
+
     function refreshReviewUI() {
       const plan = getDailyPlan();
       const remaining = plan.queue.length;
@@ -3378,6 +3589,8 @@
       });
       setBadge('.review-badge', remaining);
       setBadge('.learn-badge', plan.news.length);
+      document.title = plan.dueDecks.length ? `(${plan.dueDecks.length}) Takrorlash vaqti · IELTS Vocabulary Arena Pro` : 'IELTS Vocabulary Arena Pro';
+      notifyDueDecks(plan.dueDecks);
       if (currentTab === 'vocab' && !currentGame) renderGamesHub();
 
       renderHomeExtras(plan);
@@ -3391,19 +3604,18 @@
         const learnResume = stats.learn && stats.learn.day === DateUtil.today();
         if (!plan.totalWords) {
           title.innerText = "Hali so'zlar yo'q";
-          sub.innerText = "Ro'yxat qo'shing — sayt so'zlarni 7 ta o'yinda yodlatadi va takrorlashni o'zi rejalashtiradi.";
+          sub.innerText = "Ro'yxat qo'shing — sayt so'zlarni 6 ta o'yinda yodlatadi va takrorlashni o'zi rejalashtiradi.";
           btnText.innerText = "Ro'yxat qo'shish";
         } else if (remaining > 0) {
-          title.innerText = newsLeft
-            ? `Bugun: ${remaining} ta takrorlash + ${newsLeft} ta yangi so'z`
-            : `${remaining} ta so'z takrorlashni kutmoqda`;
-          const minutes = Math.max(1, Math.round((remaining * 9) / 60));
-          sub.innerText = `1-qadam: takrorlash (~${minutes} daqiqa)${newsLeft ? " · 2-qadam: yangi so'zlarni 7 ta o'yinda yodlash" : ''}`;
-          btnText.innerText = plan.day.reviews > 0 ? 'Takrorlashni davom ettirish' : 'Takrorlashni boshlash';
+          const first = plan.dueDecks[0];
+          title.innerText = `📅 ${DateUtil.short(first.next)} kungi takrorlash vaqti keldi`;
+          const others = plan.dueDecks.length > 1 ? ` va yana ${plan.dueDecks.length - 1} ta to'plam` : '';
+          sub.innerText = `"${first.deck.title}" — ${first.count} ta so'z, hammasi bir martada${others}.${newsLeft ? " Keyin yangi so'zlarni yodlaymiz." : ''}`;
+          btnText.innerText = `${first.count} ta so'zni takrorlash`;
         } else if (newsLeft > 0) {
           title.innerText = `${newsLeft} ta yangi so'zni yodlash vaqti! 🎓`;
-          sub.innerText = "7 ta o'yin ketma-ket: tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik.";
-          btnText.innerText = learnResume ? `Yodlashni davom ettirish (${stats.learn.step}/7)` : 'Yodlashni boshlash';
+          sub.innerText = "6 ta o'yin ketma-ket: tanishish → juftlash → test → kontekst → yozish → tezlik.";
+          btnText.innerText = learnResume ? `Yodlashni davom ettirish (${stats.learn.step}/${LEARN_N})` : 'Yodlashni boshlash';
         } else {
           const f = tomorrowForecast();
           title.innerText = 'Bugunlik tamom! ✅';
@@ -3454,7 +3666,7 @@
         say.innerText = !plan.totalWords
           ? "Keling, birinchi so'zlarni qo'shamiz! 📋"
           : plan.queue.length
-            ? `Avval ${plan.queue.length} ta takrorlash, keyin yangilari 💪`
+            ? `Bugun ${plan.dueDecks.length} ta to'plamni takrorlaymiz 💪`
             : plan.news.length
               ? "Yangi so'zlarni o'yin orqali yodlaymiz! 🎮"
               : "Bugun zo'r ishladingiz! Ertaga kutaman 😉";
@@ -3487,10 +3699,10 @@
         const reviewState = plan.queue.length ? 'now' : 'done';
         const learnState = plan.news.length ? (plan.queue.length ? 'next' : 'now') : (plan.day.news ? 'done' : 'skip');
         missions.innerHTML = !plan.totalWords ? '' : [
-          row('fa-solid fa-rotate', '249 115 22', '1. Takrorlash', plan.queue.length ? `${plan.queue.length} ta eski so'z · ~${Math.max(1, Math.round(plan.queue.length * 9 / 60))} daqiqa` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
+          row('fa-solid fa-rotate', '249 115 22', '1. Takrorlash', plan.queue.length ? `${plan.dueDecks.length} ta to'plam · ${plan.queue.length} ta so'z` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
           learnState === 'skip'
             ? row('fa-solid fa-graduation-cap', '139 92 246', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
-            : row('fa-solid fa-graduation-cap', '139 92 246', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 7 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
+            : row('fa-solid fa-graduation-cap', '139 92 246', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 6 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
           row('fa-solid fa-gamepad', '59 130 246', '3. Erkin mashq', "Ixtiyoriy · xato qilingan so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
         ].join('');
       }
@@ -3549,7 +3761,7 @@
     }
 
     // Bosh sahifadagi asosiy tugma: kun tartibi bo'yicha keyingi ishni ochadi
-    // 1) takrorlash → 2) yangi so'zlarni 7 ta o'yinda yodlash → 3) erkin mashq
+    // 1) takrorlash → 2) yangi so'zlarni 6 ta o'yinda yodlash → 3) erkin mashq
     function homePrimaryAction() {
       const plan = getDailyPlan();
       if (!plan.totalWords) { switchTab('import'); return; }
@@ -3582,85 +3794,88 @@
     //   Tanlash rejimi (4 variant)  : birinchi urinishda to'g'ri → q=4, ikkinchisida → q=3, topilmasa → q=2
     //   Yozish rejimi (so'zni yozish): birinchi urinishda → q=5 (bosh harf ochilgan bo'lsa q=4), ikkinchisida → q=3, topilmasa → q=2
     // Yozish rejimi so'z yaxshi o'rganilgandan keyin (interval ≥ 3 kun) ishlatiladi — faol eslash xotirani kuchliroq mustahkamlaydi.
-    const REVIEW_BATCH = 20;
-
+    // Takrorlash rejasi: vaqti kelgan to'plamlar (hammasi birdaniga) va keyingi sanalar (o'zgartirish mumkin)
     function renderReviewOverview() {
       const root = document.getElementById('review-root');
       const plan = getDailyPlan();
 
       if (!plan.totalWords) {
         root.innerHTML = reviewEmptyState(mascotSVG('idle'), 'mascot !shadow-none', "Hali so'zlar yo'q",
-          "Ro'yxat qo'shing yoki Cambridge reading sahifasini skanerlang. So'zlarni 7 ta o'yinda yodlaganingizdan keyin ular shu yerda takrorlanadi.",
+          "Ro'yxat qo'shing yoki kitob sahifasini skanerlang. So'zlarni 6 ta o'yinda yodlaganingizdan keyin to'plam shu yerda o'z sanasida takrorlanadi.",
           `<button onclick="switchTab('import')" class="${BTN_PRIMARY}"><i class="fa-solid fa-list-ul"></i> Ro'yxat qo'shish</button>
            <button onclick="switchTab('scanner')" class="${BTN_SECONDARY}"><i class="fa-solid fa-camera"></i> Skanerlash</button>`);
         return;
       }
 
-      if (!plan.queue.length && plan.news.length) {
-        root.innerHTML = reviewEmptyState(mascotSVG('cheer'), 'mascot-cheer !shadow-none',
-          (plan.day.reviews ? "Takrorlash tugadi! 🎉" : "Hozircha takrorlash yo'q ✅"),
-          `Endi <b class="text-violet-300">yangi so'zlarni</b> 7 ta o'yinda yodlaymiz (${plan.news.length} ta kutmoqda): tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik.`,
-          `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
-           <button onclick="switchTab('vocab')" class="${BTN_SECONDARY}"><i class="fa-solid fa-gamepad"></i> Erkin mashq</button>`);
-        return;
-      }
+      const dueCards = plan.dueDecks.map(i => {
+        const mins = Math.max(1, Math.round(i.count * 10 / 60));
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-orange-950/60 via-rose-950/30 to-slate-950 border-2 border-orange-500/40 text-left animate-pop">
+            <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 ${DateUtil.short(i.next)} kungi takrorlash vaqti keldi${i.overdue ? ` · ${i.overdue} kun kechikdi` : ''}</p>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-1 break-words">${escapeHtml(i.deck.title)}</h3>
+            <p class="text-xs text-slate-300 mt-1">${i.count} ta so'z — hammasi bir martada · ~${mins} daqiqa · daraja ${deckLevel(i.deck)}</p>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+              <button onclick="startReview('${i.deck.id}')" class="${BTN_PRIMARY} sm:min-w-[220px] py-3.5"><i class="fa-solid fa-play"></i> ${i.count} ta so'zni takrorlash</button>
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-400">Boshqa kunga ko'chirish: ${dateInputHtml(i.deck, i.next < plan.today ? plan.today : i.next)}</label>
+            </div>
+          </div>`;
+      }).join('');
 
-      if (!plan.queue.length) {
-        const f = tomorrowForecast();
-        const didToday = (plan.day.reviews + plan.day.news) > 0;
-        const forecast = f.reviews > 0
-          ? `Ertaga: <b class="text-orange-300">${f.reviews} ta takrorlash</b>.`
-          : "Yangi so'zlar qo'shsangiz, ular yodlangandan keyin shu yerda takrorlanadi.";
-        root.innerHTML = reviewEmptyState(
-          didToday ? mascotSVG('cheer') : mascotSVG('idle'),
-          didToday ? 'mascot-cheer !shadow-none' : 'mascot !shadow-none',
-          didToday ? 'Bugunlik tamom! 🎉' : "Hozircha takrorlash yo'q",
-          `${didToday ? "Bugungi reja to'liq bajarildi. Miya dam olishi ham o'rganishning bir qismi." : "Takrorlash vaqti kelgan so'z yo'q."} ${forecast}`,
-          `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>
-           <button onclick="switchTab('import')" class="${BTN_SECONDARY}"><i class="fa-solid fa-plus"></i> Ro'yxat qo'shish</button>`);
-        return;
-      }
+      const upcomingRows = plan.upcomingDecks.map(i => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+          <div class="min-w-0">
+            <p class="text-sm font-black text-white truncate">${escapeHtml(i.deck.title)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${i.count} ta so'z · keyingi: <b class="text-orange-300">${DateUtil.short(i.next)}</b> (${relDayLabel(i.inDays)})${i.custom ? ' · o\'zingiz tanlagan' : ' · tavsiya'}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${dateInputHtml(i.deck, i.next)}
+            <button onclick="startReview('${i.deck.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black transition" title="Sanani kutmasdan hozir takrorlash">Hozir</button>
+          </div>
+        </div>`).join('');
 
-      const batch = Math.min(REVIEW_BATCH, plan.queue.length);
-      const minutes = Math.max(1, Math.round((batch * 10) / 60));
-      const doneToday = plan.day.reviews;
+      const notLearned = plan.news.length;
+      const emptyDue = !plan.dueDecks.length ? `
+        <div class="p-5 rounded-3xl bg-slate-950/60 border border-slate-800 text-center">
+          <div class="w-20 h-20 mx-auto ${plan.day.reviews ? 'mascot-cheer' : 'mascot'}">${mascotSVG(plan.day.reviews ? 'cheer' : 'idle')}</div>
+          <h3 class="text-xl font-black text-white mt-2">${plan.day.reviews ? 'Bugungi takrorlash tugadi! 🎉' : "Bugun takrorlanadigan to'plam yo'q"}</h3>
+          <p class="text-sm text-slate-400 mt-1">${plan.upcomingDecks.length ? `Eng yaqini: <b class="text-orange-300">${DateUtil.short(plan.upcomingDecks[0].next)}</b> (${relDayLabel(plan.upcomingDecks[0].inDays)}).` : "So'zlarni yodlaganingizdan keyin to'plam shu yerda paydo bo'ladi."}</p>
+          ${notLearned ? `<button onclick="homePrimaryAction()" class="btn-3d shine mt-4 px-6 py-3 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl inline-flex items-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> ${notLearned} ta yangi so'zni yodlash</button>` : ''}
+        </div>` : '';
 
       root.innerHTML = `
-        <div class="flex-1 flex flex-col items-center justify-center text-center gap-5 py-4 animate-pop">
-          <div>
-            <div class="flex items-center justify-center gap-3 mb-4">
-              <div class="w-20 h-20 mascot">${mascotSVG('idle')}</div>
-              <div class="speech text-left px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 max-w-xs">
-                <p class="text-sm font-black text-white">${doneToday ? 'Davom etamiz! 🚀' : 'Tayyormisiz? 💪'}</p>
-                <p class="text-xs text-slate-300">Har bir so'zni kichik test bilan tekshiramiz — natijaga qarab keyingi takrorlash kunini o'zim belgilayman.</p>
-              </div>
+        <div class="w-full max-w-2xl mx-auto space-y-5 py-2">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase font-black tracking-widest text-orange-400">${DateUtil.short(plan.today)} · Takrorlash rejasi</p>
+              <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5">${plan.dueDecks.length ? `${plan.dueDecks.length} ta to'plam takrorlashni kutmoqda` : 'Takrorlash jadvali'}</h2>
             </div>
-            <span class="text-[10px] uppercase font-black tracking-widest text-orange-400">${DateUtil.short(plan.today)} · Takrorlash</span>
-            <h2 class="text-5xl sm:text-6xl font-black text-white heading-font mt-2">${plan.queue.length}</h2>
-            <p class="text-sm text-slate-400 font-bold mt-1">ta so'z takrorlashni kutmoqda</p>
+            ${plan.day.reviews ? `<span class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black">✓ bugun ${plan.day.reviews} ta</span>` : ''}
           </div>
-
-          <div class="flex flex-wrap justify-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-black">⏱ ~${minutes} daqiqa${plan.queue.length > batch ? ` · ${batch} tadan` : ''}</span>
-            ${plan.news.length ? `<span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/25 text-violet-300 text-xs font-black">🎓 keyin: yangi so'zlar</span>` : ''}
-            ${doneToday ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black">✓ bugun ${doneToday} ta takrorlandi</span>` : ''}
-          </div>
-
-          <button onclick="startReview()" class="${BTN_PRIMARY} w-full sm:w-auto sm:min-w-[260px] text-base py-4">
-            <i class="fa-solid fa-play"></i> ${doneToday ? 'Davom etish' : 'Takrorlashni boshlash'}
-          </button>
-          <p class="hidden sm:block text-[11px] text-slate-500">Klaviatura: <b class="text-slate-400">1–4</b> — variant tanlash, <b class="text-slate-400">Enter</b> — tekshirish / keyingi</p>
+          ${dueCards || emptyDue}
+          ${upcomingRows ? `
+            <div class="space-y-2">
+              <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Keyingi takrorlashlar — sanani bosib o'zgartirishingiz mumkin</p>
+              ${upcomingRows}
+            </div>` : ''}
+          ${('Notification' in window) && Notification.permission === 'default' && infosCount(plan) ? `
+            <button onclick="enableReviewNotifications()" class="w-full p-3 rounded-2xl border border-dashed border-slate-700 text-xs font-black text-slate-300 hover:border-orange-400 hover:text-orange-200 transition"><i class="fa-solid fa-bell mr-1"></i> Takrorlash vaqti kelganda brauzer orqali eslatilsin</button>` : ''}
+          <p class="hidden sm:block text-center text-[11px] text-slate-500">Har bir so'z kichik test bilan tekshiriladi · Klaviatura: <b class="text-slate-400">1–4</b> — variant, <b class="text-slate-400">Enter</b> — tekshirish / keyingi</p>
         </div>`;
     }
 
-    function startReview() {
+    // To'plamdagi BARCHA o'rganilgan so'zlarni bir martada takrorlash
+    function startReview(deckId) {
       const plan = getDailyPlan();
-      if (!plan.queue.length) { renderReviewOverview(); return; }
-      const batch = plan.queue.slice(0, REVIEW_BATCH);
+      const deck = decks.find(d => d.id === deckId) || (plan.dueDecks[0] && plan.dueDecks[0].deck);
+      const words = deck ? learnedWords(deck) : [];
+      if (!words.length) { renderReviewOverview(); return; }
+      if (currentTab !== 'review') switchTab('review');
+      const items = shuffle(words);
       reviewSession = {
-        queue: batch.map(({ w, deck }) => ({ w, deckTitle: deck.title, again: false })),
+        deckId: deck.id,
+        queue: items.map(w => ({ w, deckTitle: deck.title, again: false })),
         index: 0,
-        total: batch.length,
+        total: items.length,
         done: 0,
         good: 0,
         combo: 0,
@@ -3741,9 +3956,9 @@
       if (item.phase === 'result') {
         const r = item.result;
         const banner = r.ok && r.firstTry
-          ? `<div class="p-3 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500/40 text-emerald-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> To'g'ri!${r.next ? ` <span class="font-bold text-emerald-300/80">· keyingi takrorlash: ${r.next}</span>` : ''}</div>`
+          ? `<div class="p-3 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500/40 text-emerald-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> To'g'ri!</div>`
           : r.ok
-            ? `<div class="p-3 rounded-2xl bg-amber-950/50 border-2 border-amber-500/40 text-amber-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Ikkinchi urinishda topdingiz${r.next ? ` <span class="font-bold text-amber-300/80">· keyingi takrorlash: ${r.next}</span>` : ''}</div>`
+            ? `<div class="p-3 rounded-2xl bg-amber-950/50 border-2 border-amber-500/40 text-amber-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Ikkinchi urinishda topdingiz</div>`
             : `<div class="p-3 rounded-2xl bg-rose-950/50 border-2 border-rose-500/40 text-rose-200 font-black text-sm"><i class="fa-solid fa-rotate-left mr-1"></i> Bu so'z hali mustahkam emas${item.again ? '' : ' — sessiya oxirida yana chiqadi'}</div>`;
         body = `
           <div class="text-center py-3">
@@ -3958,10 +4173,21 @@
     function finishReview() {
       const s = reviewSession;
       reviewSession = null;
+      const accRatio = s.done ? s.good / s.done : 0;
+      const acc = Math.round(accRatio * 100);
+
+      // To'plamning keyingi takrorlash sanasi: natijaga qarab tavsiya (o'quvchi o'zgartira oladi)
+      const deck = decks.find(d => d.id === s.deckId);
+      let sched = null;
+      if (deck && s.done > 0) {
+        sched = scheduleDeckAfterReview(deck, accRatio);
+        saveDecks();
+      }
+
       const plan = getDailyPlan();
-      const reviewsLeft = plan.queue.length;
+      const nextDue = plan.dueDecks[0] || null;
       const newsLeft = plan.news.length;
-      const finishedToday = reviewsLeft === 0 && newsLeft === 0;
+      const finishedToday = !plan.dueDecks.length && newsLeft === 0;
       const streakUp = s.done > 0 ? markDayIfComplete() : false;
 
       const xp = s.done > 0 ? 15 + s.good * 3 + (streakUp ? 10 : 0) : 0;
@@ -3969,17 +4195,25 @@
       sndComplete();
       refreshReviewUI();
 
-      const acc = s.done ? Math.round((s.good / s.done) * 100) : 0;
-      const f = tomorrowForecast();
       const missed = [...new Set(s.missed)];
       const recommend = missed.length && (acc < 70 || missed.length >= 3) ? relearnBlock(missed, acc < 70) : '';
+      const schedBlock = sched ? `
+        <div class="w-full max-w-md p-4 rounded-2xl bg-orange-950/40 border-2 border-orange-500/30 text-left">
+          <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 Keyingi takrorlash (tavsiya)</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-1">
+            <p class="text-base font-black text-white">${DateUtil.short(sched.next)} · ${relDayLabel(DateUtil.diffDays(DateUtil.today(), sched.next))}</p>
+            ${dateInputHtml(deck, sched.next)}
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">${acc >= 80 ? "Natija yaxshi — oraliq uzaytirildi." : acc >= 60 ? "Oraliq o'zgarmadi." : "Natija past — tezroq qayta takrorlash tavsiya qilinadi."} Sanani o'zingiz ham tanlashingiz mumkin.</p>
+        </div>` : '';
+
       const root = document.getElementById('review-root');
       root.innerHTML = `
         <div class="flex-1 flex flex-col items-center justify-center text-center gap-5 py-4">
           <div class="w-32 h-32 sm:w-36 sm:h-36 ${acc >= 60 ? 'mascot-cheer' : 'mascot'}">${mascotSVG(acc >= 60 ? 'cheer' : 'idle')}</div>
           <div class="bounce-in" style="animation-delay:.15s">
-            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">${reviewsLeft ? 'Sessiya yakunlandi!' : finishedToday ? 'Bugunlik tamom! 🎉' : 'Takrorlash tugadi! 🎉'}</h2>
-            <p class="text-sm text-slate-400 mt-2">${acc >= 80 ? "So'zlar xotirangizda yana bir pog'ona mustahkamlandi." : acc >= 60 ? "Yaxshi! Xato qilingan so'zlar tezroq qayta so'raladi." : "Bir nechta so'z unutila boshlagan — ularni qayta yodlash tavsiya etiladi."}</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">${deck ? `"${escapeHtml(deck.title)}" takrorlandi! 🎉` : 'Takrorlash tugadi! 🎉'}</h2>
+            <p class="text-sm text-slate-400 mt-2">${acc >= 80 ? "So'zlar xotirangizda yana bir pog'ona mustahkamlandi." : acc >= 60 ? "Yaxshi! Xato qilingan so'zlarga e'tibor bering." : "Bir nechta so'z unutila boshlagan — ularni qayta yodlash tavsiya etiladi."}</p>
           </div>
 
           <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-md stagger">
@@ -3997,21 +4231,21 @@
             </div>
           </div>
 
+          ${schedBlock}
           ${recommend ? `<div class="w-full max-w-md">${recommend}</div>` : ''}
 
           <p class="text-sm font-black ${streakUp ? 'text-orange-400 bounce-in' : 'text-slate-400'}" style="animation-delay:.5s">
             <span class="${streakUp ? 'flame-on' : ''} mr-1">🔥</span>
             ${streakUp ? `Streak: ${currentStreak()} kun! Zo'r ketyapsiz` : `Streak: ${currentStreak()} kun`}
           </p>
-          ${!reviewsLeft && f.reviews ? `<p class="text-xs text-slate-500">Ertaga: ${f.reviews} ta takrorlash</p>` : ''}
 
           <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto pt-1">
-            ${reviewsLeft
-              ? `<button onclick="startReview()" class="${BTN_PRIMARY}"><i class="fa-solid fa-play"></i> Yana ${Math.min(REVIEW_BATCH, reviewsLeft)} ta takrorlash</button>`
+            ${nextDue
+              ? `<button onclick="startReview('${nextDue.deck.id}')" class="${BTN_PRIMARY}"><i class="fa-solid fa-play"></i> Keyingi to'plam: ${escapeHtml(nextDue.deck.title.slice(0, 24))} (${nextDue.count})</button>`
               : newsLeft
                 ? `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Endi yangi so'zlarni yodlash</button>`
                 : `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>`}
-            <button onclick="renderReviewOverview()" class="${BTN_SECONDARY}">Yopish</button>
+            <button onclick="renderReviewOverview()" class="${BTN_SECONDARY}">Takrorlash rejasi</button>
           </div>
         </div>`;
       FX.countUp(root);
@@ -4193,7 +4427,7 @@
       const sessions = Math.ceil(deck.words.length / LEARN_BATCH);
       const dayChips = `
         <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">Daraja: <b class="text-amber-300">${level} · ${LEVEL_NAMES[level]}</b></span>
-        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">Yodlash: <b class="text-orange-300">${sessions} ta sessiya</b> (10 tadan)</span>`;
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">Yodlash: <b class="text-orange-300">${sessions === 1 ? 'birdaniga' : sessions + ' ta sessiya'}</b></span>`;
 
       document.getElementById('import-status').innerHTML = `
         <div class="p-5 rounded-2xl bg-slate-950 border ${failed ? 'border-amber-500/30' : 'border-emerald-500/30'} space-y-4 animate-pop">
@@ -4212,10 +4446,10 @@
           </div>
           <div class="flex flex-wrap gap-1.5">${dayChips}</div>
           <div class="p-3 rounded-2xl bg-violet-950/40 border border-violet-500/25 text-xs text-violet-100/90 leading-relaxed">
-            <b>Keyingi qadam:</b> so'zlarni 7 ta o'yinda yodlang (tanishish → juftlash → test → kontekst → yozish → gap tuzish → tezlik). Har sessiyada 10 ta so'z — tugagach, darhol keyingi 10 tasiga o'tishingiz mumkin.
+            <b>Keyingi qadam:</b> so'zlarni 6 ta o'yinda yodlang (tanishish → juftlash → test → kontekst → yozish → tezlik). Tugagach, to'plamning takrorlash sanasi tavsiya qilinadi — uni o'zingiz o'zgartirishingiz mumkin.
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
-            <button onclick="startLearnPath('${deck.id}')" class="btn-3d shine flex-1 px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> 7 ta o'yinda yodlashni boshlash</button>
+            <button onclick="startLearnPath('${deck.id}')" class="btn-3d shine flex-1 px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> 6 ta o'yinda yodlashni boshlash</button>
             ${failed ? `<button onclick="retryEnrich('${deck.id}')" class="${BTN_SECONDARY}"><i class="fa-solid fa-rotate"></i> AI bilan qayta to'ldirish</button>` : ''}
           </div>
         </div>`;
@@ -4313,6 +4547,299 @@
       if (!failed) showToast("Hammasi to'ldirildi!", 'success');
     }
 
+
+    // ==========================================
+    // SHAXSIY PROFIL: login + parol, ma'lumotlar bulutda (api/auth.js)
+    // ==========================================
+    const SESSION_KEY = 'ielts_session_v1';
+    const OWNER_KEY = 'ielts_local_owner';      // mahalliy ma'lumot kimniki: 'guest' yoki user id
+    const INTRO_KEY = 'ielts_intro_seen';
+    let authMode = 'signup';
+    let cloudTimer = null;
+    let cloudState = { status: 'idle', at: null, error: '' }; // idle | saving | saved | error
+
+    const Account = {
+      get() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; } },
+      set(sess) { if (sess) localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); else localStorage.removeItem(SESSION_KEY); },
+      user() { const s = Account.get(); return s && s.user ? s.user : null; }
+    };
+
+    async function authApi(action, payload = {}, opts = {}) {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ...payload }),
+        keepalive: !!opts.keepalive
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) { data = {}; }
+      if (!res.ok) { const err = new Error(data.error || 'Server xatosi'); err.status = res.status; throw err; }
+      return data;
+    }
+
+    // Token muddati tugashiga yaqin bo'lsa — yangilaymiz
+    async function validSession() {
+      const sess = Account.get();
+      if (!sess) return null;
+      if ((sess.expires_at || 0) - 60 > Date.now() / 1000) return sess;
+      try {
+        const fresh = await authApi('refresh', { refresh_token: sess.refresh_token });
+        Account.set(fresh);
+        return fresh;
+      } catch (e) {
+        if (e.status === 401) { Account.set(null); renderProfileButton(); showToast('Sessiya muddati tugadi. Qayta kiring.', 'error'); }
+        return null;
+      }
+    }
+
+    function localSnapshot() {
+      return { v: 1, decks: Store.loadDecks() || [], stats: Store.loadStats() || {}, saved_at: Date.now() };
+    }
+
+    async function cloudPush(opts = {}) {
+      const sess = await validSession();
+      if (!sess) return false;
+      cloudState = { status: 'saving', at: cloudState.at, error: '' };
+      renderProfileButton();
+      try {
+        const r = await authApi('save', { access_token: sess.access_token, data: localSnapshot() }, opts);
+        cloudState = { status: 'saved', at: Date.now(), error: '' };
+        localStorage.removeItem('ielts_dirty');
+        if (r.saved_at) localStorage.setItem('ielts_cloud_seen', r.saved_at); // server vaqti
+        return true;
+      } catch (e) {
+        cloudState = { status: 'error', at: cloudState.at, error: e.message };
+        return false;
+      } finally {
+        renderProfileButton();
+        if (!document.getElementById('profile-modal').classList.contains('hidden')) renderProfile();
+      }
+    }
+
+    // Har bir saqlashdan keyin 2.5 soniyada bulutga (ketma-ket o'zgarishlar bitta so'rovga yig'iladi)
+    window.onStoreWrite = function () {
+      if (!Account.get()) return;
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(() => cloudPush(), 2500);
+    };
+    window.addEventListener('pagehide', () => {
+      if (cloudTimer && Account.get()) { clearTimeout(cloudTimer); cloudTimer = null; cloudPush({ keepalive: true }); }
+    });
+
+    // Kirgandan keyin: bulutdagi ma'lumot bilan birlashtirish
+    function mergeIntoCloud(cloud, local, keepLocal) {
+      if (!cloud) return local;
+      if (!keepLocal) return cloud;
+      const ids = new Set((cloud.decks || []).map(d => d.id));
+      const extra = (local.decks || []).filter(d => !ids.has(d.id));
+      const cs = cloud.stats || {}, ls = local.stats || {};
+      return {
+        v: 1,
+        decks: [...extra, ...(cloud.decks || [])],
+        stats: { ...ls, ...cs, xp: (Number(cs.xp) || 0) + (Number(ls.xp) || 0), prefs: { ...(ls.prefs || {}), ...(cs.prefs || {}) } }
+      };
+    }
+
+    async function syncAfterLogin(sess, isNew) {
+      const owner = localStorage.getItem(OWNER_KEY) || 'guest';
+      const local = localSnapshot();
+      const localHasData = (local.decks || []).length > 0 || (Number(local.stats.xp) || 0) > 0;
+      // Mehmon sifatida qilingan ishlar yangi profilga o'tadi; boshqa profilning ma'lumoti aralashmaydi
+      const keepLocal = owner === 'guest' && localHasData;
+      const { data: cloud, updated_at: cloudAt } = await authApi('load', { access_token: sess.access_token });
+      const merged = cloud ? mergeIntoCloud(cloud, local, keepLocal) : (keepLocal || isNew ? local : { decks: [], stats: {} });
+      if (!keepLocal && owner !== sess.user.id && localHasData) {
+        try { localStorage.setItem('ielts_backup_' + Date.now(), JSON.stringify(local)); } catch (_) {}
+      }
+      Store.saveDecks(merged.decks || []);
+      Store.saveStats(merged.stats || {});
+      localStorage.setItem(OWNER_KEY, sess.user.id);
+      localStorage.setItem(INTRO_KEY, '1');
+      clearTimeout(cloudTimer); cloudTimer = null;
+      if (!cloud || keepLocal) await cloudPush();
+      else { localStorage.removeItem('ielts_dirty'); localStorage.setItem('ielts_cloud_seen', cloudAt || ''); }
+      return { cloud: !!cloud, merged: keepLocal };
+    }
+
+    // Sahifa ochilganda: boshqa qurilmada yangiroq ma'lumot bo'lsa — yuklab olamiz.
+    // Taqqoslash faqat server vaqti bo'yicha (qurilma soati noto'g'ri bo'lsa ham xato bermaydi).
+    async function syncOnOpen() {
+      const sess = await validSession();
+      if (!sess) return;
+      try {
+        const { data: cloud, updated_at } = await authApi('load', { access_token: sess.access_token });
+        const seen = localStorage.getItem('ielts_cloud_seen') || '';
+        const dirty = localStorage.getItem('ielts_dirty') === '1';
+        if (cloud && updated_at && updated_at !== seen && !dirty && !sessionStorage.getItem('ielts_synced_reload')) {
+          Store.saveDecks(cloud.decks || []);
+          Store.saveStats(cloud.stats || {});
+          localStorage.removeItem('ielts_dirty');
+          localStorage.setItem('ielts_cloud_seen', updated_at);
+          sessionStorage.setItem('ielts_synced_reload', '1');
+          location.reload();
+          return;
+        }
+        sessionStorage.removeItem('ielts_synced_reload');
+        if (!cloud || dirty) cloudPush();
+        else { cloudState = { status: 'saved', at: Date.parse(updated_at) || Date.now(), error: '' }; renderProfileButton(); }
+      } catch (_) { /* oflayn — keyinroq saqlanadi */ }
+    }
+
+    // ---------- Intro ----------
+    function maybeShowIntro() {
+      if (Account.get() || localStorage.getItem(INTRO_KEY)) return;
+      const box = document.getElementById('intro');
+      box.innerHTML = box.innerHTML.replace('__MASCOT__', mascotSVG('cheer'));
+      box.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideIntro() {
+      document.getElementById('intro').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function continueAsGuest() {
+      localStorage.setItem(INTRO_KEY, '1');
+      if (!localStorage.getItem(OWNER_KEY)) localStorage.setItem(OWNER_KEY, 'guest');
+      hideIntro();
+      showToast("Mehmon rejimi: ma'lumotlar shu brauzerda saqlanadi. Profil yaratsangiz, hammasi unga o'tadi.", 'success');
+    }
+
+    // ---------- Kirish oynasi ----------
+    function openAuth(mode) {
+      authMode = mode === 'login' ? 'login' : 'signup';
+      const signup = authMode === 'signup';
+      document.getElementById('auth-title').innerText = signup ? 'Profil yaratish' : 'Profilga kirish';
+      document.getElementById('auth-sub').innerText = signup ? "Login va parol kifoya — email shart emas." : "Login va parolingizni kiriting.";
+      document.getElementById('auth-name-row').classList.toggle('hidden', !signup);
+      document.getElementById('auth-login-hint').classList.toggle('hidden', !signup);
+      document.getElementById('auth-pass').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+      document.getElementById('auth-submit').innerText = signup ? 'Profil yaratish' : 'Kirish';
+      document.getElementById('auth-switch-text').innerText = signup ? 'Profilingiz bormi?' : "Profilingiz yo'qmi?";
+      document.getElementById('auth-switch').innerText = signup ? 'Kirish' : "Ro'yxatdan o'tish";
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById(signup ? 'auth-name' : 'auth-login').focus(), 50);
+    }
+    function closeAuth() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function togglePassVis() {
+      const inp = document.getElementById('auth-pass');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      document.getElementById('auth-eye').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const btn = document.getElementById('auth-submit');
+      const errBox = document.getElementById('auth-error');
+      const login = document.getElementById('auth-login').value.trim().toLowerCase();
+      const password = document.getElementById('auth-pass').value;
+      const name = document.getElementById('auth-name').value.trim();
+      errBox.classList.add('hidden');
+      if (!/^[a-z0-9_.]{3,24}$/.test(login)) {
+        errBox.innerText = "Login 3–24 belgi: kichik lotin harflari, raqam, _ yoki ."; errBox.classList.remove('hidden'); return;
+      }
+      if (password.length < 6) { errBox.innerText = "Parol kamida 6 ta belgidan iborat bo'lsin"; errBox.classList.remove('hidden'); return; }
+      btn.disabled = true;
+      const label = btn.innerText;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      try {
+        const sess = await authApi(authMode, { login, password, name });
+        if (!sess || !sess.access_token || !sess.user || !sess.user.id) throw new Error("Profil xizmati hozir ishlamayapti. Birozdan keyin qayta urinib ko'ring.");
+        Account.set(sess);
+        const r = await syncAfterLogin(sess, authMode === 'signup');
+        sessionStorage.setItem('ielts_welcome', authMode === 'signup'
+          ? `Profil yaratildi! Xush kelibsiz, ${sess.user.name || sess.user.login} 🎉`
+          : `Xush kelibsiz, ${sess.user.name || sess.user.login}!${r.merged ? " Mehmon rejimidagi so'zlaringiz ham profilga qo'shildi." : ''}`);
+        sessionStorage.setItem('ielts_synced_reload', '1');
+        location.reload();
+      } catch (err) {
+        errBox.innerText = err.message || 'Xatolik yuz berdi';
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerText = label;
+      }
+    }
+
+    // ---------- Profil ----------
+    function renderProfileButton() {
+      const u = Account.user();
+      const av = document.getElementById('profile-avatar');
+      if (!av) return;
+      if (u) {
+        const shown = u.name || u.login;
+        av.className = 'w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center font-black';
+        av.innerText = shown.slice(0, 1).toUpperCase();
+        document.getElementById('profile-btn-name').innerText = shown;
+        document.getElementById('profile-btn-sub').innerText = cloudState.status === 'saving' ? 'Saqlanmoqda…' : cloudState.status === 'error' ? 'Saqlanmadi ⚠' : 'Bulutda saqlangan';
+      } else {
+        av.className = 'w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center font-black';
+        av.innerHTML = '<i class="fa-solid fa-user"></i>';
+        document.getElementById('profile-btn-name').innerText = 'Kirish';
+        document.getElementById('profile-btn-sub').innerText = 'Mehmon rejimi';
+      }
+    }
+
+    function openProfile() {
+      if (!Account.user()) { openAuth('signup'); return; }
+      renderProfile();
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+    function closeProfile() { document.getElementById('profile-modal').classList.add('hidden'); }
+
+    function renderProfile() {
+      const u = Account.user();
+      if (!u) return;
+      const words = allWords();
+      const learned = words.filter(({ w }) => !SRS.isNew(w)).length;
+      const lv = levelInfo(userXP);
+      const acc = stats.answers.total ? Math.round(stats.answers.correct / stats.answers.total * 100) + '%' : '—';
+      const syncText = cloudState.status === 'saving' ? 'Saqlanmoqda…'
+        : cloudState.status === 'error' ? `Saqlanmadi: ${escapeHtml(cloudState.error)}`
+        : cloudState.at ? `Oxirgi saqlash: ${new Date(cloudState.at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
+      const tile = (label, value, cls) => `<div class="p-3 rounded-2xl bg-slate-950 border border-slate-800"><p class="text-[10px] uppercase font-black tracking-wider text-slate-400">${label}</p><p class="text-xl font-black ${cls} mt-0.5">${value}</p></div>`;
+      document.getElementById('profile-body').innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-500 text-white text-2xl font-black flex items-center justify-center">${escapeHtml((u.name || u.login).slice(0, 1).toUpperCase())}</div>
+            <div class="min-w-0">
+              <h3 class="text-xl font-black text-white truncate">${escapeHtml(u.name || u.login)}</h3>
+              <p class="text-sm text-slate-400">@${escapeHtml(u.login)}</p>
+            </div>
+          </div>
+          <button onclick="closeProfile()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 mt-6">
+          ${tile('Daraja', `${lv.level}-daraja`, 'text-indigo-300')}
+          ${tile('XP', userXP.toLocaleString('uz-UZ'), 'text-white')}
+          ${tile('Streak', `${currentStreak()} kun`, 'text-orange-300')}
+          ${tile('Aniqlik', acc, 'text-emerald-400')}
+          ${tile("To'plamlar", decks.length, 'text-white')}
+          ${tile("Yodlangan so'zlar", `${learned} / ${words.length}`, 'text-white')}
+        </div>
+        <div class="mt-4 p-3 rounded-2xl ${cloudState.status === 'error' ? 'bg-rose-950/40 border border-rose-500/30 text-rose-200' : 'bg-emerald-950/30 border border-emerald-500/20 text-emerald-200'} text-xs font-bold flex items-center justify-between gap-3">
+          <span><i class="fa-solid ${cloudState.status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud'} mr-1.5"></i>${syncText}</span>
+          <button onclick="cloudPush()" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white font-black">Hozir saqlash</button>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3">Lug'atlar, XP, streak va takrorlash sanalari profilingizda saqlanadi — boshqa qurilmada shu login bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
+        <button onclick="logout()" class="mt-5 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
+    }
+
+    async function logout() {
+      clearTimeout(cloudTimer);
+      const ok = await cloudPush();
+      if (!ok && !confirm("Oxirgi o'zgarishlar bulutga saqlanmadi. Baribir chiqasizmi?")) return;
+      Account.set(null);
+      // Umumiy qurilmada keyingi odam ko'rmasligi uchun mahalliy ma'lumot tozalanadi (hammasi bulutda)
+      localStorage.removeItem('ielts_decks_v2');
+      localStorage.removeItem('ielts_stats_v1');
+      localStorage.removeItem(OWNER_KEY);
+      localStorage.removeItem(INTRO_KEY);
+      localStorage.removeItem('ielts_dirty');
+      localStorage.removeItem('ielts_cloud_seen');
+      location.reload();
+    }
+
     // ==========================================
     // BOSHLANG'ICH YUKLASH
     // ==========================================
@@ -4336,6 +4863,13 @@
     initDeckUI();
     showAddPane('list');
     switchTab('home');
+    renderProfileButton();
+    maybeShowIntro();
+    (function welcome() {
+      const msg = sessionStorage.getItem('ielts_welcome');
+      if (msg) { sessionStorage.removeItem('ielts_welcome'); setTimeout(() => { showToast(msg, 'success'); FX.confetti(90); }, 400); }
+    })();
+    syncOnOpen();
   </script>
 </body>
 </html>

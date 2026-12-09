@@ -23,23 +23,38 @@ const THINKING_CONFIG = { thinkingLevel: 'low' };
 // ==========================================
 // PROMPTLAR
 // ==========================================
+// Skanerlash rejimlari:
+//   "auto"   — AI sahifadagi o'rganishga arziydigan BARCHA so'zlarni tanlaydi (qat'iy 10-15 limit yo'q,
+//              sahifaga qarab; xavfsizlik uchun ko'pi bilan MAX_SCAN_WORDS)
+//   "marked" — faqat o'quvchi highlight qilgan / tagiga chizgan / aylantirgan so'zlar (eng arzon rejim)
+const MAX_SCAN_WORDS = 40;
+
+const PICK_RULES = {
+  auto: `Extract EVERY word or collocation on the page that is worth learning for IELTS band 6.5-8 (academic, topic-specific or less common words). Do NOT stop at a fixed number: a dense page may give 25-40 items, a short or easy page only a few. Skip basic words a B1 learner already knows, proper nouns, numbers and repeated items. Maximum ${MAX_SCAN_WORDS}.`,
+  marked: `Extract ONLY the words or phrases that the reader has visibly MARKED on the page: highlighted with a marker, underlined, circled or boxed by pen/pencil. Ignore every unmarked word, even difficult ones. If a whole phrase is marked, return the phrase. If nothing is marked, return an empty "words" list. Maximum ${MAX_SCAN_WORDS}.`
+};
+
 // Kesh o'chiq bo'lganda: bitta so'rovda hammasi
-const SCAN_PROMPT_FULL = `Analyze this IELTS Reading passage page image.
+function scanPromptFull(pick) {
+  return `Analyze this photo of a book / IELTS Reading page.
 1. Create a concise TOPIC TITLE in CAPITAL LETTERS (e.g. "URBAN MIGRATION").
-2. Extract 10 to 14 essential B2/C1 academic words or collocations from the text.
+2. ${PICK_RULES[pick]} Give each in its dictionary (base) form.
 3. For each: word, British IPA, short English definition (max 12 words), natural Uzbek (Latin) translation, and the exact sentence from the text that contains it.
 
 Return ONLY raw JSON:
 {"title":"TOPIC TITLE","words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something less severe","uz_meaning":"yumshatmoq","context_sentence":"Exact sentence from the text."}]}`;
+}
 
 // Kesh yoqilganda: rasmdan faqat so'z va asl gap (chiquvchi tokenlar ~3 baravar kam)
-const SCAN_PROMPT_LIGHT = `Analyze this IELTS Reading passage page image.
+function scanPromptLight(pick) {
+  return `Analyze this photo of a book / IELTS Reading page.
 1. Create a concise TOPIC TITLE in CAPITAL LETTERS (e.g. "URBAN MIGRATION").
-2. Extract 10 to 14 essential B2/C1 academic words or collocations from the text, in their dictionary (base) form.
+2. ${PICK_RULES[pick]} Give each in its dictionary (base) form.
 3. For each give only the word and the exact sentence from the text that contains it.
 
 Return ONLY raw JSON:
 {"title":"TOPIC TITLE","words":[{"word":"mitigate","context_sentence":"Exact sentence from the text."}]}`;
+}
 
 // Foydalanuvchining o'z tarjimasi AI'ga yuborilmaydi: umumiy bazaga faqat AI'ning
 // o'z natijasi yoziladi (bitta foydalanuvchi boshqalar uchun noto'g'ri tarjima kirita olmasin).
@@ -300,7 +315,8 @@ async function enrichWithCache(apiKey, words, mode) {
 // ==========================================
 // REJIMLAR
 // ==========================================
-async function handleScan(apiKey, image, res) {
+async function handleScan(apiKey, image, pickRaw, res) {
+  const pick = pickRaw === 'marked' ? 'marked' : 'auto';
   let cleanBase64 = image;
   let mimeType = 'image/jpeg';
   if (image.includes(';base64,')) {
@@ -312,25 +328,30 @@ async function handleScan(apiKey, image, res) {
 
   // Kesh o'chiq: avvalgidek bitta to'liq so'rov
   if (!cacheConfig()) {
-    const { parsed, usage } = await callGemini(apiKey, [{ text: SCAN_PROMPT_FULL }, imagePart], 'scan');
+    const { parsed, usage } = await callGemini(apiKey, [{ text: scanPromptFull(pick) }, imagePart], `scan-${pick}`);
     const list = Array.isArray(parsed) ? parsed : parsed?.words;
     if (!Array.isArray(list)) throw new Error("AI javobi kutilgan formatda emas");
     return res.status(200).json({
       title: str(parsed?.title, 80) || 'IELTS READING PASSAGE',
-      words: list.map(normalizeWord).filter(w => w.word),
+      pick,
+      words: list.map(normalizeWord).filter(w => w.word).slice(0, MAX_SCAN_WORDS),
       _usage: usage,
       _cache: { enabled: false, hits: 0, misses: 0 }
     });
   }
 
   // Kesh yoqilgan: 1) rasmdan faqat so'z + asl gap  2) ta'rif/tarjima keshdan yoki kichik so'rovdan
-  const scan = await callGemini(apiKey, [{ text: SCAN_PROMPT_LIGHT }, imagePart], 'scan');
+  const scan = await callGemini(apiKey, [{ text: scanPromptLight(pick) }, imagePart], `scan-${pick}`);
   const list = (Array.isArray(scan.parsed) ? scan.parsed : scan.parsed?.words) || [];
   const extracted = list
     .map(w => ({ word: str(w?.word, 60), context_sentence: str(w?.context_sentence, 400) }))
     .filter(w => w.word)
-    .slice(0, 16);
-  if (!extracted.length) throw new Error("Rasmdan so'z topilmadi");
+    .slice(0, MAX_SCAN_WORDS);
+  if (!extracted.length) {
+    throw new Error(pick === 'marked'
+      ? "Rasmda belgilangan (highlight / tagiga chizilgan) so'z topilmadi"
+      : "Rasmdan so'z topilmadi");
+  }
 
   const enriched = await enrichWithCache(apiKey, extracted.map(w => w.word), 'scan-enrich');
   const byKey = new Map(enriched.words.map(w => [wordKey(w.word), w]));
@@ -345,6 +366,7 @@ async function handleScan(apiKey, image, res) {
 
   return res.status(200).json({
     title: str(scan.parsed?.title, 80) || 'IELTS READING PASSAGE',
+    pick,
     words,
     _usage: addUsage(scan.usage, enriched.usage),
     _cache: enriched.cache
@@ -390,7 +412,7 @@ export default async function handler(req, res) {
       if (!body.image || typeof body.image !== 'string') {
         return res.status(400).json({ error: 'Rasm yuborilmadi' });
       }
-      return await handleScan(apiKey, body.image, res);
+      return await handleScan(apiKey, body.image, body.pick, res);
     }
     if (mode === 'enrich') {
       return await handleEnrich(apiKey, body.words, res);
