@@ -4,10 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IELTS Vocabulary Arena Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cabinet+Grotesk:wght@800;900&display=swap');
+    
     
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -15,12 +18,10 @@
       min-height: 100vh;
       color: #f8fafc;
     }
-    .heading-font {
-      font-family: 'Cabinet Grotesk', sans-serif;
-    }
+    .heading-font { letter-spacing: -0.02em; }
     .card-flip { perspective: 1200px; }
     .card-inner {
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.5s cubic-bezier(.22, 1, .36, 1);
       transform-style: preserve-3d;
     }
     .card-inner.flipped { transform: rotateY(180deg); }
@@ -50,7 +51,7 @@
       0% { transform: scale(0.9); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .animate-pop { animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .animate-pop { animation: pop 0.22s cubic-bezier(.22, 1, .36, 1); }
 
     /* --- Spaced Repetition / Takrorlash bo'limi --- */
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -83,7 +84,15 @@
       70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
       100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
     }
-    textarea, input, select { user-select: text; -webkit-user-select: text; }
+    textarea, input, select { user-select: text; -webkit-user-select: text; caret-color: #fb923c; }
+    ::selection { background: rgba(249, 115, 22, .35); color: #fff; }
+    :root { accent-color: #f97316; color-scheme: dark; scrollbar-color: #334155 #020617; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; border: 2px solid #020617; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
+    .tabular-nums, #hud-xp, #goal-done { font-variant-numeric: tabular-nums; }
 
     /* --- Navigatsiya kartalari (kompyuter) --- */
     .nav-card {
@@ -111,7 +120,7 @@
     /* --- Pastki menyu (telefon) --- */
     .mnav-item {
       flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: .25rem;
-      padding: .6rem 0 .55rem; color: rgb(100 116 139); font-size: 10px; font-weight: 800;
+      padding: .6rem 0 .55rem; color: rgb(148 163 184); font-size: 11px; font-weight: 800;
       transition: color .2s; -webkit-tap-highlight-color: transparent;
     }
     .mnav-item i { font-size: 1.2rem; transition: transform .2s; }
@@ -128,7 +137,7 @@
       background: rgba(2, 6, 23, .55); border: 1px solid rgb(30 41 59);
       transition: transform .25s, border-color .25s, background .25s;
     }
-    .step-card:hover, .mode-card:hover { transform: translateY(-3px); border-color: rgba(var(--accent), .55); background: rgba(var(--accent), .07); }
+    .step-card:hover, .mode-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent), .55); background: rgba(var(--accent), .07); }
     .mode-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
     .mode-card.is-active { border-color: rgba(var(--accent), .7); background: linear-gradient(160deg, rgba(var(--accent), .2), rgba(2, 6, 23, .6)); }
     .step-num {
@@ -152,7 +161,7 @@
       background: rgba(15, 23, 42, .8); border: 1px solid rgb(30 41 59);
       transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;
     }
-    .game-card:hover { transform: translateY(-5px); border-color: rgba(var(--accent), .6); background: rgb(15 23 42); box-shadow: 0 18px 40px -18px rgba(var(--accent), .65); }
+    .game-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent), .6); background: rgb(15 23 42); box-shadow: 0 18px 40px -18px rgba(var(--accent), .65); }
     .game-card .gc-ic {
       border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
       background: rgba(var(--accent), .15); color: rgb(var(--accent));
@@ -163,25 +172,27 @@
     .match-card { transition: transform .15s, border-color .2s, background .2s; }
 
     /* ===== JONLI ANIMATSIYALAR ===== */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    .stagger > * { animation: fadeUp .55s cubic-bezier(.22, 1, .36, 1) both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .stagger > * { animation: fadeUp .35s cubic-bezier(.22, 1, .36, 1) both; }
     .stagger > *:nth-child(1) { animation-delay: .03s; }
-    .stagger > *:nth-child(2) { animation-delay: .09s; }
-    .stagger > *:nth-child(3) { animation-delay: .15s; }
-    .stagger > *:nth-child(4) { animation-delay: .21s; }
-    .stagger > *:nth-child(5) { animation-delay: .27s; }
-    .stagger > *:nth-child(6) { animation-delay: .33s; }
-    .stagger > *:nth-child(7) { animation-delay: .39s; }
-    .stagger > *:nth-child(8) { animation-delay: .45s; }
+    .stagger > *:nth-child(2) { animation-delay: .065s; }
+    .stagger > *:nth-child(3) { animation-delay: .100s; }
+    .stagger > *:nth-child(4) { animation-delay: .135s; }
+    .stagger > *:nth-child(5) { animation-delay: .170s; }
+    .stagger > *:nth-child(6) { animation-delay: .205s; }
+    .stagger > *:nth-child(7) { animation-delay: .240s; }
+    .stagger > *:nth-child(8) { animation-delay: .275s; }
 
-    /* "Bosiladigan" 3D tugmalar */
+    /* Tugmalar: bitta tizim — yumshoq soya, bosilganda biroz kichrayadi */
     .btn-3d {
-      --btn-shadow: #9a3412;
-      box-shadow: 0 5px 0 0 var(--btn-shadow), 0 14px 26px -12px rgba(0, 0, 0, .7);
-      transition: transform .08s ease, box-shadow .08s ease, filter .2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 10px 24px -14px rgba(0, 0, 0, .8);
+      transition: transform .12s cubic-bezier(.22, 1, .36, 1), filter .15s ease, background-color .15s ease;
     }
-    .btn-3d:hover { filter: brightness(1.1); }
-    .btn-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 0 var(--btn-shadow), 0 4px 10px -6px rgba(0, 0, 0, .7); }
+    .btn-3d:hover { filter: brightness(1.08); }
+    .btn-3d:active { transform: scale(.97); }
+    .btn-3d:disabled { filter: none; transform: none; cursor: not-allowed; }
+    .btn-primary { background-color: #f97316; color: #1c0a00 !important; }
+    .btn-primary:hover { background-color: #fb923c; filter: none; }
 
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
@@ -224,7 +235,7 @@
     .shine::after {
       content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; pointer-events: none;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
-      animation: shineSweep 2.6s ease-in-out infinite;
+      display: none;
     }
     .xp-float {
       position: fixed; z-index: 85; pointer-events: none; font-weight: 900; font-size: 1.15rem; white-space: nowrap;
@@ -251,7 +262,7 @@
     .auth-input { margin-top: .35rem; width: 100%; background: #020617; border: 1.5px solid #334155; border-radius: .9rem;
       padding: .75rem .9rem; font-size: 16px; font-weight: 700; color: #fff; outline: none; transition: border-color .15s ease; user-select: text; }
     .auth-input:focus { border-color: #fb923c; }
-    .auth-input::placeholder { color: #475569; font-weight: 600; }
+    .auth-input::placeholder { color: #7b8798; font-weight: 600; }
     .text-balance { text-wrap: balance; }
     .text-pretty { text-wrap: pretty; }
     @media (prefers-reduced-motion: reduce) { .intro-in { animation: none; } }
@@ -329,7 +340,7 @@
           <span class="block font-black text-sm text-white">Takrorlash</span>
           <span class="block text-[11px] text-slate-400 truncate">Test orqali eslash</span>
         </span>
-        <span class="review-badge hidden absolute -top-2 -right-2 min-w-[24px] h-6 px-1.5 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[11px] font-black items-center justify-center tab-badge-pulse border-2 border-slate-950">0</span>
+        <span class="review-badge hidden absolute -top-2 -right-2 min-w-[24px] h-6 px-1.5 rounded-full btn-primary text-white text-[11px] font-black items-center justify-center tab-badge-pulse border-2 border-slate-950">0</span>
       </button>
       <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-card" style="--accent: 59 130 246">
         <span class="nav-ic"><i class="fa-solid fa-gamepad"></i></span>
@@ -337,7 +348,7 @@
           <span class="block font-black text-sm text-white">Yodlash & O'yinlar</span>
           <span class="block text-[11px] text-slate-400 truncate">7 ta o'yin</span>
         </span>
-        <span class="learn-badge hidden absolute -top-2 -right-2 min-w-[24px] h-6 px-1.5 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 text-white text-[11px] font-black items-center justify-center border-2 border-slate-950">0</span>
+        <span class="learn-badge hidden absolute -top-2 -right-2 min-w-[24px] h-6 px-1.5 rounded-full bg-indigo-600 text-white text-[11px] font-black items-center justify-center border-2 border-slate-950">0</span>
       </button>
       <button data-tab="add" onclick="switchTab('add')" class="nav-card" style="--accent: 168 85 247">
         <span class="nav-ic"><i class="fa-solid fa-plus"></i></span>
@@ -367,10 +378,10 @@
             <h2 id="home-review-title" class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight leading-tight">Yuklanmoqda...</h2>
             <p id="home-review-sub" class="text-sm text-slate-400 mt-2 leading-relaxed"></p>
             <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <button id="home-review-btn" onclick="homePrimaryAction()" class="btn-3d shine px-7 py-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2.5">
+              <button id="home-review-btn" onclick="homePrimaryAction()" class="btn-3d shine px-7 py-4 btn-primary text-white font-black text-base rounded-2xl flex items-center justify-center gap-2.5">
                 <i class="fa-solid fa-play"></i> <span id="home-review-btn-text">Boshlash</span>
               </button>
-              <button onclick="switchTab('vocab')" class="btn-3d px-6 py-4 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow: #0f172a">
+              <button onclick="switchTab('vocab')" class="btn-3d px-6 py-4 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2">
                 <i class="fa-solid fa-gamepad text-blue-400"></i> O'yin o'ynash
               </button>
             </div>
@@ -391,7 +402,7 @@
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
               <span id="goal-done" class="text-4xl font-black text-white heading-font leading-none">0</span>
               <span id="goal-total" class="text-xs text-slate-400 font-bold mt-1">/ 0 karta</span>
-              <span class="text-[10px] uppercase tracking-widest text-orange-300 font-black mt-1.5">Bugungi maqsad</span>
+              <span class="text-[11px] uppercase tracking-widest text-orange-300 font-black mt-1.5">Bugungi maqsad</span>
             </div>
           </div>
         </div>
@@ -400,8 +411,8 @@
       <!-- Bugungi vazifalar -->
       <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
         <div class="flex items-center justify-between gap-3 mb-3">
-          <span class="text-[10px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-list-check text-violet-400 mr-1"></i> Bugungi vazifalar</span>
-          <span class="text-[11px] font-bold text-slate-500">Tartib bilan bajaring</span>
+          <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-list-check text-violet-400 mr-1"></i> Bugungi vazifalar</span>
+          <span class="text-[11px] font-bold text-slate-400">Tartib bilan bajaring</span>
         </div>
         <div id="home-missions" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
       </div>
@@ -410,59 +421,59 @@
         <!-- Haftalik faollik -->
         <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-fire text-orange-400 mr-1"></i> Haftalik faollik</span>
+            <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-fire text-orange-400 mr-1"></i> Haftalik faollik</span>
             <span id="streak-big" class="text-xs font-black text-orange-300"></span>
           </div>
           <div id="week-dots" class="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2"></div>
-          <p id="streak-hint" class="text-[11px] text-slate-500 mt-3 leading-relaxed"></p>
+          <p id="streak-hint" class="text-[11px] text-slate-400 mt-3 leading-relaxed"></p>
         </div>
 
         <!-- Xotira salomatligi -->
         <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-heart-pulse text-emerald-400 mr-1"></i> Xotira salomatligi</span>
-            <span id="mh-total" class="text-[11px] font-bold text-slate-500"></span>
+            <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-heart-pulse text-emerald-400 mr-1"></i> Xotira salomatligi</span>
+            <span id="mh-total" class="text-[11px] font-bold text-slate-400"></span>
           </div>
           <div id="mh-bar" class="mt-4 h-3 rounded-full bg-slate-800 overflow-hidden flex"></div>
           <div class="mt-3 grid grid-cols-3 gap-2 text-center">
             <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
               <p id="mh-green" class="text-xl font-black text-emerald-400 leading-none">0</p>
-              <p class="text-[10px] font-bold text-emerald-300/80 mt-1">🟢 Mustahkam</p>
+              <p class="text-[11px] font-bold text-emerald-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1 align-middle"></span>Mustahkam</p>
             </div>
             <div class="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
               <p id="mh-yellow" class="text-xl font-black text-amber-400 leading-none">0</p>
-              <p class="text-[10px] font-bold text-amber-300/80 mt-1">🟡 O'rganilmoqda</p>
+              <p class="text-[11px] font-bold text-amber-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 mr-1 align-middle"></span>O'rganilmoqda</p>
             </div>
             <div class="p-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/20">
               <p id="mh-red" class="text-xl font-black text-rose-400 leading-none">0</p>
-              <p class="text-[10px] font-bold text-rose-300/80 mt-1">🔴 Xavf ostida</p>
+              <p class="text-[11px] font-bold text-rose-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-400 mr-1 align-middle"></span>Xavf ostida</p>
             </div>
           </div>
-          <p id="mh-hint" class="text-[11px] text-slate-500 mt-3 leading-relaxed"></p>
+          <p id="mh-hint" class="text-[11px] text-slate-400 mt-3 leading-relaxed"></p>
         </div>
       </div>
 
       <!-- Qanday ishlaydi -->
       <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/50 border border-slate-800">
         <div class="flex items-center justify-between gap-3 mb-4">
-          <h3 class="text-base sm:text-lg font-black text-white">Qanday ishlaydi? <span class="text-slate-500 font-bold text-sm">3 qadam</span></h3>
+          <h3 class="text-base sm:text-lg font-black text-white">Qanday ishlaydi? <span class="text-slate-400 font-bold text-sm">3 qadam</span></h3>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
           <button onclick="switchTab('add')" class="step-card group" style="--accent: 168 85 247">
             <span class="step-num">1</span>
-            <span class="text-2xl">📋</span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-list-check"></i></span>
             <span class="block font-black text-sm text-white mt-2">So'z qo'shing</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling.</span>
           </button>
           <button onclick="openReview(false)" class="step-card group" style="--accent: 249 115 22">
             <span class="step-num">2</span>
-            <span class="text-2xl">🔁</span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-rotate"></i></span>
             <span class="block font-black text-sm text-white mt-2">Har kuni takrorlang</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yodlangan so'zlarni qachon takrorlashni sayt o'zi hisoblaydi (1 → 3 → 8 → 20 kun...).</span>
           </button>
           <button onclick="switchTab('vocab')" class="step-card group" style="--accent: 59 130 246">
             <span class="step-num">3</span>
-            <span class="text-2xl">🎮</span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-gamepad"></i></span>
             <span class="block font-black text-sm text-white mt-2">6 ta o'yinda yodlang</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
           </button>
@@ -479,7 +490,6 @@
         <div class="relative overflow-hidden p-5 rounded-3xl bg-gradient-to-r from-blue-950/60 via-indigo-950/30 to-slate-900/80 border border-blue-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="absolute -top-20 -left-10 w-56 h-56 rounded-full bg-blue-600/15 blur-3xl pointer-events-none"></div>
           <div class="relative min-w-0">
-            <span class="text-[10px] uppercase font-black tracking-widest text-blue-400">Hozir qaysi to'plam bilan o'ynaysiz?</span>
             <h2 id="active-deck-title" class="text-lg md:text-2xl font-black text-white tracking-wide mt-0.5 truncate">WEANING & INFANT DIET</h2>
             <div class="flex flex-wrap items-center gap-2 mt-2">
               <span id="active-deck-count" class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 font-black text-xs rounded-xl border border-blue-500/30">12 ta so'z mavjud</span>
@@ -498,7 +508,7 @@
               <select id="deck-selector" onchange="changeActiveDeck(this.value)" class="flex-1 min-w-0 w-full md:w-60 bg-slate-950 [color-scheme:dark] text-blue-300 font-extrabold text-xs py-2 pr-1 focus:outline-none cursor-pointer truncate">
                 <!-- Dinamik to'ldiriladi -->
               </select>
-              <button onclick="deleteCurrentDeck()" title="To'plamni o'chirish" class="w-8 h-8 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition text-xs flex items-center justify-center">
+              <button onclick="deleteCurrentDeck()" title="To'plamni o'chirish" class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition text-xs flex items-center justify-center">
                 <i class="fa-solid fa-trash-can"></i>
               </button>
             </div>
@@ -518,9 +528,9 @@
             <p class="text-xs text-slate-400 mt-0.5">Istalgan o'yinni tanlang. Qaysi so'zlar bilan o'ynashni o'zingiz belgilang.</p>
           </div>
           <div id="scope-switch" class="grid grid-cols-3 gap-1 p-1 bg-slate-900/90 border border-slate-800 rounded-2xl w-full sm:w-auto">
-            <button data-scope="today" onclick="setGameScope('today')" class="scope-btn">🎯 Bugungi <span class="scope-count" data-count-for="today">0</span></button>
-            <button data-scope="weak" onclick="setGameScope('weak')" class="scope-btn">❗ Xatolar <span class="scope-count" data-count-for="weak">0</span></button>
-            <button data-scope="all" onclick="setGameScope('all')" class="scope-btn">📚 Hammasi <span class="scope-count" data-count-for="all">0</span></button>
+            <button data-scope="today" onclick="setGameScope('today')" class="scope-btn"><i class="fa-solid fa-bullseye"></i> Bugungi <span class="scope-count" data-count-for="today">0</span></button>
+            <button data-scope="weak" onclick="setGameScope('weak')" class="scope-btn"><i class="fa-solid fa-circle-exclamation"></i> Xatolar <span class="scope-count" data-count-for="weak">0</span></button>
+            <button data-scope="all" onclick="setGameScope('all')" class="scope-btn"><i class="fa-solid fa-layer-group"></i> Hammasi <span class="scope-count" data-count-for="all">0</span></button>
           </div>
         </div>
 
@@ -544,7 +554,7 @@
         </div>
         <div id="learn-stepper" class="hidden mb-5"></div>
         <div class="h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
-          <div id="game-progress-bar" class="shine h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style="width:0%"></div>
+          <div id="game-progress-bar" class="shine h-full rounded-full bg-indigo-600 transition-all duration-500" style="width:0%"></div>
         </div>
         <div id="game-stage" class="min-h-[380px] flex flex-col items-center justify-center"></div>
       </div>
@@ -593,20 +603,20 @@
               <p class="text-xs text-slate-400 mt-1 leading-relaxed">Marker bilan bo'yagan, tagiga chizgan yoki aylantirgan so'zlaringizgina olinadi.</p>
             </button>
           </div>
-          <p id="scan-pick-tip" class="text-[11px] text-slate-500"></p>
+          <p id="scan-pick-tip" class="text-[11px] text-slate-400"></p>
 
           <div class="pt-2">
-            <label class="cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 font-extrabold rounded-2xl shadow-xl shadow-blue-600/30 transition active:scale-[0.97] text-white">
+            <label class="cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 font-extrabold rounded-2xl shadow-lg shadow-black/30 transition active:scale-[0.97] text-white">
               <i class="fa-solid fa-camera text-lg"></i>
               <span>Suratga olish yoki rasm tanlash</span>
               <input type="file" id="reading-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
             </label>
-            <p class="text-[11px] text-slate-500 mt-3">Maslahat: sahifani to'g'ri, yorug' joyda va butunligicha suratga oling — matn qancha aniq ko'rinsa, natija shuncha yaxshi.</p>
+            <p class="text-[11px] text-slate-400 mt-3">Maslahat: sahifani to'g'ri, yorug' joyda va butunligicha suratga oling — matn qancha aniq ko'rinsa, natija shuncha yaxshi.</p>
           </div>
 
           <!-- Skaner Holati Animatsiyasi -->
           <div id="scan-preview-box" class="hidden mt-6 relative max-w-md mx-auto rounded-3xl overflow-hidden border border-blue-500/40 shadow-2xl">
-            <img id="scan-preview-img" src="" alt="Reading text" class="w-full h-auto opacity-70">
+            <img id="scan-preview-img" alt="Skanerlanayotgan sahifa" class="w-full h-auto opacity-70">
             <div id="laser-line" class="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent scanner-line"></div>
             <div id="scan-loading-text" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
               <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-400"></i>
@@ -634,11 +644,11 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label class="sm:col-span-2 block">
-              <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">To'plam nomi (ixtiyoriy)</span>
-              <input id="import-title" type="text" maxlength="60" placeholder="Masalan: 12-HAFTA RO'YXATI" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-orange-400 placeholder:text-slate-600">
+              <span class="text-[11px] uppercase font-black tracking-wider text-slate-400">To'plam nomi (ixtiyoriy)</span>
+              <input id="import-title" type="text" maxlength="60" placeholder="Masalan: 12-HAFTA RO'YXATI" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-orange-400 placeholder:text-slate-500">
             </label>
             <label class="block">
-              <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">Lug'at darajasi</span>
+              <span class="text-[11px] uppercase font-black tracking-wider text-slate-400">Lug'at darajasi</span>
               <select id="import-level" onchange="updateImportPreview()" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-orange-300 focus:outline-none focus:border-orange-400 cursor-pointer">
                 <option value="A1">A1 · Boshlang'ich</option>
                 <option value="A2">A2 · Elementar</option>
@@ -651,15 +661,15 @@
           </div>
 
           <label class="block">
-            <span class="text-[10px] uppercase font-black tracking-wider text-slate-400">So'zlar — har qatorda: inglizcha so'z - tarjima</span>
-            <textarea id="import-text" rows="10" oninput="updateImportPreview()" placeholder="apple - olma&#10;mitigate - yumshatmoq&#10;well-being - farovonlik&#10;take into account - hisobga olmoq&#10;..." class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-100 focus:outline-none focus:border-orange-400 placeholder:text-slate-600 font-mono leading-relaxed resize-y"></textarea>
+            <span class="text-[11px] uppercase font-black tracking-wider text-slate-400">So'zlar — har qatorda: inglizcha so'z - tarjima</span>
+            <textarea id="import-text" rows="10" oninput="updateImportPreview()" placeholder="apple - olma&#10;mitigate - yumshatmoq&#10;well-being - farovonlik&#10;take into account - hisobga olmoq&#10;..." class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-100 focus:outline-none focus:border-orange-400 placeholder:text-slate-500 font-mono leading-relaxed resize-y"></textarea>
           </label>
 
           <div id="import-parsed"></div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p id="import-preview" class="text-xs text-slate-400 font-semibold">Format: <span class="font-mono text-slate-300">inglizcha so'z - tarjima</span></p>
-            <button id="import-btn" onclick="importWordList()" class="px-6 py-3.5 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-white font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none">
+            <button id="import-btn" onclick="importWordList()" class="btn-3d px-6 py-3.5 btn-primary font-black text-sm rounded-2xl flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none">
               <i class="fa-solid fa-wand-magic-sparkles"></i> Rejalashtirish
             </button>
           </div>
@@ -685,12 +695,12 @@
       </button>
       <button data-tab="review" onclick="openReview(false)" class="mnav-item" style="--accent: 251 146 60">
         <span class="relative"><i class="fa-solid fa-rotate"></i>
-          <span class="review-badge hidden absolute -top-2 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[9px] font-black items-center justify-center border-2 border-slate-950">0</span>
+          <span class="review-badge hidden absolute -top-2 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full btn-primary text-white text-[9px] font-black items-center justify-center border-2 border-slate-950">0</span>
         </span><span>Takrorlash</span>
       </button>
       <button data-tab="vocab" onclick="switchTab('vocab')" class="mnav-item" style="--accent: 96 165 250">
         <span class="relative"><i class="fa-solid fa-gamepad"></i>
-          <span class="learn-badge hidden absolute -top-2 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 text-white text-[9px] font-black items-center justify-center border-2 border-slate-950">0</span>
+          <span class="learn-badge hidden absolute -top-2 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[9px] font-black items-center justify-center border-2 border-slate-950">0</span>
         </span><span>Yodlash</span>
       </button>
       <button data-tab="add" onclick="switchTab('add')" class="mnav-item" style="--accent: 192 132 252">
@@ -713,15 +723,14 @@
 
       <div class="flex-1 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center py-10 lg:py-6">
         <div class="intro-in">
-          <p class="text-xs font-black uppercase tracking-[0.2em] text-orange-300">IELTS uchun lug'at — o'zbek tilida</p>
-          <h2 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight text-balance">Ustoz bergan so'zlar endi esdan chiqmaydi.</h2>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight text-balance">Ustoz bergan so'zlar endi esdan chiqmaydi.</h2>
           <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl text-pretty">Ro'yxatni joylang yoki kitob sahifasini suratga oling. So'zlarni 6 ta qisqa o'yinda yodlaysiz, to'plam esa o'z vaqtida takrorlashga chaqiradi.</p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <button onclick="openAuth('signup')" class="btn-3d px-7 py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black" style="--btn-shadow:#9a3412">Bepul profil yaratish</button>
-            <button type="button" onclick="startGoogle()" class="google-login hidden px-7 py-4 rounded-2xl bg-white text-slate-900 font-black flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
-            <button onclick="continueAsGuest()" class="px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-black hover:border-slate-500 transition">Avval sinab ko'raman</button>
+          <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <button onclick="openAuth('signup')" class="btn-3d px-7 py-4 rounded-2xl btn-primary font-black whitespace-nowrap">Bepul profil yaratish</button>
+            <button type="button" onclick="startGoogle()" class="google-login hidden px-7 py-4 rounded-2xl bg-white text-slate-900 font-black whitespace-nowrap flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
+            <button onclick="continueAsGuest()" class="px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-black hover:border-slate-500 transition whitespace-nowrap">Avval sinab ko'raman</button>
           </div>
-          <p class="mt-3 text-xs text-slate-500">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanib qoladi.</p>
+          <p class="mt-3 text-xs text-slate-400">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanib qoladi.</p>
         </div>
 
         <div class="intro-in" style="animation-delay:.12s">
@@ -764,7 +773,7 @@
         <button type="button" onclick="closeAuth()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <button type="button" onclick="startGoogle()" class="google-login hidden w-full py-3.5 rounded-2xl bg-white text-slate-900 font-black flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
-      <div class="google-login hidden flex items-center gap-3 text-[11px] font-black uppercase tracking-wider text-slate-500"><span class="h-px flex-1 bg-slate-800"></span>yoki login bilan<span class="h-px flex-1 bg-slate-800"></span></div>
+      <div class="google-login hidden flex items-center gap-3 text-[11px] font-black uppercase tracking-wider text-slate-400"><span class="h-px flex-1 bg-slate-800"></span>yoki login bilan<span class="h-px flex-1 bg-slate-800"></span></div>
       <div id="auth-name-row">
         <label for="auth-name" class="text-xs font-black text-slate-300">Ismingiz</label>
         <input id="auth-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Masalan: Javohir" class="auth-input">
@@ -772,7 +781,7 @@
       <div>
         <label for="auth-login" class="text-xs font-black text-slate-300">Login</label>
         <input id="auth-login" name="username" type="text" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="masalan: javohir_07" class="auth-input">
-        <p id="auth-login-hint" class="text-[11px] text-slate-500 mt-1">Kichik lotin harflari, raqam, _ yoki . (3–24 belgi)</p>
+        <p id="auth-login-hint" class="text-[11px] text-slate-400 mt-1">Kichik lotin harflari, raqam, _ yoki . (3–24 belgi)</p>
       </div>
       <div>
         <label for="auth-pass" class="text-xs font-black text-slate-300">Parol</label>
@@ -782,7 +791,7 @@
         </div>
       </div>
       <p id="auth-error" class="hidden text-sm font-bold text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl px-3 py-2"></p>
-      <button id="auth-submit" type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black" style="--btn-shadow:#9a3412">Profil yaratish</button>
+      <button id="auth-submit" type="submit" class="btn-3d w-full py-3.5 rounded-2xl btn-primary text-white font-black">Profil yaratish</button>
       <p class="text-center text-sm text-slate-400"><span id="auth-switch-text">Profilingiz bormi?</span> <button type="button" id="auth-switch" onclick="openAuth(authMode === 'signup' ? 'login' : 'signup')" class="font-black text-orange-300 hover:text-orange-200">Kirish</button></p>
     </form>
   </div>
@@ -1416,8 +1425,8 @@
             <h3 class="text-xl font-black text-white mt-4">Katalog hozircha bo'sh</h3>
             <p class="text-sm text-slate-400 mt-1.5 max-w-md mx-auto leading-relaxed">Sinab ko'rish uchun hoziroq o'zingiz lug'at qo'shing — ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling. 7 ta o'yin shu so'zlar bilan ishlaydi.</p>
             <div class="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-              <button onclick="switchTab('import')" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-sm" style="--btn-shadow:#9a3412"><i class="fa-solid fa-list-check mr-1"></i> Ro'yxat joylash</button>
-              <button onclick="switchTab('scanner')" class="btn-3d px-6 py-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm" style="--btn-shadow:#0f172a"><i class="fa-solid fa-camera mr-1"></i> Rasmdan skanerlash</button>
+              <button onclick="switchTab('import')" class="btn-3d px-6 py-3 rounded-2xl btn-primary text-white font-black text-sm"><i class="fa-solid fa-list-check mr-1"></i> Ro'yxat joylash</button>
+              <button onclick="switchTab('scanner')" class="btn-3d px-6 py-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm"><i class="fa-solid fa-camera mr-1"></i> Rasmdan skanerlash</button>
             </div>
           </div>`;
         renderLearnHero();
@@ -1436,7 +1445,6 @@
           <button onclick="startGame('${g.id}')" class="game-card group ${ok ? '' : 'is-disabled'}" style="--accent:${g.accent}">
             <div class="flex items-center justify-between">
               <span class="gc-ic w-11 h-11"><i class="${g.icon}"></i></span>
-              <span class="text-[10px] font-black text-slate-500">${i + 1}/7</span>
             </div>
             <h3 class="gc-title font-black text-base mt-3.5 transition">${g.title}</h3>
             <p class="text-[11px] font-bold uppercase tracking-wider mt-0.5" style="color: rgb(${g.accent})">${g.short}</p>
@@ -1449,8 +1457,7 @@
       }).join('') + `
         <div class="p-5 rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 flex flex-col justify-between gap-3">
           <div>
-            <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Hozirgi doira</p>
-            <p class="text-base font-black text-white mt-1">${SCOPE_LABELS[usingFallback ? 'all' : gameScope]}</p>
+            <p class="text-base font-black text-white">${SCOPE_LABELS[usingFallback ? 'all' : gameScope]}</p>
             <p class="text-xs text-slate-400 mt-1 leading-relaxed">${pool.length} ta so'z · daraja <b class="text-amber-300">${deckLevel(deck)}</b>. ${usingFallback ? "Tanlangan doirada so'z kam — butun to'plam ishlatilmoqda." : "O'yinlar har safar so'zlarni aralashtirib beradi."}</p>
           </div>
           <button onclick="switchTab('add')" class="text-xs font-black text-blue-300 hover:text-blue-200 text-left"><i class="fa-solid fa-plus mr-1"></i> Yangi so'z qo'shish</button>
@@ -1512,7 +1519,7 @@
       document.getElementById('game-arena').classList.remove('hidden');
       document.getElementById('current-game-title').innerText = `${game.title} · ${game.short}`;
       document.getElementById('current-game-deck-name').innerText = learnSession
-        ? `🎓 ${learnSession.practice ? 'Qayta yodlash' : "Yodlash yo'li"} · ${learnSession.words.length} ta so'z · ${activeLevel()}`
+        ? `${learnSession.practice ? 'Qayta yodlash' : "Yodlash yo'li"} · ${learnSession.words.length} ta so'z · ${activeLevel()}`
         : `${deck ? deck.title : ''} · ${SCOPE_LABELS[gameScope]} · ${deckLevel(deck)}`;
       document.getElementById('game-progress-bar').className =
         `shine h-full rounded-full bg-gradient-to-r ${game.grad} transition-all duration-500`;
@@ -1601,10 +1608,10 @@
         <div class="p-3.5 rounded-2xl border-2 ${strong ? 'bg-rose-950/50 border-rose-500/40' : 'bg-amber-950/40 border-amber-500/30'} text-left">
           <p class="text-sm font-black ${strong ? 'text-rose-200' : 'text-amber-200'}"><i class="fa-solid fa-lightbulb mr-1"></i> ${strong ? 'Natija past — qayta yodlash tavsiya etiladi' : 'Tavsiya: shu so\'zlarni yana bir bor mustahkamlang'}</p>
           <div class="flex flex-wrap gap-1.5 mt-2">
-            ${words.slice(0, 8).map(w => `<span class="px-2 py-1 rounded-lg bg-slate-950/70 border border-white/10 text-[11px] font-bold text-slate-200">${escapeHtml(w.word)} <span class="text-slate-500">— ${escapeHtml(meaningOf(w))}</span></span>`).join('')}
+            ${words.slice(0, 8).map(w => `<span class="px-2 py-1 rounded-lg bg-slate-950/70 border border-white/10 text-[11px] font-bold text-slate-200">${escapeHtml(w.word)} <span class="text-slate-400">— ${escapeHtml(meaningOf(w))}</span></span>`).join('')}
             ${words.length > 8 ? `<span class="px-2 py-1 text-[11px] font-bold text-slate-400">+${words.length - 8}</span>` : ''}
           </div>
-          <button onclick="relearnWords('${ids}')" class="btn-3d w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm" style="--btn-shadow:#3730a3"><i class="fa-solid fa-rotate-right mr-1"></i> ${words.length} ta so'zni 6 ta o'yinda qayta yodlash</button>
+          <button onclick="relearnWords('${ids}')" class="btn-3d w-full mt-3 py-3 rounded-xl bg-indigo-600 text-white font-black text-sm"><i class="fa-solid fa-rotate-right mr-1"></i> ${words.length} ta so'zni 6 ta o'yinda qayta yodlash</button>
         </div>`;
     }
 
@@ -1630,8 +1637,8 @@
       }
       document.getElementById('modal-extra').innerHTML = extra;
       document.getElementById('modal-actions').innerHTML = opts.actions || `
-        <button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
-        <button onclick="replayCurrentGame()" class="btn-3d flex-1 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#1e3a8a"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta o'ynash</button>`;
+        <button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm">O'yinlar</button>
+        <button onclick="replayCurrentGame()" class="btn-3d flex-1 py-3.5 bg-indigo-600 text-white font-black rounded-2xl text-sm"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta o'ynash</button>`;
       if (!opts.skipRecord) {
         if (!opts.noScore) recordAnswers(correct, total);
         addXP(earnedXP);
@@ -1673,7 +1680,7 @@
               <div class="card-front absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 border-blue-500/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
                 <div class="flex items-center justify-between">
                   <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 font-black text-[10px] rounded-lg tracking-wider uppercase">So'z #${currentIndex + 1}</span>
-                  <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i> Aylantirish: bosing yoki Space</span>
+                  <span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i> Aylantirish: bosing yoki Space</span>
                 </div>
                 <div class="text-center py-4">
                   <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(item.word)}</h2>
@@ -1682,7 +1689,7 @@
                     <i class="fa-solid fa-volume-high"></i> Tinglash
                   </button>
                 </div>
-                <p class="text-center text-[11px] text-slate-500">Ma'nosini eslashga harakat qiling, keyin kartani aylantiring</p>
+                <p class="text-center text-[11px] text-slate-400">Ma'nosini eslashga harakat qiling, keyin kartani aylantiring</p>
               </div>
               <div class="card-back absolute inset-0 bg-slate-950 border-2 border-emerald-500/30 rounded-3xl p-5 sm:p-6 flex flex-col gap-3 shadow-2xl overflow-y-auto">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2">
@@ -1696,20 +1703,20 @@
                   </div>` : ''}
                 ${item.en_meaning ? `
                   <div>
-                    <p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">English definition</p>
+                    <p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">English definition</p>
                     <p class="text-sm font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(item.en_meaning)}</p>
                   </div>` : ''}
                 ${item.context_sentence ? `
                   <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
-                    <p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">Misol</p>
+                    <p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">Misol</p>
                     <p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(item.context_sentence, item.word)}"</p>
                   </div>` : ''}
               </div>
             </div>
           </div>
           <div class="flex items-center justify-between gap-3 mt-5">
-            <button onclick="flipFlashcard()" class="btn-3d px-5 py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm" style="--btn-shadow:#0f172a"><i class="fa-solid fa-rotate mr-1"></i> Aylantirish</button>
-            <button onclick="nextFlashcard()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-sm" style="--btn-shadow:#1e3a8a">${isLast ? 'Tugatish' : 'Keyingi'} <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            <button onclick="flipFlashcard()" class="btn-3d px-5 py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 font-black text-sm"><i class="fa-solid fa-rotate mr-1"></i> Aylantirish</button>
+            <button onclick="nextFlashcard()" class="btn-3d flex-1 py-3.5 rounded-2xl bg-indigo-600 text-white font-black text-sm">${isLast ? 'Tugatish' : 'Keyingi'} <i class="fa-solid fa-arrow-right ml-1"></i></button>
           </div>
         </div>`;
     }
@@ -1756,7 +1763,7 @@
           </div>
           <div class="grid grid-cols-1 gap-3" id="mc-options-container">
             ${options.map((opt, i) => `
-              <button onclick="handleMultipleChoiceClick(this)" data-correct="${opt === answer ? '1' : '0'}" data-key="${i + 1}" class="mc-btn btn-3d w-full p-4 bg-slate-950 border-2 border-slate-800 rounded-2xl text-sm font-bold text-left flex items-center gap-3" style="--btn-shadow:#020617">
+              <button onclick="handleMultipleChoiceClick(this)" data-correct="${opt === answer ? '1' : '0'}" data-key="${i + 1}" class="mc-btn btn-3d w-full p-4 bg-slate-950 border-2 border-slate-800 rounded-2xl text-sm font-bold text-left flex items-center gap-3">
                 <span class="mc-key w-7 h-7 shrink-0 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center text-xs font-black">${i + 1}</span>
                 <span class="text-slate-200 flex-1">${escapeHtml(opt)}</span>
                 <i class="fa-solid fa-angle-right text-slate-600"></i>
@@ -1867,7 +1874,7 @@
           <p class="text-center text-xs text-slate-400 font-bold">${matchRounds.length > 1 ? `Raund ${matchRoundIndex + 1} / ${matchRounds.length} · ` : ''}So'zni bosing, keyin uning ma'nosini bosing</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 stagger" id="matching-grid">
             ${cards.map(c => `
-              <button onclick="handleMatchClick(this)" data-id="${c.id}" data-type="${c.type}" class="match-card btn-3d p-3 min-h-[78px] rounded-2xl text-xs sm:text-sm font-extrabold text-center flex items-center justify-center border-2 ${c.type === 'word' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-950 border-slate-800 text-slate-300'}" style="--btn-shadow:#020617">
+              <button onclick="handleMatchClick(this)" data-id="${c.id}" data-type="${c.type}" class="match-card btn-3d p-3 min-h-[78px] rounded-2xl text-xs sm:text-sm font-extrabold text-center flex items-center justify-center border-2 ${c.type === 'word' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-950 border-slate-800 text-slate-300'}">
                 <span class="line-clamp-3 break-words">${escapeHtml(c.text)}</span>
               </button>`).join('')}
           </div>
@@ -2051,11 +2058,11 @@
 
       const bankHtml = cfg.showBank ? `
         <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <p class="text-[10px] uppercase font-black tracking-widest text-slate-400 mb-2">${cfg.type ? "So'zlar qutisi (kerakli shaklda yozing)" : "So'zlar qutisi"}</p>
+          <p class="text-[11px] uppercase font-black tracking-widest text-slate-400 mb-2">${cfg.type ? "So'zlar qutisi (kerakli shaklda yozing)" : "So'zlar qutisi"}</p>
           <div class="flex flex-wrap gap-2">
             ${s.bank.map(b => cfg.type
               ? `<span class="px-3 py-1.5 rounded-xl text-sm font-black bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(b.text)}</span>`
-              : `<button onclick="gapBankClick(${b.id})" ${b.used ? 'disabled' : ''} class="btn-3d px-3.5 py-2 rounded-xl text-sm font-black border ${b.used ? 'bg-slate-900 text-slate-600 border-slate-800 opacity-40' : 'bg-slate-800 text-slate-100 border-slate-600'}" style="--btn-shadow:#0f172a">${escapeHtml(b.text)}</button>`).join('')}
+              : `<button onclick="gapBankClick(${b.id})" ${b.used ? 'disabled' : ''} class="btn-3d px-3.5 py-2 rounded-xl text-sm font-black border ${b.used ? 'bg-slate-900 text-slate-600 border-slate-800 opacity-40' : 'bg-slate-800 text-slate-100 border-slate-600'}">${escapeHtml(b.text)}</button>`).join('')}
           </div>
         </div>` : '';
 
@@ -2078,8 +2085,8 @@
           <div class="flex items-center justify-between gap-3">
             ${canHint ? `<button onclick="gapHint()" class="text-xs font-black text-slate-400 hover:text-amber-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Bosh harf</button>` : '<span></span>'}
             ${s.roundDone
-              ? `<button onclick="gapNextRound()" class="btn-3d px-6 py-3 bg-emerald-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#065f46">${s.roundIndex + 1 >= s.rounds.length ? 'Natijani ko\'rish' : 'Keyingi matn'} <i class="fa-solid fa-arrow-right ml-1"></i></button>`
-              : `<button onclick="gapCheck()" class="btn-3d px-7 py-3 bg-amber-500 text-slate-950 font-black rounded-2xl text-sm" style="--btn-shadow:#92400e">Tekshirish</button>`}
+              ? `<button onclick="gapNextRound()" class="btn-3d px-6 py-3 bg-emerald-500 text-white font-black rounded-2xl text-sm">${s.roundIndex + 1 >= s.rounds.length ? 'Natijani ko\'rish' : 'Keyingi matn'} <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+              : `<button onclick="gapCheck()" class="btn-3d px-7 py-3 bg-amber-500 text-slate-950 font-black rounded-2xl text-sm">Tekshirish</button>`}
           </div>
           <div id="gap-feedback">${s.roundDone ? gapRoundSummary() : ''}</div>
         </div>`;
@@ -2093,7 +2100,7 @@
     function gapRoundSummary() {
       return `
         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5 animate-slide-up">
-          <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Shu matndagi so'zlar</p>
+          <p class="text-[11px] uppercase font-black tracking-widest text-slate-400">Shu matndagi so'zlar</p>
           ${gapState.gaps.map(g => `
             <p class="text-sm"><b class="${g.state === 'ok' ? 'text-emerald-300' : 'text-amber-300'}">${escapeHtml(g.answer)}</b>
             <span class="text-slate-400">— ${escapeHtml(g.w.uz_meaning || g.w.en_meaning)}</span>
@@ -2275,7 +2282,7 @@
             class="w-full bg-slate-950 border-2 border-slate-800 rounded-2xl p-4 text-center text-xl font-black text-white focus:outline-none focus:border-indigo-400 tracking-widest font-mono" placeholder="Shu yerga yozing...">
           <div class="flex items-center justify-between">
             <button id="typing-hint-btn" onclick="typingHint()" class="text-xs font-black text-slate-400 hover:text-indigo-300 transition"><i class="fa-solid fa-lightbulb mr-1"></i> Bosh harf</button>
-            <button onclick="typingSkip()" class="text-xs font-black text-slate-500 hover:text-rose-300 transition">O'tkazib yuborish <i class="fa-solid fa-forward ml-1"></i></button>
+            <button onclick="typingSkip()" class="text-xs font-black text-slate-400 hover:text-rose-300 transition">O'tkazib yuborish <i class="fa-solid fa-forward ml-1"></i></button>
           </div>
         </div>`;
       setTimeout(() => document.getElementById('monkey-input')?.focus(), 60);
@@ -2366,8 +2373,8 @@
           <div id="sentence-dropzone" class="min-h-[84px] p-3 sm:p-4 bg-slate-950 border-2 border-dashed border-fuchsia-500/30 rounded-2xl flex flex-wrap gap-2 items-center"></div>
           <div id="tokens-pool" class="flex flex-wrap gap-2 justify-center min-h-[48px]"></div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button onclick="sbClear()" class="btn-3d px-5 py-3 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a"><i class="fa-solid fa-eraser mr-1"></i> Tozalash</button>
-            <button onclick="verifyAssembledSentence()" id="sb-check" class="btn-3d px-7 py-3 bg-fuchsia-600 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#701a75">Tekshirish</button>
+            <button onclick="sbClear()" class="btn-3d px-5 py-3 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm"><i class="fa-solid fa-eraser mr-1"></i> Tozalash</button>
+            <button onclick="verifyAssembledSentence()" id="sb-check" class="btn-3d px-7 py-3 bg-fuchsia-600 text-white font-black rounded-2xl text-sm">Tekshirish</button>
           </div>
           <div id="sb-feedback"></div>
         </div>`;
@@ -2484,8 +2491,8 @@
               <p class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300"><b class="text-white">2.</b> Ketma-ket to'g'ri javoblar ballni <b class="text-orange-300">×2, ×3, ×4</b> qiladi.</p>
               <p class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-sm text-slate-300"><b class="text-white">3.</b> To'g'ri: <b class="text-emerald-300">+1 soniya</b>. Xato: <b class="text-rose-300">−3 soniya</b> va combo yo'qoladi.</p>
             </div>
-            <p class="text-xs text-slate-500">Shaxsiy rekord: <b class="text-amber-300">${rushBest()}</b> ball · Klaviatura: ← xato, → to'g'ri</p>
-            <button onclick="rushStart()" class="btn-3d shine w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-lg" style="--btn-shadow:#881337"><i class="fa-solid fa-play mr-1"></i> Boshlash</button>
+            <p class="text-xs text-slate-400">Shaxsiy rekord: <b class="text-amber-300">${rushBest()}</b> ball · Klaviatura: ← xato, → to'g'ri</p>
+            <button onclick="rushStart()" class="btn-3d shine w-full py-4 rounded-2xl btn-primary text-white font-black text-lg"><i class="fa-solid fa-play mr-1"></i> Boshlash</button>
           </div>`;
       }
     }
@@ -2534,7 +2541,7 @@
       const bar = document.getElementById('rush-timebar');
       if (bar) {
         bar.style.width = `${Math.max(0, Math.min(1, rush.timeLeft / (RUSH_SECONDS * 1000))) * 100}%`;
-        bar.className = `h-full rounded-full transition-[width] duration-100 ${secs <= 10 ? 'bg-rose-500' : 'bg-gradient-to-r from-rose-500 to-orange-400'}`;
+        bar.className = `h-full rounded-full transition-[width] duration-100 ${secs <= 10 ? 'bg-rose-500' : 'btn-primary'}`;
       }
       setGameStats(`<span class="px-3 py-1 rounded-xl font-black text-sm ${secs <= 10 ? 'bg-rose-500 text-white animate-pulse' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}">⏱ ${secs}s</span> <span class="ml-1 text-sm font-black text-white">${rush.score}</span>`);
     }
@@ -2553,21 +2560,21 @@
 
       document.getElementById('game-stage').innerHTML = `
         <div class="max-w-md w-full space-y-5 text-center">
-          <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="rush-timebar" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-400" style="width:100%"></div></div>
+          <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="rush-timebar" class="h-full rounded-full btn-primary" style="width:100%"></div></div>
           <div class="flex items-center justify-between text-xs font-black">
             <span class="text-slate-400">Ball: <span class="text-white text-base">${rush.score}</span></span>
-            <span class="${mult > 1 ? 'text-orange-300' : 'text-slate-500'}">${mult > 1 ? `🔥 ×${mult} combo` : 'combo ×1'}</span>
+            <span class="${mult > 1 ? 'text-orange-300' : 'text-slate-400'}">${mult > 1 ? `🔥 ×${mult} combo` : 'combo ×1'}</span>
           </div>
           <div id="rush-card" class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900 border-2 border-rose-500/25 animate-pop">
             <h2 class="text-4xl sm:text-5xl font-black text-white heading-font break-words">${escapeHtml(item.word)}</h2>
-            <p class="text-slate-500 font-black text-xl my-2">=</p>
+            <p class="text-slate-400 font-black text-xl my-2">=</p>
             <p class="text-xl sm:text-2xl text-slate-200 font-extrabold leading-snug">${escapeHtml(rush.shown)}</p>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <button onclick="handleRushChoice(false)" id="rush-no" class="btn-3d py-5 bg-rose-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2" style="--btn-shadow:#881337"><i class="fa-solid fa-xmark"></i> XATO</button>
-            <button onclick="handleRushChoice(true)" id="rush-yes" class="btn-3d py-5 bg-emerald-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2" style="--btn-shadow:#065f46"><i class="fa-solid fa-check"></i> TO'G'RI</button>
+            <button onclick="handleRushChoice(false)" id="rush-no" class="btn-3d py-5 bg-rose-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2"><i class="fa-solid fa-xmark"></i> XATO</button>
+            <button onclick="handleRushChoice(true)" id="rush-yes" class="btn-3d py-5 bg-emerald-600 font-black rounded-2xl text-lg text-white flex items-center justify-center gap-2"><i class="fa-solid fa-check"></i> TO'G'RI</button>
           </div>
-          <p class="hidden sm:block text-[11px] text-slate-500">Klaviatura: ← xato · → to'g'ri</p>
+          <p class="hidden sm:block text-[11px] text-slate-400">Klaviatura: ← xato · → to'g'ri</p>
         </div>`;
       rushUpdateHud();
     }
@@ -2606,7 +2613,7 @@
         card.classList.add('animate-shake');
         card.classList.replace('border-rose-500/25', 'border-rose-500');
         card.innerHTML = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-rose-300">${rush.truth ? "Bu juftlik to'g'ri edi" : "Bu juftlik xato edi"}</p>
+          <p class="text-[11px] uppercase font-black tracking-widest text-rose-300">${rush.truth ? "Bu juftlik to'g'ri edi" : "Bu juftlik xato edi"}</p>
           <h2 class="text-3xl sm:text-4xl font-black text-white heading-font mt-2 break-words">${escapeHtml(item.word)}</h2>
           <p class="text-lg sm:text-xl text-emerald-300 font-extrabold mt-2">= ${escapeHtml(meaningOf(item))}</p>`;
       }
@@ -2641,7 +2648,7 @@
           <div class="flex items-center justify-between text-xs"><span class="text-slate-400 font-bold">Shaxsiy rekord</span><span class="font-black text-amber-300">${Math.max(best, rush.score)}</span></div>
           ${rush.mistakes.length ? `
             <div class="pt-2 border-t border-slate-800">
-              <p class="text-[10px] uppercase font-black text-rose-300 mb-1">Xato qilingan so'zlar</p>
+              <p class="text-[11px] uppercase font-black text-rose-300 mb-1">Xato qilingan so'zlar</p>
               ${rush.mistakes.slice(0, 6).map(w => `<p class="text-xs"><b class="text-white">${escapeHtml(w.word)}</b> <span class="text-slate-400">— ${escapeHtml(meaningOf(w))}</span></p>`).join('')}
             </div>` : ''}
         </div>`;
@@ -2687,35 +2694,32 @@
       if (info.state === 'resume') {
         const step = info.saved.step;
         html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · davom etish</p>
-          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">${step}/${LEARN_N} bosqich bajarildi</h3>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">Yodlash yo'li: ${step}/${LEARN_N} bosqich bajarildi</h3>
           <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[Math.min(step, LEARN_N - 1)]].title}</b> · ${info.words.length} ta so'z</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(step)}
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
-            <button onclick="startLearnPath()" class="btn-3d px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-play"></i> Davom etish</button>
+            <button onclick="startLearnPath()" class="btn-3d px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2"><i class="fa-solid fa-play"></i> Davom etish</button>
             <button onclick="resetLearnPath()" class="px-4 py-3 rounded-2xl text-violet-100/80 hover:text-white text-xs font-bold">Boshidan boshlash</button>
           </div>`;
       } else if (info.state === 'new') {
         const mins = Math.max(8, Math.round(info.words.length * 1.4));
         html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li · ${LEARN_N} ta o'yin · ${deckLevel(deck)}</p>
-          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
-          <p class="text-sm text-violet-100/80 mt-1">Tanishish → Juftlash → Test → Kontekst → Yozish → Tezlik · ~${mins} daqiqa${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
+          <p class="text-sm text-violet-100/80 mt-1">${LEARN_N} ta o'yin: tanishish → juftlash → test → kontekst → yozish → tezlik · ~${mins} daqiqa · daraja ${deckLevel(deck)}${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(-1)}
           <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-            <button onclick="startLearnPath()" class="btn-3d shine px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
+            <button onclick="startLearnPath()" class="btn-3d shine px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
             <p class="text-xs text-violet-100/70">Tugagach so'zlar takrorlash jadvaliga avtomatik qo'shiladi.</p>
           </div>`;
       } else {
         html = `
-          <p class="text-[10px] uppercase font-black tracking-widest text-violet-200">🎓 Yodlash yo'li</p>
-          <h3 class="text-2xl font-black text-white mt-1">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan 🎉" : "Hali so'z yo'q"}</h3>
+          <h3 class="text-2xl font-black text-white">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan" : "Hali so'z yo'q"}</h3>
           <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni 6 ta o'yinda yodlatadi."}${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
-            ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#4c1d95"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}
-            <button onclick="switchTab('add')" class="btn-3d px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center justify-center gap-2" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
+            ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center justify-center gap-2"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}
+            <button onclick="switchTab('add')" class="btn-3d px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center justify-center gap-2"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
           </div>`;
       }
 
@@ -2724,7 +2728,7 @@
         html += `
           <div class="mt-4 p-3 rounded-2xl bg-rose-500/15 border border-rose-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p class="text-xs text-white/90"><i class="fa-solid fa-lightbulb text-amber-300 mr-1"></i> <b>${weak.length} ta so'zda</b> ko'p xato qilingansiz — ularni qayta yodlash tavsiya etiladi.</p>
-            <button onclick="relearnWords('${weak.slice(0, 12).map(w => w.id).join(',')}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-black text-xs" style="--btn-shadow:#fecdd3"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta yodlash</button>
+            <button onclick="relearnWords('${weak.slice(0, 12).map(w => w.id).join(',')}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-rose-600 font-black text-xs"><i class="fa-solid fa-rotate-right mr-1"></i> Qayta yodlash</button>
           </div>`;
       }
 
@@ -2737,7 +2741,7 @@
           html += `
             <div class="mt-4 p-3 rounded-2xl bg-white/10 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p class="text-xs text-white/90"><b>"${escapeHtml(od.title)}"</b> to'plamida ${cnt} ta yangi so'z bor.</p>
-              <button onclick="startLearnPath('${od.id}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-violet-700 font-black text-xs" style="--btn-shadow:#c4b5fd"><i class="fa-solid fa-graduation-cap mr-1"></i> O'shani yodlash</button>
+              <button onclick="startLearnPath('${od.id}')" class="btn-3d shrink-0 px-4 py-2.5 rounded-xl bg-white text-violet-700 font-black text-xs"><i class="fa-solid fa-graduation-cap mr-1"></i> O'shani yodlash</button>
             </div>`;
         }
       }
@@ -2874,10 +2878,10 @@
         extra: `${opts.extra || ''}${lowNote}
           <div class="p-3 rounded-2xl border-2 flex items-center gap-3 text-left" style="border-color: rgba(${next.accent}, .4); background: rgba(${next.accent}, .1)">
             <span class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background: rgb(${next.accent})"><i class="${next.icon}"></i></span>
-            <div class="min-w-0"><p class="text-[10px] uppercase font-black text-slate-400">Keyingi bosqich</p><p class="text-sm font-black text-white truncate">${next.title} · ${next.short}</p></div>
+            <div class="min-w-0"><p class="text-[11px] uppercase font-black text-slate-400">Keyingi bosqich</p><p class="text-sm font-black text-white truncate">${next.title} · ${next.short}</p></div>
           </div>`,
         actions: `
-          <button onclick="pauseLearnPath()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">Tanaffus</button>
+          <button onclick="pauseLearnPath()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm">Tanaffus</button>
           <button onclick="continueLearnPath()" class="btn-3d flex-[2] py-3.5 bg-gradient-to-r ${next.grad} text-white font-black rounded-2xl text-sm" style="--btn-shadow:${next.shadow}">Davom etish <i class="fa-solid fa-arrow-right ml-1"></i></button>`
       });
     }
@@ -2968,7 +2972,7 @@
       const scheduleBlock = rinfo ? `
         <div class="p-3 rounded-2xl bg-orange-950/40 border border-orange-500/30 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 Takrorlash sanasi (tavsiya)</p>
+            <p class="text-[11px] uppercase font-black tracking-widest text-orange-300">Takrorlash sanasi (tavsiya)</p>
             <p class="text-sm font-black text-white mt-0.5">${DateUtil.short(rinfo.next)} · ${relDayLabel(rinfo.inDays)} · ${rinfo.count} ta so'z</p>
           </div>
           ${dateInputHtml(deck, rinfo.next)}
@@ -2987,7 +2991,7 @@
             ${recommend}
             ${scheduleBlock}
             <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
-              <p class="text-[10px] uppercase font-black text-slate-400 mb-2">Bosqichlar natijasi · umumiy aniqlik ${Math.round(acc * 100)}%</p>
+              <p class="text-[11px] uppercase font-black text-slate-400 mb-2">Bosqichlar natijasi · umumiy aniqlik ${Math.round(acc * 100)}%</p>
               <div class="grid grid-cols-6 gap-1.5">
                 ${LEARN_GAMES.map((g, i) => {
                   const r = session.results[i];
@@ -3000,10 +3004,10 @@
               ${streakUp ? `<p class="text-xs font-black text-orange-300 mt-3">🔥 Streak: ${currentStreak()} kun!</p>` : ''}
             </div>`,
           actions: moreNew && !low
-            ? `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
-               <button onclick="document.getElementById('result-modal').classList.add('hidden'); startLearnPath('${session.deckId}')" class="btn-3d flex-[2] py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#3730a3">Keyingi ${Math.min(LEARN_BATCH, moreNew)} ta so'z <i class="fa-solid fa-arrow-right ml-1"></i></button>`
-            : `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm" style="--btn-shadow:#0f172a">O'yinlar</button>
-               <button onclick="document.getElementById('result-modal').classList.add('hidden'); closeGameArena(); switchTab('home');" class="btn-3d flex-1 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black rounded-2xl text-sm" style="--btn-shadow:#3730a3">Bosh sahifa</button>`
+            ? `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm">O'yinlar</button>
+               <button onclick="document.getElementById('result-modal').classList.add('hidden'); startLearnPath('${session.deckId}')" class="btn-3d flex-[2] py-3.5 bg-indigo-600 text-white font-black rounded-2xl text-sm">Keyingi ${Math.min(LEARN_BATCH, moreNew)} ta so'z <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+            : `<button onclick="closeResultModal()" class="btn-3d flex-1 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-black rounded-2xl text-sm">O'yinlar</button>
+               <button onclick="document.getElementById('result-modal').classList.add('hidden'); closeGameArena(); switchTab('home');" class="btn-3d flex-1 py-3.5 bg-indigo-600 text-white font-black rounded-2xl text-sm">Bosh sahifa</button>`
         });
     }
 
@@ -3334,7 +3338,7 @@
       combo(n) {
         const el = document.createElement('div');
         el.style.cssText = 'position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:86;pointer-events:none';
-        el.innerHTML = `<div class="bounce-in px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-lg sm:text-xl shadow-2xl shadow-orange-500/40 whitespace-nowrap border-2 border-white/20">🔥 ${n} ta ketma-ket!</div>`;
+        el.innerHTML = `<div class="bounce-in px-5 py-3 rounded-2xl btn-primary text-white font-black text-lg sm:text-xl shadow-2xl shadow-orange-500/40 whitespace-nowrap border-2 border-white/20">🔥 ${n} ta ketma-ket!</div>`;
         document.body.appendChild(el);
         playTone(784, 'triangle', 0.1);
         setTimeout(() => playTone(1046, 'triangle', 0.16), 100);
@@ -3382,7 +3386,7 @@
             <p class="text-xs uppercase tracking-widest font-black text-indigo-300 mt-3">Yangi daraja!</p>
             <p data-level="num" class="text-7xl font-black text-white heading-font mt-1 bounce-in" style="animation-delay:.25s">${level}</p>
             <p data-level="text" class="text-sm text-slate-400 mt-2">Zo'r! Siz ${level}-darajaga ko'tarildingiz 🚀</p>
-            <button class="btn-3d mt-6 w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-black" style="--btn-shadow:#3730a3">Davom etish</button>
+            <button class="btn-3d mt-6 w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-black">Davom etish</button>
           </div>`;
         wrap.addEventListener('click', e => {
           if (e.target === wrap || e.target.tagName === 'BUTTON') wrap.remove();
@@ -3614,17 +3618,17 @@
           btnText.innerText = "Ro'yxat qo'shish";
         } else if (remaining > 0) {
           const first = plan.dueDecks[0];
-          title.innerText = `📅 ${DateUtil.short(first.next)} kungi takrorlash vaqti keldi`;
+          title.innerText = `${DateUtil.short(first.next)} kungi takrorlash vaqti keldi`;
           const others = plan.dueDecks.length > 1 ? ` va yana ${plan.dueDecks.length - 1} ta to'plam` : '';
           sub.innerText = `"${first.deck.title}" — ${first.count} ta so'z, hammasi bir martada${others}.${newsLeft ? " Keyin yangi so'zlarni yodlaymiz." : ''}`;
           btnText.innerText = `${first.count} ta so'zni takrorlash`;
         } else if (newsLeft > 0) {
-          title.innerText = `${newsLeft} ta yangi so'zni yodlash vaqti! 🎓`;
+          title.innerText = `${newsLeft} ta yangi so'zni yodlash vaqti`;
           sub.innerText = "6 ta o'yin ketma-ket: tanishish → juftlash → test → kontekst → yozish → tezlik.";
           btnText.innerText = learnResume ? `Yodlashni davom ettirish (${stats.learn.step}/${LEARN_N})` : 'Yodlashni boshlash';
         } else {
           const f = tomorrowForecast();
-          title.innerText = 'Bugunlik tamom! ✅';
+          title.innerText = 'Bugunlik tamom!';
           sub.innerText = (f.reviews + f.news) > 0
             ? `Ertaga: ${f.reviews} ta takrorlash, ${f.news} ta yangi so'z. Hozir mini-o'yinlarda mashq qilishingiz mumkin.`
             : "Bugungi reja bajarildi. Mini-o'yinlarda mashq qilishingiz mumkin.";
@@ -3729,7 +3733,7 @@
           cls = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
           inner = '½';
         } else if (isToday) {
-          cls = 'bg-transparent text-slate-500 border-dashed border-orange-500/50';
+          cls = 'bg-transparent text-slate-400 border-dashed border-orange-500/50';
           inner = '·';
         } else {
           cls = 'bg-slate-800/60 text-slate-600 border-slate-800';
@@ -3738,7 +3742,7 @@
         dots.push(`
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-full aspect-square max-w-[46px] rounded-2xl border ${cls} flex items-center justify-center text-base font-black bounce-in" style="animation-delay:${(6 - i) * 70}ms">${inner}</div>
-            <span class="text-[10px] font-black ${isToday ? 'text-orange-300' : 'text-slate-500'}">${isToday ? 'Bugun' : label}</span>
+            <span class="text-[10px] font-black ${isToday ? 'text-orange-300' : 'text-slate-400'}">${isToday ? 'Bugun' : label}</span>
           </div>`);
       }
       document.getElementById('week-dots').innerHTML = dots.join('');
@@ -3793,8 +3797,8 @@
         </div>`;
     }
 
-    const BTN_PRIMARY = 'btn-3d px-6 py-3.5 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2';
-    const BTN_SECONDARY = 'btn-3d px-6 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#0f172a';
+    const BTN_PRIMARY = 'btn-3d px-6 py-3.5 btn-primary text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2';
+    const BTN_SECONDARY = 'btn-3d px-6 py-3.5 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2';
 
     // Takrorlash: o'z-o'zini baholash yo'q — har bir so'z kichik test orqali tekshiriladi.
     //   Tanlash rejimi (4 variant)  : birinchi urinishda to'g'ri → q=4, ikkinchisida → q=3, topilmasa → q=2
@@ -3817,9 +3821,8 @@
         const mins = Math.max(1, Math.round(i.count * 10 / 60));
         return `
           <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-orange-950/60 via-rose-950/30 to-slate-950 border-2 border-orange-500/40 text-left animate-pop">
-            <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 ${DateUtil.short(i.next)} kungi takrorlash vaqti keldi${i.overdue ? ` · ${i.overdue} kun kechikdi` : ''}</p>
-            <h3 class="text-xl sm:text-2xl font-black text-white mt-1 break-words">${escapeHtml(i.deck.title)}</h3>
-            <p class="text-xs text-slate-300 mt-1">${i.count} ta so'z — hammasi bir martada · ~${mins} daqiqa · daraja ${deckLevel(i.deck)}</p>
+            <h3 class="text-xl sm:text-2xl font-black text-white break-words">${escapeHtml(i.deck.title)}</h3>
+            <p class="text-xs text-slate-300 mt-1"><span class="font-bold text-orange-300">${DateUtil.short(i.next)} kungi takrorlash${i.overdue ? ` · ${i.overdue} kun kechikdi` : ''}</span> · ${i.count} ta so'z — hammasi bir martada · ~${mins} daqiqa · daraja ${deckLevel(i.deck)}</p>
             <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
               <button onclick="startReview('${i.deck.id}')" class="${BTN_PRIMARY} sm:min-w-[220px] py-3.5"><i class="fa-solid fa-play"></i> ${i.count} ta so'zni takrorlash</button>
               <label class="flex items-center gap-2 text-xs font-bold text-slate-400">Boshqa kunga ko'chirish: ${dateInputHtml(i.deck, i.next < plan.today ? plan.today : i.next)}</label>
@@ -3843,29 +3846,28 @@
       const emptyDue = !plan.dueDecks.length ? `
         <div class="p-5 rounded-3xl bg-slate-950/60 border border-slate-800 text-center">
           <div class="w-20 h-20 mx-auto ${plan.day.reviews ? 'mascot-cheer' : 'mascot'}">${mascotSVG(plan.day.reviews ? 'cheer' : 'idle')}</div>
-          <h3 class="text-xl font-black text-white mt-2">${plan.day.reviews ? 'Bugungi takrorlash tugadi! 🎉' : "Bugun takrorlanadigan to'plam yo'q"}</h3>
+          <h3 class="text-xl font-black text-white mt-2">${plan.day.reviews ? 'Bugungi takrorlash tugadi!' : "Bugun takrorlanadigan to'plam yo'q"}</h3>
           <p class="text-sm text-slate-400 mt-1">${plan.upcomingDecks.length ? `Eng yaqini: <b class="text-orange-300">${DateUtil.short(plan.upcomingDecks[0].next)}</b> (${relDayLabel(plan.upcomingDecks[0].inDays)}).` : "So'zlarni yodlaganingizdan keyin to'plam shu yerda paydo bo'ladi."}</p>
-          ${notLearned ? `<button onclick="homePrimaryAction()" class="btn-3d shine mt-4 px-6 py-3 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl inline-flex items-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> ${notLearned} ta yangi so'zni yodlash</button>` : ''}
+          ${notLearned ? `<button onclick="homePrimaryAction()" class="btn-3d shine mt-4 px-6 py-3 bg-indigo-600 text-white font-black text-sm rounded-2xl inline-flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> ${notLearned} ta yangi so'zni yodlash</button>` : ''}
         </div>` : '';
 
       root.innerHTML = `
         <div class="w-full max-w-2xl mx-auto space-y-5 py-2">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-[10px] uppercase font-black tracking-widest text-orange-400">${DateUtil.short(plan.today)} · Takrorlash rejasi</p>
-              <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5">${plan.dueDecks.length ? `${plan.dueDecks.length} ta to'plam takrorlashni kutmoqda` : 'Takrorlash jadvali'}</h2>
+              <h2 class="text-2xl sm:text-3xl font-black text-white">${plan.dueDecks.length ? `${plan.dueDecks.length} ta to'plam takrorlashni kutmoqda` : 'Takrorlash jadvali'}</h2>
             </div>
             ${plan.day.reviews ? `<span class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black">✓ bugun ${plan.day.reviews} ta</span>` : ''}
           </div>
           ${dueCards || emptyDue}
           ${upcomingRows ? `
             <div class="space-y-2">
-              <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Keyingi takrorlashlar — sanani bosib o'zgartirishingiz mumkin</p>
+              <p class="text-[11px] uppercase font-black tracking-widest text-slate-400">Keyingi takrorlashlar — sanani bosib o'zgartirishingiz mumkin</p>
               ${upcomingRows}
             </div>` : ''}
           ${('Notification' in window) && Notification.permission === 'default' && infosCount(plan) ? `
             <button onclick="enableReviewNotifications()" class="w-full p-3 rounded-2xl border border-dashed border-slate-700 text-xs font-black text-slate-300 hover:border-orange-400 hover:text-orange-200 transition"><i class="fa-solid fa-bell mr-1"></i> Takrorlash vaqti kelganda brauzer orqali eslatilsin</button>` : ''}
-          <p class="hidden sm:block text-center text-[11px] text-slate-500">Har bir so'z kichik test bilan tekshiriladi · Klaviatura: <b class="text-slate-400">1–4</b> — variant, <b class="text-slate-400">Enter</b> — tekshirish / keyingi</p>
+          <p class="hidden sm:block text-center text-[11px] text-slate-400">Har bir so'z kichik test bilan tekshiriladi · Klaviatura: <b class="text-slate-400">1–4</b> — variant, <b class="text-slate-400">Enter</b> — tekshirish / keyingi</p>
         </div>`;
     }
 
@@ -3956,7 +3958,7 @@
         ? `<span class="px-2.5 py-1 bg-rose-500/20 text-rose-300 font-black text-[10px] rounded-lg tracking-wider uppercase">↺ Yana bir bor</span>`
         : item.mode === 'type'
           ? `<span class="px-2.5 py-1 bg-indigo-500/20 text-indigo-300 font-black text-[10px] rounded-lg tracking-wider uppercase">⌨ So'zni yozing</span>`
-          : `<span class="px-2.5 py-1 bg-orange-500/20 text-orange-300 font-black text-[10px] rounded-lg tracking-wider uppercase">🔁 Ma'nosini toping</span>`;
+          : `<span class="px-2.5 py-1 bg-orange-500/20 text-orange-300 font-black text-[10px] rounded-lg tracking-wider uppercase"><i class="fa-solid fa-rotate mr-1"></i>Ma'nosini toping</span>`;
 
       let body;
       if (item.phase === 'result') {
@@ -3975,8 +3977,8 @@
           <div class="space-y-3 animate-slide-up text-left">
             ${banner}
             ${w.uz_meaning ? `<div class="bg-emerald-950/30 border border-emerald-500/20 p-3 rounded-2xl"><p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha</p><p class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(w.uz_meaning)}</p></div>` : ''}
-            ${w.en_meaning ? `<div><p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">English definition</p><p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(w.en_meaning)}</p></div>` : ''}
-            ${w.context_sentence ? `<div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl"><p class="text-[10px] text-slate-500 uppercase font-black tracking-wider">Misol</p><p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(w.context_sentence, w.word)}"</p></div>` : ''}
+            ${w.en_meaning ? `<div><p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">English definition</p><p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(w.en_meaning)}</p></div>` : ''}
+            ${w.context_sentence ? `<div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl"><p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">Misol</p><p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(w.context_sentence, w.word)}"</p></div>` : ''}
           </div>`;
       } else if (item.mode === 'choice') {
         body = `
@@ -3989,7 +3991,7 @@
             ${item.options.map((opt, i) => {
               const off = item.disabled.includes(i);
               return `
-                <button onclick="reviewChoose(${i})" ${off ? 'disabled' : ''} data-ri="${i}" class="btn-3d w-full p-3.5 rounded-2xl border-2 text-sm font-bold text-left flex items-center gap-3 ${off ? 'bg-rose-950/60 border-rose-500/50 text-rose-300 opacity-60' : 'bg-slate-950 border-slate-800 text-slate-200'}" style="--btn-shadow:#020617">
+                <button onclick="reviewChoose(${i})" ${off ? 'disabled' : ''} data-ri="${i}" class="btn-3d w-full p-3.5 rounded-2xl border-2 text-sm font-bold text-left flex items-center gap-3 ${off ? 'bg-rose-950/60 border-rose-500/50 text-rose-300 opacity-60' : 'bg-slate-950 border-slate-800 text-slate-200'}">
                   <span class="w-7 h-7 shrink-0 rounded-lg ${off ? 'bg-rose-900 text-rose-300' : 'bg-slate-800 text-slate-400'} flex items-center justify-center text-xs font-black">${off ? '✕' : i + 1}</span>
                   <span class="flex-1">${escapeHtml(opt)}</span>
                 </button>`;
@@ -4016,9 +4018,9 @@
       }
 
       const controls = item.phase === 'result'
-        ? `<button onclick="reviewNext()" class="btn-3d w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#1e3a8a">Keyingi <i class="fa-solid fa-arrow-right"></i></button>`
+        ? `<button onclick="reviewNext()" class="btn-3d w-full py-4 bg-indigo-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2">Keyingi <i class="fa-solid fa-arrow-right"></i></button>`
         : item.mode === 'type'
-          ? `<button onclick="reviewTypeCheck()" class="btn-3d w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#312e81"><i class="fa-solid fa-check"></i> Tekshirish</button>`
+          ? `<button onclick="reviewTypeCheck()" class="btn-3d w-full py-4 bg-indigo-600 text-white font-black text-base rounded-2xl flex items-center justify-center gap-2"><i class="fa-solid fa-check"></i> Tekshirish</button>`
           : '';
 
       const borderCls = item.phase === 'result'
@@ -4031,7 +4033,7 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
           <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
-            <div class="shine h-full bg-gradient-to-r from-orange-500 to-rose-500 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            <div class="shine h-full btn-primary rounded-full transition-all duration-500" style="width:${pct}%"></div>
           </div>
           <span class="shrink-0 px-3 py-1 bg-orange-500/10 text-orange-300 border border-orange-500/20 rounded-xl font-black text-xs">${s.done} / ${s.total}</span>
         </div>
@@ -4041,7 +4043,7 @@
             <div id="review-card" class="${item.phase === 'ask' && !item.attempts ? 'animate-pop' : ''} bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 ${borderCls} rounded-3xl p-5 sm:p-7 shadow-2xl transition-colors">
               <div class="flex items-center justify-between gap-2 mb-1">
                 ${tag}
-                <span class="text-[10px] text-slate-500 font-bold truncate max-w-[55%]" title="${escapeHtml(item.deckTitle)}"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHtml(item.deckTitle)}</span>
+                <span class="text-[10px] text-slate-400 font-bold truncate max-w-[55%]" title="${escapeHtml(item.deckTitle)}"><i class="fa-solid fa-layer-group mr-1"></i>${escapeHtml(item.deckTitle)}</span>
               </div>
               ${body}
             </div>
@@ -4205,7 +4207,7 @@
       const recommend = missed.length && (acc < 70 || missed.length >= 3) ? relearnBlock(missed, acc < 70) : '';
       const schedBlock = sched ? `
         <div class="w-full max-w-md p-4 rounded-2xl bg-orange-950/40 border-2 border-orange-500/30 text-left">
-          <p class="text-[10px] uppercase font-black tracking-widest text-orange-300">📅 Keyingi takrorlash (tavsiya)</p>
+          <p class="text-[11px] uppercase font-black tracking-widest text-orange-300">Keyingi takrorlash (tavsiya)</p>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-1">
             <p class="text-base font-black text-white">${DateUtil.short(sched.next)} · ${relDayLabel(DateUtil.diffDays(DateUtil.today(), sched.next))}</p>
             ${dateInputHtml(deck, sched.next)}
@@ -4249,7 +4251,7 @@
             ${nextDue
               ? `<button onclick="startReview('${nextDue.deck.id}')" class="${BTN_PRIMARY}"><i class="fa-solid fa-play"></i> Keyingi to'plam: ${escapeHtml(nextDue.deck.title.slice(0, 24))} (${nextDue.count})</button>`
               : newsLeft
-                ? `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> Endi yangi so'zlarni yodlash</button>`
+                ? `<button onclick="homePrimaryAction()" class="btn-3d shine px-6 py-3.5 bg-indigo-600 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Endi yangi so'zlarni yodlash</button>`
                 : `<button onclick="switchTab('vocab')" class="${BTN_PRIMARY}"><i class="fa-solid fa-gamepad"></i> Mini o'yinlar</button>`}
             <button onclick="renderReviewOverview()" class="${BTN_SECONDARY}">Takrorlash rejasi</button>
           </div>
@@ -4345,8 +4347,8 @@
       box.innerHTML = `
         <div class="rounded-2xl border border-slate-800 bg-slate-950/70 overflow-hidden">
           <div class="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/60">
-            <span class="text-[10px] uppercase font-black tracking-widest text-slate-400">Qanday tushunildi</span>
-            <span class="text-[10px] font-bold text-slate-500">${entries.length > shown.length ? `birinchi ${shown.length} tasi` : `${entries.length} ta`}</span>
+            <span class="text-[11px] uppercase font-black tracking-widest text-slate-400">Qanday tushunildi</span>
+            <span class="text-[10px] font-bold text-slate-400">${entries.length > shown.length ? `birinchi ${shown.length} tasi` : `${entries.length} ta`}</span>
           </div>
           ${shown.length ? `
             <div class="divide-y divide-slate-800/70 max-h-64 overflow-y-auto">
@@ -4364,7 +4366,7 @@
               <p class="text-xs text-rose-200/80 mt-1 font-mono break-words">${missing.slice(0, 8).map(escapeHtml).join(' · ')}${missing.length > 8 ? ` · +${missing.length - 8}` : ''}</p>
               <p class="text-[11px] text-slate-400 mt-1">Har bir so'zdan keyin tarjimasini yozing: <span class="font-mono text-slate-300">apple - olma</span></p>
             </div>` : ''}
-          ${duplicates ? `<p class="px-4 py-2 border-t border-slate-800 text-[11px] text-slate-500">${duplicates} ta takroriy qator olib tashlandi.</p>` : ''}
+          ${duplicates ? `<p class="px-4 py-2 border-t border-slate-800 text-[11px] text-slate-400">${duplicates} ta takroriy qator olib tashlandi.</p>` : ''}
         </div>`;
     }
 
@@ -4423,7 +4425,7 @@
             <span class="text-orange-300">${done} / ${total}</span>
           </div>
           <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-orange-500 to-rose-500 transition-all duration-500" style="width:${pct}%"></div>
+            <div class="h-full btn-primary transition-all duration-500" style="width:${pct}%"></div>
           </div>
         </div>`;
     }
@@ -4455,7 +4457,7 @@
             <b>Keyingi qadam:</b> so'zlarni 6 ta o'yinda yodlang (tanishish → juftlash → test → kontekst → yozish → tezlik). Tugagach, to'plamning takrorlash sanasi tavsiya qilinadi — uni o'zingiz o'zgartirishingiz mumkin.
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
-            <button onclick="startLearnPath('${deck.id}')" class="btn-3d shine flex-1 px-6 py-3.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2" style="--btn-shadow:#3730a3"><i class="fa-solid fa-graduation-cap"></i> 6 ta o'yinda yodlashni boshlash</button>
+            <button onclick="startLearnPath('${deck.id}')" class="btn-3d shine flex-1 px-6 py-3.5 bg-indigo-600 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2"><i class="fa-solid fa-graduation-cap"></i> 6 ta o'yinda yodlashni boshlash</button>
             ${failed ? `<button onclick="retryEnrich('${deck.id}')" class="${BTN_SECONDARY}"><i class="fa-solid fa-rotate"></i> AI bilan qayta to'ldirish</button>` : ''}
           </div>
         </div>`;
@@ -5049,9 +5051,9 @@
       const syncText = cloudState.status === 'saving' ? 'Saqlanmoqda…'
         : bad ? `${cloudLabel()}. Ma'lumotlar shu qurilmada xavfsiz turibdi.`
         : cloudState.at ? `Hammasi bulutda saqlangan · ${new Date(cloudState.at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
-      const tile = (label, value, cls) => `<div class="p-3 rounded-2xl bg-slate-950 border border-slate-800"><p class="text-[10px] uppercase font-black tracking-wider text-slate-400">${label}</p><p class="text-xl font-black ${cls} mt-0.5">${value}</p></div>`;
-      const vers = profileVersions === null ? '<p class="text-[11px] text-slate-500">Yuklanmoqda…</p>'
-        : !profileVersions.length ? "<p class=\"text-[11px] text-slate-500\">Hozircha nusxa yo'q — server har 6 soatda avtomatik nusxa oladi.</p>"
+      const tile = (label, value, cls) => `<div class="p-3 rounded-2xl bg-slate-950 border border-slate-800"><p class="text-[11px] uppercase font-black tracking-wider text-slate-400">${label}</p><p class="text-xl font-black ${cls} mt-0.5">${value}</p></div>`;
+      const vers = profileVersions === null ? '<p class="text-[11px] text-slate-400">Yuklanmoqda…</p>'
+        : !profileVersions.length ? "<p class=\"text-[11px] text-slate-400\">Hozircha nusxa yo'q — server har 6 soatda avtomatik nusxa oladi.</p>"
         : profileVersions.map(v => `
           <div class="flex items-center justify-between gap-2 py-1.5">
             <span class="text-xs text-slate-300">${new Date(v.saved_at).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.words} ta so'z</span>
@@ -5084,7 +5086,7 @@
           <summary class="text-xs font-black text-slate-300 cursor-pointer">Oldingi nusxalar (zaxira)</summary>
           <div class="mt-2 divide-y divide-slate-800">${vers}</div>
         </details>
-        <p class="text-[11px] text-slate-500 mt-3">Har bir o'zgarish avtomatik saqlanadi. Boshqa qurilmada shu profil bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
+        <p class="text-[11px] text-slate-400 mt-3">Har bir o'zgarish avtomatik saqlanadi. Boshqa qurilmada shu profil bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
         <button onclick="logout()" class="mt-4 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
     }
 
