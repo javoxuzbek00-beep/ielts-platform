@@ -249,6 +249,12 @@ async function callGemini(apiKey, parts, mode) {
       let useThinking = !noThinkingConfig.has(model);
       let { response, data } = await requestModel(apiKey, model, parts, useThinking);
 
+      // Gemini vaqtincha band (503/429) — qisqa kutib, bir marta qayta urinamiz
+      if (response.status === 503 || response.status === 429) {
+        await new Promise(r => setTimeout(r, 1500));
+        ({ response, data } = await requestModel(apiKey, model, parts, useThinking));
+      }
+
       // Model "thinkingConfig" ni tanimasa — eslab qolamiz va usiz qayta so'raymiz
       if (useThinking && response.status === 400 && /think/i.test(data?.error?.message || '')) {
         noThinkingConfig.add(model);
@@ -269,6 +275,9 @@ async function callGemini(apiKey, parts, mode) {
     } catch (err) {
       lastError = redact(err.message);
     }
+  }
+  if (/high demand|overloaded|unavailable|try again later|resource.?exhausted|quota/i.test(String(lastError))) {
+    throw new Error("AI hozir juda band. Bir daqiqadan keyin qayta urinib ko'ring.");
   }
   throw new Error(redact(lastError) || 'AI serveridan javob olinmadi');
 }
