@@ -397,6 +397,20 @@ async function handleEnrich(apiKey, words, res) {
   return res.status(200).json({ words: result.words, _usage: result.usage, _cache: result.cache });
 }
 
+// Faqat umumiy bazadan o'qish (AI chaqirilmaydi, token sarfi 0).
+// Profil bulutda "yengil" saqlanadi: ta'rif/talaffuz/misol gap shu yerdan qayta tiklanadi.
+const MAX_LOOKUP_WORDS = 800;
+async function handleLookup(words, res) {
+  if (!Array.isArray(words) || !words.length) return res.status(200).json({ words: [] });
+  const keys = [...new Set(words.slice(0, MAX_LOOKUP_WORDS).map(w => wordKey(str(w, 60))).filter(isCacheable))];
+  const out = [];
+  for (let i = 0; i < keys.length; i += 80) {
+    const found = await cacheGet(keys.slice(i, i + 80));
+    found.forEach((v, k) => out.push({ key: k, phonetic: v.phonetic, en_meaning: v.en_meaning, context_sentence: v.context_sentence }));
+  }
+  return res.status(200).json({ words: out });
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -422,6 +436,9 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Rasm yuborilmadi' });
       }
       return await handleScan(apiKey, body.image, body.pick, res);
+    }
+    if (mode === 'lookup') {
+      return await handleLookup(body.words, res);
     }
     if (mode === 'enrich') {
       return await handleEnrich(apiKey, body.words, res);

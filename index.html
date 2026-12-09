@@ -718,6 +718,7 @@
           <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl text-pretty">Ro'yxatni joylang yoki kitob sahifasini suratga oling. So'zlarni 6 ta qisqa o'yinda yodlaysiz, to'plam esa o'z vaqtida takrorlashga chaqiradi.</p>
           <div class="mt-8 flex flex-col sm:flex-row gap-3">
             <button onclick="openAuth('signup')" class="btn-3d px-7 py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black" style="--btn-shadow:#9a3412">Bepul profil yaratish</button>
+            <button type="button" onclick="startGoogle()" class="google-login hidden px-7 py-4 rounded-2xl bg-white text-slate-900 font-black flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
             <button onclick="continueAsGuest()" class="px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-black hover:border-slate-500 transition">Avval sinab ko'raman</button>
           </div>
           <p class="mt-3 text-xs text-slate-500">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanib qoladi.</p>
@@ -762,6 +763,8 @@
         </div>
         <button type="button" onclick="closeAuth()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      <button type="button" onclick="startGoogle()" class="google-login hidden w-full py-3.5 rounded-2xl bg-white text-slate-900 font-black flex items-center justify-center gap-2.5 hover:bg-slate-100 transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
+      <div class="google-login hidden flex items-center gap-3 text-[11px] font-black uppercase tracking-wider text-slate-500"><span class="h-px flex-1 bg-slate-800"></span>yoki login bilan<span class="h-px flex-1 bg-slate-800"></span></div>
       <div id="auth-name-row">
         <label for="auth-name" class="text-xs font-black text-slate-300">Ismingiz</label>
         <input id="auth-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Masalan: Javohir" class="auth-input">
@@ -841,8 +844,10 @@
           const str = JSON.stringify(value);
           if (localStorage.getItem(key) === str) return true; // o'zgarish yo'q
           localStorage.setItem(key, str);
-          localStorage.setItem('ielts_dirty', '1');          // bulutga hali yuborilmagan o'zgarish bor
-          if (typeof window.onStoreWrite === 'function') window.onStoreWrite(key);
+          if (!window.skipDirtyOnce) {
+            localStorage.setItem('ielts_dirty', '1');        // bulutga hali yuborilmagan o'zgarish bor
+            if (typeof window.onStoreWrite === 'function') window.onStoreWrite(key);
+          }
           return true;
         } catch (e) {
           console.error('Storage write failed:', key, e);
@@ -1072,6 +1077,7 @@
       if (!deck) return;
       if (confirm(`Rostdan ham "${deck.title}" to'plamini o'chirmoqchimisiz? (${deck.words.length} ta so'z va ularning natijalari o'chadi)`)) {
         decks = decks.filter(d => d.id !== deck.id);
+        recordDeletedDeck(deck.id); // boshqa qurilmada qayta paydo bo'lmasin
         activeDeckId = decks[0]?.id || null;
         if (stats.learn && stats.learn.deckId === deck.id) { stats.learn = null; saveStats(); }
         saveDecks();
@@ -4549,14 +4555,28 @@
 
 
     // ==========================================
-    // SHAXSIY PROFIL: login + parol, ma'lumotlar bulutda (api/auth.js)
+    // SHAXSIY PROFIL: Google yoki login + parol, ma'lumotlar bulutda (api/auth.js)
+    //
+    // "Ertaga kirsa hammasi 0 bo'lib qolmasin" — himoyalar:
+    //   1) Har o'zgarish 1.5 soniyada bulutga ketadi (tugma shart emas), internet bo'lmasa navbatda turadi.
+    //   2) Bulutga yozishda "base" (oxirgi ko'rilgan bulut versiyasi) yuboriladi. Boshqa qurilma
+    //      o'zgartirgan bo'lsa server 409 qaytaradi -> ikkalasi BIRLASHTIRILADI, hech narsa ustidan yozilmaydi.
+    //   3) Yangi qurilmada avval bulut yuklanadi; bo'sh qurilma bulutni hech qachon bo'shata olmaydi.
+    //   4) Server har 6 soatda oldingi holatdan nusxa oladi (oxirgi 8 tasi) — profildan tiklash mumkin.
+    //   5) Bulutda "yengil" saqlanadi: ta'rif/talaffuz umumiy bazadan qayta tiklanadi (~100 bayt/so'z).
     // ==========================================
     const SESSION_KEY = 'ielts_session_v1';
     const OWNER_KEY = 'ielts_local_owner';      // mahalliy ma'lumot kimniki: 'guest' yoki user id
     const INTRO_KEY = 'ielts_intro_seen';
+    const SEEN_KEY = 'ielts_cloud_seen';         // bulutning oxirgi ko'rilgan updated_at (server vaqti)
+    const DELETED_KEY = 'ielts_deleted_decks';   // o'chirilgan to'plamlar (boshqa qurilmada qayta tirilmasin)
+    const SHRINK_KEY = 'ielts_confirm_shrink';   // o'quvchi o'zi o'chirgan — kichrayish ataylab
     let authMode = 'signup';
     let cloudTimer = null;
-    let cloudState = { status: 'idle', at: null, error: '' }; // idle | saving | saved | error
+    let cloudRetry = 0;
+    let cloudBusy = false;
+    let authCfg = { enabled: false, google: false };
+    let cloudState = { status: 'idle', at: null, error: '' }; // idle | saving | saved | offline | error
 
     const Account = {
       get() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { return null; } },
@@ -4565,15 +4585,20 @@
     };
 
     async function authApi(action, payload = {}, opts = {}) {
-      const res = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, ...payload }),
-        keepalive: !!opts.keepalive
-      });
+      let res;
+      try {
+        res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, ...payload }),
+          keepalive: !!opts.keepalive
+        });
+      } catch (e) {
+        const err = new Error("Internet aloqasi yo'q"); err.offline = true; throw err;
+      }
       let data = {};
       try { data = await res.json(); } catch (_) { data = {}; }
-      if (!res.ok) { const err = new Error(data.error || 'Server xatosi'); err.status = res.status; throw err; }
+      if (!res.ok) { const err = new Error(data.error || 'Server xatosi'); err.status = res.status; err.body = data; throw err; }
       return data;
     }
 
@@ -4587,102 +4612,314 @@
         Account.set(fresh);
         return fresh;
       } catch (e) {
-        if (e.status === 401) { Account.set(null); renderProfileButton(); showToast('Sessiya muddati tugadi. Qayta kiring.', 'error'); }
+        if (e.status === 401) { Account.set(null); renderProfileButton(); showToast('Sessiya muddati tugadi. Qayta kiring — ma\'lumotlaringiz bulutda saqlangan.', 'error'); }
         return null;
       }
     }
 
-    function localSnapshot() {
-      return { v: 1, decks: Store.loadDecks() || [], stats: Store.loadStats() || {}, saved_at: Date.now() };
+    // ---------- Ma'lumot: to'liq (mahalliy) va yengil (bulut) ----------
+    function deletedDeckIds() {
+      try { return JSON.parse(localStorage.getItem(DELETED_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function recordDeletedDeck(id) {
+      const list = deletedDeckIds().filter(x => x !== id).concat([id]).slice(-200);
+      localStorage.setItem(DELETED_KEY, JSON.stringify(list));
+      localStorage.setItem(SHRINK_KEY, '1');
     }
 
+    function localSnapshot() {
+      return { v: 2, decks: Store.loadDecks() || [], stats: Store.loadStats() || {}, deleted: deletedDeckIds() };
+    }
+
+    // Bulutga: foydalanuvchining o'zi (so'z, uning tarjimasi, SRS, to'plam, statistika).
+    // Talaffuz va inglizcha ta'rif umumiy bazada bor — ular yuborilmaydi. Skaner to'plamida kitobdagi asl gap qoladi.
+    const LEAN_DROP = ['phonetic', 'en_meaning'];
+    function leanSnapshot(full) {
+      return {
+        v: 2,
+        deleted: full.deleted || [],
+        stats: full.stats || {},
+        decks: (full.decks || []).map(d => ({
+          ...d,
+          words: (d.words || []).map(w => {
+            const o = { ...w };
+            LEAN_DROP.forEach(k => { delete o[k]; });
+            if (d.source !== 'scan') delete o.context_sentence;
+            return o;
+          })
+        }))
+      };
+    }
+
+    // Ikki holatni birlashtirish: hech narsa yo'qolmaydi.
+    // To'plamlar va so'zlar id bo'yicha qo'shiladi; bir xil so'zda — oxirgi marta mashq qilingani olinadi.
+    function wordStamp(w) { return Math.max(Number(w.lastReviewed) || 0, Number(w.lastMiss) || 0, Number(w.updatedAt) || 0); }
+    function mergeSnapshots(a, b) {
+      a = a || {}; b = b || {};
+      const deleted = [...new Set([...(a.deleted || []), ...(b.deleted || [])])].slice(-200);
+      const gone = new Set(deleted);
+      const byId = new Map();
+      const order = [];
+      [b, a].forEach(src => (src.decks || []).forEach(d => {
+        if (!d || gone.has(d.id)) return;
+        if (!byId.has(d.id)) { byId.set(d.id, { ...d, words: [...(d.words || [])] }); order.push(d.id); return; }
+        const cur = byId.get(d.id);
+        const words = new Map(cur.words.map(w => [w.id || w.word, w]));
+        (d.words || []).forEach(w => {
+          const k = w.id || w.word;
+          const have = words.get(k);
+          if (!have) words.set(k, w);
+          else if (wordStamp(w) > wordStamp(have)) words.set(k, { ...have, ...w });
+          else words.set(k, { ...w, ...have });
+        });
+        cur.words = [...words.values()];
+        const ra = cur.review || {}, rb = d.review || {};
+        if (String(rb.last || '') > String(ra.last || '') || (rb.custom && !ra.custom && String(rb.last || '') === String(ra.last || ''))) cur.review = rb;
+        if (!cur.title && d.title) cur.title = d.title;
+      }));
+      const sa = a.stats || {}, sb2 = b.stats || {};
+      const days = { ...(sa.days || {}) };
+      Object.entries(sb2.days || {}).forEach(([k, v]) => {
+        const o = days[k] || {};
+        days[k] = { reviews: Math.max(o.reviews || 0, v.reviews || 0), news: Math.max(o.news || 0, v.news || 0), completed: !!(o.completed || v.completed) };
+      });
+      const streakSrc = String(sb2.lastStreakDay || '') > String(sa.lastStreakDay || '') ? sb2 : sa;
+      const ansA = sa.answers || {}, ansB = sb2.answers || {};
+      const stats = {
+        ...sa, ...sb2,
+        xp: Math.max(Number(sa.xp) || 0, Number(sb2.xp) || 0),
+        answers: (ansB.total || 0) > (ansA.total || 0) ? ansB : ansA,
+        streak: streakSrc.streak || 0,
+        lastStreakDay: streakSrc.lastStreakDay || null,
+        days,
+        prefs: { ...(sa.prefs || {}), ...(sb2.prefs || {}) }
+      };
+      return { v: 2, decks: order.map(id => byId.get(id)), stats, deleted };
+    }
+
+    // Birlashtirilgan holatni ishlayotgan sahifaga "joyida" qo'llash (o'yin/takrorlash davom etsa ham buzilmaydi)
+    function applyLive(merged) {
+      const liveDecks = new Map(decks.map(d => [d.id, d]));
+      const next = merged.decks.map(md => {
+        const live = liveDecks.get(md.id);
+        if (!live) return md;
+        const liveWords = new Map(live.words.map(w => [w.id || w.word, w]));
+        const words = md.words.map(mw => {
+          const lw = liveWords.get(mw.id || mw.word);
+          if (!lw) return mw;
+          Object.assign(lw, { ...mw, ...pickKeep(lw) });
+          return lw;
+        });
+        const { words: _w, ...meta } = md;
+        Object.assign(live, meta);
+        live.words = words;
+        return live;
+      });
+      decks.splice(0, decks.length, ...next);
+      Object.assign(stats, merged.stats);
+      userXP = Number(stats.xp) || 0;
+      localStorage.setItem(DELETED_KEY, JSON.stringify(merged.deleted || []));
+      if (!decks.find(d => d.id === activeDeckId)) activeDeckId = decks[0]?.id || null;
+      Store.saveDecks(decks);
+      Store.saveStats(stats);
+      try { initDeckUI(); updateHud(); refreshReviewUI(); } catch (_) {}
+    }
+    // Yengil bulut nusxasida yo'q maydonlar mahalliy so'zda saqlanib qoladi
+    function pickKeep(w) {
+      const o = {};
+      ['phonetic', 'en_meaning', 'context_sentence'].forEach(k => { if (w[k]) o[k] = w[k]; });
+      return o;
+    }
+
+    // Bulutdan kelgan yengil so'zlarga ta'rif/talaffuzni umumiy bazadan qaytaramiz (AI chaqirilmaydi)
+    async function hydrateFromCache() {
+      const need = [];
+      decks.forEach(d => d.words.forEach(w => { if (w.word && !w.en_meaning) need.push(w); }));
+      if (!need.length) return;
+      try {
+        const res = await fetch('/api/ai', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'lookup', words: [...new Set(need.map(w => w.word))] })
+        });
+        if (!res.ok) return;
+        const { words } = await res.json();
+        const map = new Map((words || []).map(x => [x.key, x]));
+        let changed = false;
+        need.forEach(w => {
+          const hit = map.get(String(w.word).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim());
+          if (!hit) return;
+          if (!w.en_meaning && hit.en_meaning) { w.en_meaning = hit.en_meaning; changed = true; }
+          if (!w.phonetic && hit.phonetic) { w.phonetic = hit.phonetic; changed = true; }
+          if (!w.context_sentence && hit.context_sentence) { w.context_sentence = hit.context_sentence; changed = true; }
+        });
+        if (changed) {
+          window.skipDirtyOnce = true; // faqat ko'rinish ma'lumoti — bulutga qayta yuborish shart emas
+          Store.saveDecks(decks);
+          window.skipDirtyOnce = false;
+        }
+      } catch (_) { /* oflayn — keyinroq */ }
+    }
+
+    // ---------- Bulutga saqlash (navbat, qayta urinish, birlashtirish) ----------
     async function cloudPush(opts = {}) {
-      const sess = await validSession();
-      if (!sess) return false;
-      cloudState = { status: 'saving', at: cloudState.at, error: '' };
+      if (!Account.get()) return false;
+      if (cloudBusy) { scheduleCloudPush(800); return false; }
+      cloudBusy = true;
+      cloudState = { ...cloudState, status: 'saving', error: '' };
       renderProfileButton();
       try {
-        const r = await authApi('save', { access_token: sess.access_token, data: localSnapshot() }, opts);
-        cloudState = { status: 'saved', at: Date.now(), error: '' };
-        localStorage.removeItem('ielts_dirty');
-        if (r.saved_at) localStorage.setItem('ielts_cloud_seen', r.saved_at); // server vaqti
-        return true;
+        const sess = await validSession();
+        if (!sess) return false;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const shrink = localStorage.getItem(SHRINK_KEY) === '1';
+          try {
+            const r = await authApi('save', {
+              access_token: sess.access_token,
+              base: localStorage.getItem(SEEN_KEY) || null,
+              confirm_shrink: shrink,
+              confirm_empty: shrink,
+              data: leanSnapshot(localSnapshot())
+            }, opts);
+            localStorage.removeItem('ielts_dirty');
+            localStorage.removeItem(SHRINK_KEY);
+            if (r.saved_at) localStorage.setItem(SEEN_KEY, r.saved_at);
+            cloudState = { status: 'saved', at: Date.now(), error: '' };
+            cloudRetry = 0;
+            return true;
+          } catch (e) {
+            if (e.status === 409 && e.body && e.body.error === 'conflict') {
+              // Boshqa qurilmadagi o'zgarishlar bilan birlashtiramiz va qayta urinamiz
+              if (e.body.data) applyLive(mergeSnapshots(e.body.data, localSnapshot()));
+              localStorage.setItem(SEEN_KEY, e.body.updated_at || '');
+              if (e.body.reason !== 'stale') localStorage.removeItem(SHRINK_KEY);
+              continue;
+            }
+            throw e;
+          }
+        }
+        throw new Error("Saqlashni birlashtirib bo'lmadi");
       } catch (e) {
-        cloudState = { status: 'error', at: cloudState.at, error: e.message };
+        const offline = e.offline || !navigator.onLine;
+        cloudState = { status: offline ? 'offline' : 'error', at: cloudState.at, error: e.message };
+        // Navbatda qoladi: 5s, 15s, 45s, ... keyin qayta urinadi
+        cloudRetry = Math.min(cloudRetry + 1, 6);
+        scheduleCloudPush(Math.min(5000 * Math.pow(3, cloudRetry - 1), 300000));
         return false;
       } finally {
+        cloudBusy = false;
         renderProfileButton();
         if (!document.getElementById('profile-modal').classList.contains('hidden')) renderProfile();
       }
     }
 
-    // Har bir saqlashdan keyin 2.5 soniyada bulutga (ketma-ket o'zgarishlar bitta so'rovga yig'iladi)
-    window.onStoreWrite = function () {
+    function scheduleCloudPush(ms) {
       if (!Account.get()) return;
       clearTimeout(cloudTimer);
-      cloudTimer = setTimeout(() => cloudPush(), 2500);
+      cloudTimer = setTimeout(() => { cloudTimer = null; cloudPush(); }, ms);
+    }
+
+    // Har bir o'zgarishdan keyin 1.5 soniyada bulutga (ketma-ket o'zgarishlar bitta so'rovga yig'iladi)
+    window.onStoreWrite = function () {
+      if (!Account.get()) return;
+      cloudRetry = 0;
+      scheduleCloudPush(1500);
     };
+    window.addEventListener('online', () => { if (localStorage.getItem('ielts_dirty') === '1') { cloudRetry = 0; cloudPush(); } });
+    window.addEventListener('offline', () => { if (Account.get()) { cloudState = { ...cloudState, status: 'offline' }; renderProfileButton(); } });
     window.addEventListener('pagehide', () => {
       if (cloudTimer && Account.get()) { clearTimeout(cloudTimer); cloudTimer = null; cloudPush({ keepalive: true }); }
     });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && cloudTimer && Account.get()) { clearTimeout(cloudTimer); cloudTimer = null; cloudPush({ keepalive: true }); }
+    });
 
-    // Kirgandan keyin: bulutdagi ma'lumot bilan birlashtirish
-    function mergeIntoCloud(cloud, local, keepLocal) {
-      if (!cloud) return local;
-      if (!keepLocal) return cloud;
-      const ids = new Set((cloud.decks || []).map(d => d.id));
-      const extra = (local.decks || []).filter(d => !ids.has(d.id));
-      const cs = cloud.stats || {}, ls = local.stats || {};
-      return {
-        v: 1,
-        decks: [...extra, ...(cloud.decks || [])],
-        stats: { ...ls, ...cs, xp: (Number(cs.xp) || 0) + (Number(ls.xp) || 0), prefs: { ...(ls.prefs || {}), ...(cs.prefs || {}) } }
-      };
-    }
-
-    async function syncAfterLogin(sess, isNew) {
+    // ---------- Kirgandan keyin ----------
+    async function syncAfterLogin(sess) {
       const owner = localStorage.getItem(OWNER_KEY) || 'guest';
       const local = localSnapshot();
       const localHasData = (local.decks || []).length > 0 || (Number(local.stats.xp) || 0) > 0;
-      // Mehmon sifatida qilingan ishlar yangi profilga o'tadi; boshqa profilning ma'lumoti aralashmaydi
-      const keepLocal = owner === 'guest' && localHasData;
+      // Mehmon sifatida qilingan ishlar profilga o'tadi; boshqa profilning ma'lumoti aralashmaydi
+      const keepLocal = (owner === 'guest' || owner === sess.user.id) && localHasData;
       const { data: cloud, updated_at: cloudAt } = await authApi('load', { access_token: sess.access_token });
-      const merged = cloud ? mergeIntoCloud(cloud, local, keepLocal) : (keepLocal || isNew ? local : { decks: [], stats: {} });
-      if (!keepLocal && owner !== sess.user.id && localHasData) {
+      if (!keepLocal && localHasData && owner !== sess.user.id) {
         try { localStorage.setItem('ielts_backup_' + Date.now(), JSON.stringify(local)); } catch (_) {}
       }
+      // Bulut birinchi: bo'sh qurilma bulutdagi ma'lumotni hech qachon o'chirmaydi
+      const merged = cloud ? (keepLocal ? mergeSnapshots(cloud, local) : cloud) : (keepLocal ? local : { decks: [], stats: {}, deleted: [] });
+      window.skipDirtyOnce = true;
       Store.saveDecks(merged.decks || []);
       Store.saveStats(merged.stats || {});
+      window.skipDirtyOnce = false;
+      localStorage.setItem(DELETED_KEY, JSON.stringify(merged.deleted || []));
       localStorage.setItem(OWNER_KEY, sess.user.id);
       localStorage.setItem(INTRO_KEY, '1');
-      clearTimeout(cloudTimer); cloudTimer = null;
-      if (!cloud || keepLocal) await cloudPush();
-      else { localStorage.removeItem('ielts_dirty'); localStorage.setItem('ielts_cloud_seen', cloudAt || ''); }
-      return { cloud: !!cloud, merged: keepLocal };
+      localStorage.setItem(SEEN_KEY, cloudAt || '');
+      localStorage.removeItem(SHRINK_KEY);
+      if (keepLocal) { localStorage.setItem('ielts_dirty', '1'); await cloudPush(); }
+      else localStorage.removeItem('ielts_dirty');
+      return { cloud: !!cloud, merged: keepLocal && !!cloud, words: countLocalWords(merged) };
+    }
+    function countLocalWords(d) { return (d.decks || []).reduce((n, x) => n + (x.words || []).length, 0); }
+
+    // Sahifa ochilganda: boshqa qurilmada o'zgargan bo'lsa — birlashtiramiz (qurilma soatiga tayanmaydi)
+    async function syncOnOpen() {
+      if (!Account.get()) return;
+      try {
+        const sess = await validSession();
+        if (!sess) return;
+        const { data: cloud, updated_at } = await authApi('load', { access_token: sess.access_token });
+        const seen = localStorage.getItem(SEEN_KEY) || '';
+        const dirty = localStorage.getItem('ielts_dirty') === '1';
+        if (cloud && updated_at && updated_at !== seen) {
+          // Bulut yangiroq: o'zimizda saqlanmagan o'zgarish bo'lsa — birlashtiramiz, bo'lmasa bulutni olamiz
+          applyLive(dirty ? mergeSnapshots(cloud, localSnapshot()) : mergeSnapshots(cloud, { decks: [], stats: localSnapshot().stats }));
+          localStorage.setItem(SEEN_KEY, updated_at);
+          if (!dirty) localStorage.removeItem('ielts_dirty');
+        }
+        if (!cloud && countLocalWords(localSnapshot()) > 0) localStorage.setItem('ielts_dirty', '1');
+        if (localStorage.getItem('ielts_dirty') === '1') await cloudPush();
+        else { cloudState = { status: 'saved', at: Date.parse(updated_at) || Date.now(), error: '' }; renderProfileButton(); }
+        hydrateFromCache();
+      } catch (e) {
+        cloudState = { status: e.offline ? 'offline' : 'error', at: cloudState.at, error: e.message };
+        renderProfileButton();
+      }
     }
 
-    // Sahifa ochilganda: boshqa qurilmada yangiroq ma'lumot bo'lsa — yuklab olamiz.
-    // Taqqoslash faqat server vaqti bo'yicha (qurilma soati noto'g'ri bo'lsa ham xato bermaydi).
-    async function syncOnOpen() {
-      const sess = await validSession();
-      if (!sess) return;
+    // ---------- Google bilan kirish ----------
+    async function loadAuthConfig() {
+      try { authCfg = await authApi('check'); } catch (_) { authCfg = { enabled: false, google: false }; }
+      document.querySelectorAll('.google-login').forEach(el => el.classList.toggle('hidden', !authCfg.google));
+    }
+    async function startGoogle() {
       try {
-        const { data: cloud, updated_at } = await authApi('load', { access_token: sess.access_token });
-        const seen = localStorage.getItem('ielts_cloud_seen') || '';
-        const dirty = localStorage.getItem('ielts_dirty') === '1';
-        if (cloud && updated_at && updated_at !== seen && !dirty && !sessionStorage.getItem('ielts_synced_reload')) {
-          Store.saveDecks(cloud.decks || []);
-          Store.saveStats(cloud.stats || {});
-          localStorage.removeItem('ielts_dirty');
-          localStorage.setItem('ielts_cloud_seen', updated_at);
-          sessionStorage.setItem('ielts_synced_reload', '1');
-          location.reload();
-          return;
-        }
-        sessionStorage.removeItem('ielts_synced_reload');
-        if (!cloud || dirty) cloudPush();
-        else { cloudState = { status: 'saved', at: Date.parse(updated_at) || Date.now(), error: '' }; renderProfileButton(); }
-      } catch (_) { /* oflayn — keyinroq saqlanadi */ }
+        const { url } = await authApi('google_url', { redirect_to: location.origin + location.pathname });
+        location.href = url;
+      } catch (e) { showToast(e.message || "Google bilan kirib bo'lmadi", 'error'); }
+    }
+    // Google'dan qaytganda token manzil oxirida (#access_token=...) keladi
+    async function finishOAuthRedirect() {
+      if (!location.hash || location.hash.length < 2) return false;
+      const p = new URLSearchParams(location.hash.slice(1));
+      if (!p.get('access_token') && !p.get('error')) return false;
+      history.replaceState(null, '', location.pathname + location.search);
+      if (p.get('error')) { showToast('Google: ' + (p.get('error_description') || p.get('error')), 'error'); return true; }
+      try {
+        const { user } = await authApi('me', { access_token: p.get('access_token') });
+        const sess = {
+          access_token: p.get('access_token'),
+          refresh_token: p.get('refresh_token'),
+          expires_at: Number(p.get('expires_at')) || Math.floor(Date.now() / 1000) + (Number(p.get('expires_in')) || 3600),
+          user
+        };
+        Account.set(sess);
+        const r = await syncAfterLogin(sess);
+        sessionStorage.setItem('ielts_welcome', `Xush kelibsiz, ${user.name || user.login}!${r.merged ? " Mehmon rejimidagi so'zlaringiz ham profilga qo'shildi." : ''}`);
+        location.reload();
+      } catch (e) {
+        showToast(e.message || "Google bilan kirib bo'lmadi", 'error');
+      }
+      return true;
     }
 
     // ---------- Intro ----------
@@ -4747,11 +4984,10 @@
         const sess = await authApi(authMode, { login, password, name });
         if (!sess || !sess.access_token || !sess.user || !sess.user.id) throw new Error("Profil xizmati hozir ishlamayapti. Birozdan keyin qayta urinib ko'ring.");
         Account.set(sess);
-        const r = await syncAfterLogin(sess, authMode === 'signup');
+        const r = await syncAfterLogin(sess);
         sessionStorage.setItem('ielts_welcome', authMode === 'signup'
           ? `Profil yaratildi! Xush kelibsiz, ${sess.user.name || sess.user.login} 🎉`
           : `Xush kelibsiz, ${sess.user.name || sess.user.login}!${r.merged ? " Mehmon rejimidagi so'zlaringiz ham profilga qo'shildi." : ''}`);
-        sessionStorage.setItem('ielts_synced_reload', '1');
         location.reload();
       } catch (err) {
         errBox.innerText = err.message || 'Xatolik yuz berdi';
@@ -4762,6 +4998,9 @@
     }
 
     // ---------- Profil ----------
+    function cloudLabel() {
+      return { saving: 'Saqlanmoqda…', error: 'Saqlanmadi — qayta urinadi', offline: "Internet yo'q — navbatda" }[cloudState.status] || 'Bulutda saqlangan';
+    }
     function renderProfileButton() {
       const u = Account.user();
       const av = document.getElementById('profile-avatar');
@@ -4771,7 +5010,7 @@
         av.className = 'w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center font-black';
         av.innerText = shown.slice(0, 1).toUpperCase();
         document.getElementById('profile-btn-name').innerText = shown;
-        document.getElementById('profile-btn-sub').innerText = cloudState.status === 'saving' ? 'Saqlanmoqda…' : cloudState.status === 'error' ? 'Saqlanmadi ⚠' : 'Bulutda saqlangan';
+        document.getElementById('profile-btn-sub').innerText = cloudLabel();
       } else {
         av.className = 'w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center font-black';
         av.innerHTML = '<i class="fa-solid fa-user"></i>';
@@ -4784,8 +5023,20 @@
       if (!Account.user()) { openAuth('signup'); return; }
       renderProfile();
       document.getElementById('profile-modal').classList.remove('hidden');
+      loadVersions();
     }
     function closeProfile() { document.getElementById('profile-modal').classList.add('hidden'); }
+
+    let profileVersions = null;
+    async function loadVersions() {
+      try {
+        const sess = await validSession();
+        if (!sess) return;
+        const r = await authApi('versions', { access_token: sess.access_token });
+        profileVersions = r.versions || [];
+      } catch (_) { profileVersions = []; }
+      if (!document.getElementById('profile-modal').classList.contains('hidden')) renderProfile();
+    }
 
     function renderProfile() {
       const u = Account.user();
@@ -4794,17 +5045,25 @@
       const learned = words.filter(({ w }) => !SRS.isNew(w)).length;
       const lv = levelInfo(userXP);
       const acc = stats.answers.total ? Math.round(stats.answers.correct / stats.answers.total * 100) + '%' : '—';
+      const bad = cloudState.status === 'error' || cloudState.status === 'offline';
       const syncText = cloudState.status === 'saving' ? 'Saqlanmoqda…'
-        : cloudState.status === 'error' ? `Saqlanmadi: ${escapeHtml(cloudState.error)}`
-        : cloudState.at ? `Oxirgi saqlash: ${new Date(cloudState.at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
+        : bad ? `${cloudLabel()}. Ma'lumotlar shu qurilmada xavfsiz turibdi.`
+        : cloudState.at ? `Hammasi bulutda saqlangan · ${new Date(cloudState.at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
       const tile = (label, value, cls) => `<div class="p-3 rounded-2xl bg-slate-950 border border-slate-800"><p class="text-[10px] uppercase font-black tracking-wider text-slate-400">${label}</p><p class="text-xl font-black ${cls} mt-0.5">${value}</p></div>`;
+      const vers = profileVersions === null ? '<p class="text-[11px] text-slate-500">Yuklanmoqda…</p>'
+        : !profileVersions.length ? "<p class=\"text-[11px] text-slate-500\">Hozircha nusxa yo'q — server har 6 soatda avtomatik nusxa oladi.</p>"
+        : profileVersions.map(v => `
+          <div class="flex items-center justify-between gap-2 py-1.5">
+            <span class="text-xs text-slate-300">${new Date(v.saved_at).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.words} ta so'z</span>
+            <button onclick="restoreVersion(${Number(v.id)})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-black text-slate-200">Tiklash</button>
+          </div>`).join('');
       document.getElementById('profile-body').innerHTML = `
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-500 text-white text-2xl font-black flex items-center justify-center">${escapeHtml((u.name || u.login).slice(0, 1).toUpperCase())}</div>
             <div class="min-w-0">
               <h3 class="text-xl font-black text-white truncate">${escapeHtml(u.name || u.login)}</h3>
-              <p class="text-sm text-slate-400">@${escapeHtml(u.login)}</p>
+              <p class="text-sm text-slate-400 truncate">${u.provider === 'google' ? '<i class="fa-brands fa-google mr-1"></i>Google hisobi' : '@' + escapeHtml(u.login)}</p>
             </div>
           </div>
           <button onclick="closeProfile()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
@@ -4817,26 +5076,61 @@
           ${tile("To'plamlar", decks.length, 'text-white')}
           ${tile("Yodlangan so'zlar", `${learned} / ${words.length}`, 'text-white')}
         </div>
-        <div class="mt-4 p-3 rounded-2xl ${cloudState.status === 'error' ? 'bg-rose-950/40 border border-rose-500/30 text-rose-200' : 'bg-emerald-950/30 border border-emerald-500/20 text-emerald-200'} text-xs font-bold flex items-center justify-between gap-3">
-          <span><i class="fa-solid ${cloudState.status === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud'} mr-1.5"></i>${syncText}</span>
-          <button onclick="cloudPush()" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white font-black">Hozir saqlash</button>
+        <div class="mt-4 p-3 rounded-2xl ${bad ? 'bg-amber-950/40 border border-amber-500/30 text-amber-200' : 'bg-emerald-950/30 border border-emerald-500/20 text-emerald-200'} text-xs font-bold">
+          <i class="fa-solid ${bad ? 'fa-cloud-arrow-up' : 'fa-cloud'} mr-1.5"></i>${syncText}
         </div>
-        <p class="text-[11px] text-slate-500 mt-3">Lug'atlar, XP, streak va takrorlash sanalari profilingizda saqlanadi — boshqa qurilmada shu login bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
-        <button onclick="logout()" class="mt-5 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
+        <button onclick="exportMyWords()" class="mt-3 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-download mr-1.5"></i> Lug'atlarimni yuklab olish</button>
+        <details class="mt-3 p-3 rounded-2xl bg-slate-950 border border-slate-800">
+          <summary class="text-xs font-black text-slate-300 cursor-pointer">Oldingi nusxalar (zaxira)</summary>
+          <div class="mt-2 divide-y divide-slate-800">${vers}</div>
+        </details>
+        <p class="text-[11px] text-slate-500 mt-3">Har bir o'zgarish avtomatik saqlanadi. Boshqa qurilmada shu profil bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
+        <button onclick="logout()" class="mt-4 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
+    }
+
+    // To'liq zaxira: JSON (qayta tiklash uchun) — so'z, tarjima, ta'rif, misol, SRS, statistika
+    function exportMyWords() {
+      const day = DateUtil.today();
+      const data = { app: 'IELTS Vocab Arena', exported_at: new Date().toISOString(), decks, stats };
+      const lines = decks.map(d => `# ${d.title}\n` + d.words.map(w => `${w.word} - ${meaningOf(w)}`).join('\n')).join('\n\n');
+      const save = (content, name, type) => {
+        const url = URL.createObjectURL(new Blob([content], { type }));
+        const a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      };
+      save(JSON.stringify(data, null, 1), `ielts-lugatlarim-${day}.json`, 'application/json');
+      setTimeout(() => save(lines, `ielts-lugatlarim-${day}.txt`, 'text/plain;charset=utf-8'), 300);
+      showToast("Ikki fayl yuklandi: to'liq zaxira (.json) va oddiy ro'yxat (.txt)", 'success');
+    }
+
+    async function restoreVersion(id) {
+      if (!confirm("Shu nusxani tiklaymizmi? Hozirgi holat ham avval zaxiraga olinadi.")) return;
+      try {
+        const sess = await validSession();
+        if (!sess) return;
+        const r = await authApi('version', { access_token: sess.access_token, id });
+        try { localStorage.setItem('ielts_backup_' + Date.now(), JSON.stringify(localSnapshot())); } catch (_) {}
+        Store.saveDecks(r.data.decks || []);
+        Store.saveStats(r.data.stats || {});
+        localStorage.setItem(DELETED_KEY, JSON.stringify(r.data.deleted || []));
+        localStorage.setItem(SHRINK_KEY, '1'); // ataylab tiklash — kichrayish ruxsat etiladi
+        clearTimeout(cloudTimer); cloudTimer = null;
+        await cloudPush();
+        sessionStorage.setItem('ielts_welcome', 'Nusxa tiklandi ✅');
+        location.reload();
+      } catch (e) { showToast(e.message || "Tiklab bo'lmadi", 'error'); }
     }
 
     async function logout() {
       clearTimeout(cloudTimer);
-      const ok = await cloudPush();
-      if (!ok && !confirm("Oxirgi o'zgarishlar bulutga saqlanmadi. Baribir chiqasizmi?")) return;
+      if (localStorage.getItem('ielts_dirty') === '1') {
+        const ok = await cloudPush();
+        if (!ok && !confirm("Oxirgi o'zgarishlar hali bulutga yetib bormadi (internet?). Baribir chiqasizmi? Ular yo'qoladi.")) return;
+      }
       Account.set(null);
       // Umumiy qurilmada keyingi odam ko'rmasligi uchun mahalliy ma'lumot tozalanadi (hammasi bulutda)
-      localStorage.removeItem('ielts_decks_v2');
-      localStorage.removeItem('ielts_stats_v1');
-      localStorage.removeItem(OWNER_KEY);
-      localStorage.removeItem(INTRO_KEY);
-      localStorage.removeItem('ielts_dirty');
-      localStorage.removeItem('ielts_cloud_seen');
+      ['ielts_decks_v2', 'ielts_stats_v1', OWNER_KEY, INTRO_KEY, 'ielts_dirty', SEEN_KEY, DELETED_KEY, SHRINK_KEY].forEach(k => localStorage.removeItem(k));
       location.reload();
     }
 
@@ -4864,12 +5158,12 @@
     showAddPane('list');
     switchTab('home');
     renderProfileButton();
-    maybeShowIntro();
+    loadAuthConfig();
+    finishOAuthRedirect().then(handled => { if (!handled) { maybeShowIntro(); syncOnOpen(); } });
     (function welcome() {
       const msg = sessionStorage.getItem('ielts_welcome');
       if (msg) { sessionStorage.removeItem('ielts_welcome'); setTimeout(() => { showToast(msg, 'success'); FX.confetti(90); }, 400); }
     })();
-    syncOnOpen();
   </script>
 </body>
 </html>

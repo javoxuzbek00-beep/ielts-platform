@@ -6,7 +6,15 @@
 //   - Lug'atlar, XP, statistika public.user_data jadvalida (RLS yoqilgan, brauzer to'g'ridan-to'g'ri kira olmaydi).
 //   - Brauzerga faqat foydalanuvchining o'z sessiya tokeni beriladi; service kalit hech qachon chiqmaydi.
 //
-// action: signup | login | refresh | load | save | check
+//   - "Google bilan kirish": Supabase OAuth (implicit flow) — token sahifa manziliga (#access_token=...) qaytadi.
+//
+// Ma'lumot yo'qolmasligi uchun himoyalar (save):
+//   - Optimistik versiya: klient oxirgi ko'rgan updated_at ("base") ni yuboradi. Bulut undan keyin
+//     o'zgargan bo'lsa — 409 + bulutdagi ma'lumot qaytadi, klient birlashtirib qayta yuboradi.
+//   - Bo'sh / keskin kichik ma'lumot bulutdagi to'la ma'lumot ustiga yozilmaydi (aniq tasdiqsiz).
+//   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi saqlanadi).
+//
+// action: check | google_url | me | signup | login | refresh | load | save | versions | version
 
 const LOGIN_RE = /^[a-z0-9_.]{3,24}$/;
 const EMAIL_DOMAIN = 'users.ielts-arena.app';
@@ -58,15 +66,31 @@ function normLogin(v) {
   return String(v || '').trim().toLowerCase();
 }
 
+function userOut(u) {
+  const meta = u?.user_metadata || {};
+  const provider = u?.app_metadata?.provider || 'email';
+  return {
+    id: u?.id,
+    login: meta.login || String(u?.email || '').split('@')[0],
+    name: meta.name || meta.full_name || '',
+    provider
+  };
+}
+
 function sessionOut(d) {
-  const meta = d?.user?.user_metadata || {};
   return {
     access_token: d.access_token,
     refresh_token: d.refresh_token,
     expires_at: Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600),
-    user: { id: d.user?.id, login: meta.login || String(d.user?.email || '').split('@')[0], name: meta.name || '' }
+    user: userOut(d.user)
   };
 }
+
+const countWords = data => (Array.isArray(data?.decks) ? data.decks : [])
+  .reduce((n, d) => n + (Array.isArray(d?.words) ? d.words.length : 0), 0);
+
+const VERSION_EVERY_MS = 6 * 3600 * 1000;
+const VERSIONS_KEEP = 8;
 
 async function passwordGrant(cfg, login, password) {
   return sb(cfg, '/auth/v1/token?grant_type=password', {
@@ -133,18 +157,68 @@ async function refresh(cfg, body) {
   return [200, sessionOut(s.data)];
 }
 
+async function check(cfg) {
+  if (!cfg) return [200, { enabled: false, google: false }];
+  let google = false;
+  try {
+    const r = await sb(cfg, '/auth/v1/settings', { headers: { apikey: cfg.key } });
+    google = !!r.data?.external?.google;
+  } catch (_) { google = false; }
+  return [200, { enabled: true, google }];
+}
+
+// Google'dan keyin faqat shu saytning o'ziga qaytish mumkin
+function googleUrl(cfg, body, req) {
+  let back;
+  try { back = new URL(String(body.redirect_to || '')); } catch (_) { return [400, { error: "Manzil noto'g'ri" }]; }
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+  const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(back.host);
+  if (back.host !== host && !local) return [400, { error: "Manzil noto'g'ri" }];
+  const url = `${cfg.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(back.origin + back.pathname)}`;
+  return [200, { url }];
+}
+
+async function me(cfg, body) {
+  const user = await userFromToken(cfg, body.access_token);
+  if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
+  return [200, { user: userOut(user) }];
+}
+
+async function readRow(cfg, userId) {
+  const r = await sb(cfg, `/rest/v1/user_data?user_id=eq.${encodeURIComponent(userId)}&select=data,updated_at`, {
+    headers: serviceHeaders(cfg)
+  });
+  if (!r.ok) throw new Error(`user_data read ${r.status}`);
+  return Array.isArray(r.data) ? r.data[0] || null : null;
+}
+
 async function load(cfg, body) {
   const user = await userFromToken(cfg, body.access_token);
   if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
-  const r = await sb(cfg, `/rest/v1/user_data?user_id=eq.${encodeURIComponent(user.id)}&select=data,updated_at`, {
+  const row = await readRow(cfg, user.id);
+  return [200, { data: row ? row.data : null, updated_at: row ? row.updated_at : null }];
+}
+
+// Oldingi holatdan nusxa (6 soatda bir marta), eng eskilari o'chiriladi
+async function snapshot(cfg, userId, data, force = false) {
+  if (!countWords(data)) return;
+  const last = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(userId)}&select=id,saved_at&order=saved_at.desc&limit=${VERSIONS_KEEP + 5}`, {
     headers: serviceHeaders(cfg)
   });
-  if (!r.ok) {
-    console.error(JSON.stringify({ tag: 'user_data_load_failed', status: r.status }));
-    return [500, { error: "Ma'lumotlarni yuklab bo'lmadi" }];
+  const list = Array.isArray(last.data) ? last.data : [];
+  if (!force && list[0] && Date.now() - Date.parse(list[0].saved_at) < VERSION_EVERY_MS) return;
+  await sb(cfg, '/rest/v1/user_data_versions', {
+    method: 'POST',
+    headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }),
+    body: JSON.stringify({ user_id: userId, data, words: countWords(data) })
+  });
+  const extra = list.slice(VERSIONS_KEEP - 1).map(v => v.id);
+  if (extra.length) {
+    await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(userId)}&id=in.(${extra.join(',')})`, {
+      method: 'DELETE',
+      headers: serviceHeaders(cfg, { Prefer: 'return=minimal' })
+    });
   }
-  const row = Array.isArray(r.data) ? r.data[0] : null;
-  return [200, { data: row ? row.data : null, updated_at: row ? row.updated_at : null }];
 }
 
 async function save(cfg, body) {
@@ -157,20 +231,83 @@ async function save(cfg, body) {
   const payload = JSON.stringify(data);
   if (payload.length > MAX_DATA_BYTES) return [413, { error: "Ma'lumot hajmi juda katta" }];
 
-  const login = user.user_metadata?.login || String(user.email || '').split('@')[0];
+  const login = userOut(user).login;
   const savedAt = new Date().toISOString();
-  const r = await sb(cfg, '/rest/v1/user_data?on_conflict=user_id&select=updated_at', {
+  const current = await readRow(cfg, user.id);
+
+  if (current) {
+    // 1) Klient eskirgan holatdan yozmoqchi — avval bulutdagisini olsin
+    if (String(body.base || '') !== String(current.updated_at)) {
+      return [409, { error: 'conflict', reason: 'stale', data: current.data, updated_at: current.updated_at }];
+    }
+    // 2) Bo'sh yoki keskin kichik ma'lumot to'la ma'lumot ustiga yozilmaydi
+    const now = countWords(data), was = countWords(current.data);
+    if (was > 0 && now === 0 && !body.confirm_empty) {
+      return [409, { error: 'conflict', reason: 'empty', data: current.data, updated_at: current.updated_at }];
+    }
+    if (was >= 10 && now < was * 0.5 && !body.confirm_shrink) {
+      return [409, { error: 'conflict', reason: 'shrink', data: current.data, updated_at: current.updated_at }];
+    }
+    // Katta o'chirishdan oldin (ataylab bo'lsa ham) — har doim nusxa
+    const bigDrop = was > 0 && now < was * 0.5;
+    try { await snapshot(cfg, user.id, current.data, bigDrop); } catch (_) { /* nusxa ixtiyoriy */ }
+
+    // Atomar: faqat updated_at hali ham "base" bo'lsa yangilanadi
+    const r = await sb(cfg, `/rest/v1/user_data?user_id=eq.${encodeURIComponent(user.id)}&updated_at=eq.${encodeURIComponent(current.updated_at)}&select=updated_at`, {
+      method: 'PATCH',
+      headers: serviceHeaders(cfg, { Prefer: 'return=representation' }),
+      body: JSON.stringify({ login, data, updated_at: savedAt })
+    });
+    if (!r.ok) {
+      console.error(JSON.stringify({ tag: 'user_data_save_failed', status: r.status }));
+      return [500, { error: "Bulutga saqlab bo'lmadi" }];
+    }
+    const row = Array.isArray(r.data) ? r.data[0] : null;
+    if (!row) {
+      const fresh = await readRow(cfg, user.id);
+      return [409, { error: 'conflict', reason: 'stale', data: fresh?.data || null, updated_at: fresh?.updated_at || null }];
+    }
+    return [200, { ok: true, saved_at: row.updated_at }];
+  }
+
+  // Birinchi saqlash
+  const r = await sb(cfg, '/rest/v1/user_data?select=updated_at', {
     method: 'POST',
-    headers: serviceHeaders(cfg, { Prefer: 'resolution=merge-duplicates,return=representation' }),
+    headers: serviceHeaders(cfg, { Prefer: 'return=representation' }),
     body: JSON.stringify({ user_id: user.id, login, data, updated_at: savedAt })
   });
+  if (r.status === 409) {
+    const fresh = await readRow(cfg, user.id);
+    return [409, { error: 'conflict', reason: 'stale', data: fresh?.data || null, updated_at: fresh?.updated_at || null }];
+  }
   if (!r.ok) {
     console.error(JSON.stringify({ tag: 'user_data_save_failed', status: r.status }));
     return [500, { error: "Bulutga saqlab bo'lmadi" }];
   }
-  // Postgres vaqtni o'z formatida qaytaradi — "load" bilan bir xil satr bo'lishi uchun o'shani beramiz
   const row = Array.isArray(r.data) ? r.data[0] : null;
   return [200, { ok: true, saved_at: (row && row.updated_at) || savedAt }];
+}
+
+async function versions(cfg, body) {
+  const user = await userFromToken(cfg, body.access_token);
+  if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&select=id,saved_at,words&order=saved_at.desc&limit=${VERSIONS_KEEP}`, {
+    headers: serviceHeaders(cfg)
+  });
+  return [200, { versions: Array.isArray(r.data) ? r.data : [] }];
+}
+
+async function version(cfg, body) {
+  const user = await userFromToken(cfg, body.access_token);
+  if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
+  const id = Number(body.id);
+  if (!Number.isInteger(id)) return [400, { error: "Nusxa topilmadi" }];
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&id=eq.${id}&select=data,saved_at`, {
+    headers: serviceHeaders(cfg)
+  });
+  const row = Array.isArray(r.data) ? r.data[0] : null;
+  if (!row) return [404, { error: "Nusxa topilmadi" }];
+  return [200, { data: row.data, saved_at: row.saved_at }];
 }
 
 export default async function handler(req, res) {
@@ -182,15 +319,18 @@ export default async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch (_) { body = {}; }
   }
-  if (body.action === 'check') return res.status(200).json({ enabled: !!cfg });
+  if (body.action === 'check') {
+    const [status, out] = await check(cfg);
+    return res.status(status).json(out);
+  }
   if (!cfg) return res.status(503).json({ error: "Profil xizmati hali sozlanmagan" });
 
-  const actions = { signup, login, refresh, load, save };
+  const actions = { google_url: googleUrl, me, signup, login, refresh, load, save, versions, version };
   const fn = actions[body.action];
   if (!fn) return res.status(400).json({ error: "Noma'lum amal" });
 
   try {
-    const [status, out] = await fn(cfg, body);
+    const [status, out] = await fn(cfg, body, req);
     return res.status(status).json(out);
   } catch (err) {
     console.error(JSON.stringify({ tag: 'auth_error', action: body.action, msg: redact(err.message) }));
