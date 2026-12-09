@@ -188,7 +188,7 @@ async function readRow(cfg, userId) {
   const r = await sb(cfg, `/rest/v1/user_data?user_id=eq.${encodeURIComponent(userId)}&select=data,updated_at`, {
     headers: serviceHeaders(cfg)
   });
-  if (!r.ok) throw new Error(`user_data read ${r.status}`);
+  if (!r.ok) throw new Error(`user_data read ${r.status} ${String(r.data?.code || '')}`.trim());
   return Array.isArray(r.data) ? r.data[0] || null : null;
 }
 
@@ -334,6 +334,8 @@ export default async function handler(req, res) {
     return res.status(status).json(out);
   } catch (err) {
     console.error(JSON.stringify({ tag: 'auth_error', action: body.action, msg: redact(err.message) }));
-    return res.status(500).json({ error: 'Server xatosi. Birozdan keyin qayta urinib ko\'ring.' });
+    // Diagnostika uchun faqat jadval nomi va status kodi (kalit yoki token emas)
+    const code = (String(err.message).match(/user_data[\w ]* \d{3}(?: [A-Z0-9]+)?/) || [''])[0];
+    return res.status(500).json({ error: 'Server xatosi. Birozdan keyin qayta urinib ko\'ring.', code });
   }
 }
