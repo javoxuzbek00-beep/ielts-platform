@@ -621,6 +621,22 @@
       66.6% { transform: translate3d(0, -.5rem, -18px) rotateX(-360deg); }
       100% { transform: translate3d(0, 0, 0) rotateX(-360deg); }
     }
+    /* ---------- Intro: matnlar sokin ochilib keladi (til tanlangandan keyin) ---------- */
+    .atlas-h1 .rv-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+    .atlas-h1 .rv-i { display: inline-block; }
+    #intro.rv-pre .atlas-nav, #intro.rv-pre .atlas-h1 .rv-i, #intro.rv-pre .atlas-lede, #intro.rv-pre .atlas-actions, #intro.rv-pre .atlas-link, #intro.rv-pre .atlas-facts, #intro.rv-pre .atlas-cloth { opacity: 0; }
+    #intro.rv-pre .atlas-h1 .rv-i { transform: translateY(108%); }
+    #intro.rv-go .atlas-nav { animation: rv-fade .8s .1s ease-out both; }
+    #intro.rv-go .atlas-cloth { animation: rv-cloth 1.4s cubic-bezier(.16,1,.3,1) both; }
+    #intro.rv-go .atlas-h1 .rv-i { animation: rv-up 1s calc(.2s + var(--i) * 60ms) cubic-bezier(.16,1,.3,1) both; }
+    #intro.rv-go .atlas-lede { animation: rv-soft 1s calc(.45s + var(--n) * 60ms) cubic-bezier(.16,1,.3,1) both; }
+    #intro.rv-go .atlas-actions { animation: rv-soft 1s calc(.6s + var(--n) * 60ms) cubic-bezier(.16,1,.3,1) both; }
+    #intro.rv-go .atlas-link { animation: rv-soft 1s calc(.7s + var(--n) * 60ms) cubic-bezier(.16,1,.3,1) both; }
+    #intro.rv-go .atlas-facts { animation: rv-soft 1s calc(.8s + var(--n) * 60ms) cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rv-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rv-cloth { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes rv-up { from { opacity: 0; transform: translateY(108%); } to { opacity: 1; transform: none; } }
+    @keyframes rv-soft { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
     .lang-gate { background: radial-gradient(120% 80% at 50% 30%, #22184a 0%, #140d29 50%, #0b0716 100%); }
     .lang-gate-deck { margin-bottom: 1.4rem; }
     .lang-gate-title { font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -.03em; color: #f7f0ff; }
@@ -5852,9 +5868,41 @@
       const mBox = box.querySelector('.atlas-close-mascot');
       if (mBox && mBox.innerHTML.includes('__MASCOT__')) mBox.innerHTML = mascotSVG('cheer');
       box.classList.remove('hidden');
+      introReveal();
       weaveAtlas(document.getElementById('atlas-svg'));
       animateAttr(document.getElementById('ikat-warp-map'), 'scale', 70, 16, 1600);
       document.body.style.overflow = 'hidden';
+    }
+    // Matnlar til tanlangandan (va tarjima tugagandan) keyin sokin ochilib keladi
+    function introReveal() {
+      const intro = document.getElementById('intro');
+      if (intro.dataset.rv) return;
+      intro.dataset.rv = '1';
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      intro.classList.add('rv-pre');
+      const t0 = Date.now();
+      const ready = () => {
+        const boot = document.getElementById('boot'), modal = document.getElementById('lang-modal');
+        return (!boot || boot.classList.contains('is-gone')) && !document.documentElement.classList.contains('i18n-wait') && modal.classList.contains('hidden');
+      };
+      const go = () => {
+        const h1 = intro.querySelector('.atlas-h1');
+        if (h1 && !h1.querySelector('.rv-w')) {
+          const words = h1.textContent.trim().split(/\s+/);
+          h1.setAttribute('aria-label', words.join(' '));
+          h1.innerHTML = words.map((w, i) => `<span class="rv-w" aria-hidden="true"><span class="rv-i" style="--i:${i}">${escapeHtml(w)}</span></span>`).join(' ');
+          intro.style.setProperty('--n', String(words.length));
+        }
+        requestAnimationFrame(() => {
+          intro.classList.add('rv-go');
+          setTimeout(() => intro.classList.remove('rv-pre', 'rv-go'), 2400);
+        });
+      };
+      const wait = () => {
+        if (!ready() && Date.now() - t0 < 60000) return setTimeout(wait, 80);
+        setTimeout(go, 150);
+      };
+      wait();
     }
     function hideIntro() {
       document.getElementById('intro').classList.add('hidden');
