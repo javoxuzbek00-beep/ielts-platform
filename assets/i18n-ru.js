@@ -581,5 +581,7 @@ window.I18N_RU = {
   "#/# bosqich bajarildi": "пройдено # из # этапов",
   "masalan: javohir_#": "например: ivan_#",
   "Masalan: Javohir": "Например: Иван",
-  "apple - olma": "apple - яблоко"
+  "apple - olma": "apple - яблоко",
+  "yumshatmoq": "смягчать",
+  "Til · Язык": "Язык"
 };

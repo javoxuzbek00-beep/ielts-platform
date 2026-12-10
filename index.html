@@ -321,6 +321,11 @@
     .atlas-ghost { color: var(--ivory); border: 1.5px solid rgba(247, 240, 255, .28); }
     .atlas-ghost:hover { border-color: rgba(247, 240, 255, .6); }
     .atlas-ghost--sm { padding: .55rem 1rem; font-size: .875rem; }
+    @media (max-width: 440px) { .atlas-wordmark { display: none; } .atlas-lang button { min-width: 2.2rem; padding: .35rem .45rem; } }
+    .atlas-lang { display: inline-flex; padding: 3px; border-radius: .75rem; border: 1.5px solid rgba(247, 240, 255, .28); }
+    .atlas-lang button { min-width: 2.6rem; padding: .4rem .6rem; border-radius: .55rem; font-weight: 800; font-size: .8rem; letter-spacing: .04em; color: rgba(247, 240, 255, .7); transition: background-color .15s ease, color .15s ease; }
+    .atlas-lang button:hover { color: var(--ivory); }
+    .atlas-lang button[aria-pressed="true"] { background: var(--saffron); color: var(--ink); }
     .atlas-cta:active, .atlas-ghost:active { transform: scale(.97); }
     .atlas-note { margin-top: 1rem; font-size: .8rem; color: #a492ba; }
 
@@ -860,7 +865,13 @@
           <span class="atlas-logo" aria-hidden="true"><i class="fa-solid fa-bolt-lightning"></i></span>
           <span class="atlas-wordmark">IELTS Vocab Arena</span>
         </div>
-        <button onclick="openAuth('login')" class="atlas-ghost atlas-ghost--sm">Kirish</button>
+        <div class="flex items-center gap-2.5">
+          <div class="atlas-lang" role="group" aria-label="Til · Язык" data-no-i18n>
+            <button type="button" data-intro-lang="uz" onclick="setLanguage('uz')">UZ</button>
+            <button type="button" data-intro-lang="ru" onclick="setLanguage('ru')">RU</button>
+          </div>
+          <button onclick="openAuth('login')" class="atlas-ghost atlas-ghost--sm">Kirish</button>
+        </div>
       </header>
 
       <div class="atlas-cloth" aria-hidden="false">
@@ -4982,6 +4993,7 @@
       if (Account.get()) { try { await Promise.race([cloudPush(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {} }
       location.reload();
     }
+    document.querySelectorAll('[data-intro-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.introLang === LANG)));
     if (!localStorage.getItem('ielts_lang')) setTimeout(openLangPicker, 0);
     setTimeout(() => ensureNativeMeanings(), 3000);
 
