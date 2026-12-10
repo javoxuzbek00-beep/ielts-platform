@@ -575,6 +575,7 @@
     .arena-tile.is-hover { box-shadow: 0 30px 50px -30px rgba(0,0,0,.9); border-color: #463a60; }
 
     .arena-type { perspective: 400px; }
+    .arena-type span { flex: 1 1 0; max-width: 2.1rem; min-width: 0; }
     .arena-type span.is-flip { animation: tile-flip .38s cubic-bezier(.22,1,.36,1) both; }
     @keyframes tile-flip { from { transform: rotateX(-95deg); background: #2b2250; } to { transform: rotateX(0); } }
     .arena-type.is-done span { border-color: var(--emerald); transition: border-color .2s ease; }
@@ -5307,6 +5308,60 @@
       if (Account.get()) { try { await Promise.race([cloudPush(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {} }
       location.reload();
     }
+    // ---------- Intro namunasi: har kirishda boshqa so'z ----------
+    const DEMO_WORDS = [
+      { w: 'mitigate', ipa: '/ˈmɪtɪɡeɪt/', uz: 'yumshatmoq', ru: 'смягчать', def: 'to make something less severe', ex: 'New rules aim to # the effects of traffic on city air.' },
+      { w: 'scarce', ipa: '/skeəs/', uz: 'kam, taqchil', ru: 'дефицитный', def: 'not enough to meet the demand', ex: 'Clean water is # in many dry regions.' },
+      { w: 'vital', ipa: '/ˈvaɪtl/', uz: 'muhim', ru: 'жизненно важный', def: 'absolutely necessary', ex: 'Sleep is # for a healthy memory.' },
+      { w: 'enhance', ipa: '/ɪnˈhɑːns/', uz: 'yaxshilamoq', ru: 'улучшать', def: 'to improve the quality of something', ex: 'Daily reading can # your vocabulary.' },
+      { w: 'decline', ipa: '/dɪˈklaɪn/', uz: 'kamaymoq', ru: 'снижаться', def: 'to become smaller or fewer', ex: 'The number of bees has started to #.' },
+      { w: 'crucial', ipa: '/ˈkruːʃl/', uz: 'hal qiluvchi', ru: 'решающий', def: 'extremely important', ex: 'The first minute of a talk is #.' },
+      { w: 'reluctant', ipa: '/rɪˈlʌktənt/', uz: 'istamaydigan', ru: 'неохотный', def: 'not willing to do something', ex: 'Many students are # to speak in class.' },
+      { w: 'abundant', ipa: '/əˈbʌndənt/', uz: "mo'l", ru: 'обильный', def: 'existing in large amounts', ex: 'Fresh fruit is # in summer.' },
+      { w: 'inevitable', ipa: '/ɪnˈevɪtəbl/', uz: 'muqarrar', ru: 'неизбежный', def: 'certain to happen', ex: 'Some mistakes are # when you learn.' },
+      { w: 'sustain', ipa: '/səˈsteɪn/', uz: 'saqlab turmoq', ru: 'поддерживать', def: 'to keep something going', ex: 'It is hard to # motivation for months.' },
+      { w: 'fluctuate', ipa: '/ˈflʌktʃueɪt/', uz: "o'zgarib turmoq", ru: 'колебаться', def: 'to change often in level', ex: 'Prices # from week to week.' },
+      { w: 'emerge', ipa: '/ɪˈmɜːdʒ/', uz: "paydo bo'lmoq", ru: 'появляться', def: 'to appear or become known', ex: 'New jobs # as technology changes.' }
+    ];
+    window.DEMO_WORD = (function pickDemoWord() {
+      const last = localStorage.getItem('ielts_demo_word');
+      const pool = DEMO_WORDS.filter(d => d.w !== last);
+      const main = pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem('ielts_demo_word', main.w); } catch (_) {}
+      const others = DEMO_WORDS.filter(d => d !== main).sort(() => Math.random() - .5);
+      const m = d => LANG === 'ru' ? d.ru : d.uz;
+      const $ = sel => document.querySelector(sel);
+      const set = (sel, txt) => { const el = typeof sel === 'string' ? $(sel) : sel; if (el) el.textContent = txt; };
+      const intro = document.getElementById('intro'); if (!intro) return main;
+      // Hero kartasi va orqadagi kartalar
+      set('#intro .mc-word', main.w); set('#intro .mc-tr', m(main)); set('#intro .mc-def', main.def);
+      set('.mc-ghost--1 span', others[0].w); set('.mc-ghost--2 span', others[1].w);
+      // Tanishish kartasi
+      set('.arena-card-face:not(.arena-card-back) b', main.w); set('.arena-card-face:not(.arena-card-back) em', main.ipa);
+      set('.arena-card-back b', m(main)); set('.arena-card-back em', main.def);
+      // Test: to'g'ri javob va 3 ta boshqa so'zning ma'nosi, aralash tartibda
+      set('.arena-q b', main.w);
+      const opts = [main, others[0], others[1], others[2]].sort(() => Math.random() - .5);
+      document.querySelectorAll('#arena-quiz button').forEach((b, i) => { b.textContent = m(opts[i]); b.dataset.ok = opts[i] === main ? '1' : '0'; });
+      // Juftlash
+      const pairs = document.querySelectorAll('.arena-pairs span');
+      [main.w, m(main), others[0].w, m(others[1]), others[1].w, m(others[0])].forEach((t, i) => set(pairs[i], t));
+      // Kontekst
+      const gap = $('.arena-gap');
+      if (gap) { const [a, b] = main.ex.split('#'); gap.textContent = a; const sp = document.createElement('span'); sp.textContent = main.w; gap.append(sp, b); }
+      // Yozish: so'z uzunligicha plita
+      set('.arena-hint', m(main));
+      const tb = document.getElementById('arena-type');
+      if (tb) { tb.setAttribute('aria-label', main.w); tb.innerHTML = Array.from(main.w, (ch, i) => i < 4 ? '<span>' + ch + '</span>' : (i === 4 ? '<span class="is-caret"></span>' : '<span></span>')).join(''); }
+      // Tezlik
+      set('.arena-rush b', main.w); set('.arena-rush span', m(main));
+      // Skaner: sahifadagi 3 ta so'z
+      document.querySelectorAll('.scan-line em').forEach((em, i) => { const d = [main, others[0], others[1]][i]; if (em.firstChild) em.firstChild.textContent = d.w; set(em.querySelector('.scan-chip'), d.w); });
+      // Kub: old tomoni asosiy so'z, qolganlari boshqa so'zlar
+      ['front', 'right', 'back', 'left', 'top', 'bottom'].forEach((f, i) => { const d = i ? others[i - 1] : main; set('.cube-face--' + f + ' b', d.w); set('.cube-face--' + f + ' span', m(d)); });
+      return main;
+    })();
+
     (function introDemo() {
       const quiz = document.getElementById('arena-quiz'), verdict = document.getElementById('arena-verdict');
       if (quiz) {
@@ -5417,7 +5472,7 @@
       // C) Harf plitalari "mitigate" ni yozadi
       const typeBox = document.getElementById('arena-type');
       if (typeBox && !reduced && 'IntersectionObserver' in window) {
-        const word = 'mitigate', cells = [...typeBox.children]; let i = 0, timer = 0, on = false;
+        const word = (window.DEMO_WORD && DEMO_WORD.w) || 'mitigate', cells = [...typeBox.children]; let i = 0, timer = 0, on = false;
         const draw = () => cells.forEach((c, j) => { c.classList.toggle('is-caret', j === i && i < word.length); if (j >= i) c.textContent = ''; });
         const step = () => {
           if (!on) return;
