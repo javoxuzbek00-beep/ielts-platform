@@ -322,6 +322,102 @@
     .atlas-ghost:hover { border-color: rgba(247, 240, 255, .6); }
     .atlas-ghost--sm { padding: .55rem 1rem; font-size: .875rem; }
     @media (max-width: 440px) { .atlas-wordmark { display: none; } .atlas-lang button { min-width: 2.2rem; padding: .35rem .45rem; } }
+
+    /* — intro v2 — */
+    .atlas-link { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; color: #d9cbe9; text-decoration: underline; text-decoration-color: rgba(247,240,255,.3); text-underline-offset: .3em; transition: color .15s ease, text-decoration-color .15s ease; }
+    .atlas-link:hover { color: var(--ivory); text-decoration-color: var(--saffron); }
+    .atlas-link i { font-size: .8em; transition: transform .2s cubic-bezier(.22,1,.36,1); }
+    .atlas-link:hover i { transform: translateX(3px); }
+    .atlas-facts { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #2f2445; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .85rem; color: #c3b3d6; }
+    .atlas-facts li { display: inline-flex; align-items: center; gap: .5rem; }
+    .atlas-facts i { color: var(--saffron); font-size: .85em; }
+    #intro ::selection { background: var(--saffron); color: var(--ink); }
+    #intro :focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; border-radius: .5rem; }
+
+    .arena-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .arena-tile { position: relative; padding: 1.4rem; border-radius: 1.1rem; background: #1b1430; border: 1px solid #33284a; display: flex; flex-direction: column; gap: 1rem; overflow: hidden; }
+    .arena-tile::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); opacity: .9; }
+    .arena-tile header { display: flex; align-items: center; gap: .6rem; color: var(--c); }
+    .arena-tile header i { font-size: .95rem; }
+    .arena-tile h3 { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: -.01em; color: var(--ivory); }
+    .arena-tile--flash, .arena-tile--wide { grid-column: span 2; }
+    .arena-tile--quiz { grid-column: span 2; grid-row: span 2; }
+    .arena-card { position: relative; flex: 1; min-height: 9rem; perspective: 900px; text-align: left; border-radius: .9rem; }
+    .arena-card-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .3rem; padding: 1.25rem 1.4rem; border-radius: .9rem; background: var(--ivory); color: var(--ink); backface-visibility: hidden; transition: transform .55s cubic-bezier(.22,1,.36,1); box-shadow: 0 18px 30px -20px rgba(0,0,0,.8); }
+    .arena-card-face b { font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; }
+    .arena-card-face em { font-style: normal; color: #5b4d72; font-size: .9rem; }
+    .arena-card-face small { margin-top: .4rem; font-size: .75rem; font-weight: 700; color: #7a6a93; }
+    .arena-card-back { transform: rotateY(180deg); background: #2b2250; color: var(--ivory); }
+    .arena-card-back em { color: #c3b3d6; font-style: italic; }
+    .arena-card.is-flipped .arena-card-face:not(.arena-card-back) { transform: rotateY(-180deg); }
+    .arena-card.is-flipped .arena-card-back { transform: rotateY(0); }
+    .arena-q { font-size: 1.05rem; color: #d9cbe9; }
+    .arena-q b { font-family: var(--display); color: var(--ivory); font-size: 1.5rem; letter-spacing: -.03em; display: block; margin-bottom: .2rem; }
+    .arena-options { display: grid; gap: .55rem; }
+    .arena-options button { text-align: left; padding: .8rem 1rem; border-radius: .75rem; border: 1.5px solid #3f3256; background: #140e24; color: var(--ivory); font-weight: 600; transition: border-color .15s ease, background-color .15s ease, transform .12s ease; }
+    .arena-options button:hover:not(:disabled) { border-color: #7a6a93; }
+    .arena-options button:active:not(:disabled) { transform: scale(.98); }
+    .arena-options button.is-right { border-color: var(--emerald); background: rgba(25,196,138,.14); }
+    .arena-options button.is-wrong { border-color: #ff5d7a; background: rgba(255,93,122,.12); animation: arena-shake .35s ease; }
+    .arena-options button:disabled { cursor: default; }
+    @keyframes arena-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .arena-verdict { margin-top: auto; font-size: .88rem; color: #a492ba; min-height: 1.3em; }
+    .arena-verdict button { margin-left: .4rem; font-weight: 700; color: var(--saffron); text-decoration: underline; text-underline-offset: .25em; }
+    .arena-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+    .arena-pairs span { padding: .45rem .6rem; border-radius: .6rem; border: 1.5px solid #3f3256; font-size: .82rem; font-weight: 600; text-align: center; color: #d9cbe9; }
+    .arena-pairs .is-done { border-color: transparent; background: rgba(25,196,138,.16); color: #8ff0c8; }
+    .arena-pairs .is-picked { border-color: var(--saffron); color: var(--ivory); }
+    .arena-gap { font-size: .95rem; line-height: 1.65; color: #d9cbe9; }
+    .arena-gap span { display: inline-block; padding: 0 .45rem; border-radius: .4rem; background: rgba(255,198,26,.16); color: var(--saffron); font-weight: 700; }
+    .arena-hint { font-size: .9rem; color: #a492ba; }
+    .arena-type { display: flex; gap: .35rem; }
+    .arena-type span { width: 2.1rem; height: 2.6rem; display: grid; place-items: center; border-radius: .55rem; background: #140e24; border: 1.5px solid #3f3256; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--ivory); }
+    .arena-type span.is-caret { border-color: var(--cobalt-soft); position: relative; }
+    .arena-type span.is-caret::after { content: ''; width: 2px; height: 1.2rem; background: var(--cobalt-soft); animation: arena-blink 1s steps(2) infinite; }
+    @keyframes arena-blink { to { opacity: 0; } }
+    .arena-timer { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: .85rem; color: #ff9db8; }
+    .arena-rush { font-size: 1.1rem; color: #d9cbe9; }
+    .arena-rush b { font-family: var(--display); color: var(--ivory); }
+    .arena-rush-btns { display: flex; gap: .6rem; }
+    .arena-rush-btns span { flex: 1; display: grid; place-items: center; height: 2.6rem; border-radius: .7rem; font-size: 1.1rem; }
+    .arena-rush-btns .is-yes { background: rgba(25,196,138,.18); color: #8ff0c8; }
+    .arena-rush-btns .is-no { background: rgba(255,93,122,.14); color: #ff9db8; }
+    .arena-bar { height: 4px; border-radius: 4px; background: #2f2445; overflow: hidden; }
+    .arena-bar span { display: block; height: 100%; width: 70%; background: var(--c); border-radius: inherit; }
+
+    .faq-list { margin-top: 2.5rem; max-width: 52rem; border-top: 1px solid #3f3256; }
+    .faq-list details { border-bottom: 1px solid #3f3256; }
+    .faq-list summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.35rem 0; font-family: var(--display); font-weight: 600; font-size: 1.08rem; letter-spacing: -.01em; color: var(--ivory); }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: ''; flex: none; width: .7rem; height: .7rem; border-right: 2px solid var(--saffron); border-bottom: 2px solid var(--saffron); transform: translateY(-25%) rotate(45deg); transition: transform .25s cubic-bezier(.22,1,.36,1); }
+    .faq-list details[open] summary::after { transform: translateY(25%) rotate(225deg); }
+    .faq-list summary:hover { color: #fff; }
+    .faq-list details p { padding: 0 0 1.4rem; max-width: 65ch; color: #c3b3d6; line-height: 1.65; }
+
+    .atlas-foot { padding: 2.5rem clamp(1.5rem, 4.5vw, 4.5rem) 3rem; border-top: 1px solid #2a2040; max-width: 80rem; margin: 0 auto; }
+    .atlas-foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .atlas-foot-legal { margin-top: 1.5rem; font-size: .78rem; line-height: 1.6; color: #8a7aa3; max-width: 70ch; }
+    .atlas-dock { display: none; }
+    @media (max-width: 720px) {
+      #intro .atlas-schedule { flex-direction: column; align-items: stretch; gap: .55rem; }
+      #intro .atlas-schedule > div { flex: none; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: .8rem; }
+      #intro .atlas-schedule .warp { height: 1.6rem; width: calc(var(--w) / 7.7 * (100% - 5.5rem)); }
+      #intro .atlas-schedule b { width: 4.7rem; flex: none; font-size: .85rem; }
+    }
+    @media (min-width: 881px) { .atlas-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3rem; align-items: start; } .atlas-faq .faq-list { margin-top: .4rem; } }
+    @media (max-width: 880px) {
+      .arena-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .arena-tile--flash, .arena-tile--wide, .arena-tile--quiz { grid-column: span 2; grid-row: auto; }
+    }
+    @media (max-width: 720px) {
+      .atlas-facts { margin-top: 1.5rem; gap: .5rem 1.1rem; font-size: .8rem; }
+      .atlas-dock { display: block; position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(17,11,30,.96) 60%, rgba(17,11,30,0)); transform: translateY(110%); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+      .atlas-dock.is-on { transform: none; }
+      .atlas-dock .atlas-cta { width: 100%; }
+      .atlas-foot { padding-bottom: 6rem; }
+    }
+    @media (max-width: 440px) { .arena-grid { grid-template-columns: minmax(0, 1fr); } .arena-tile--flash, .arena-tile--wide, .arena-tile--quiz { grid-column: auto; } .arena-type span { width: 1.8rem; height: 2.3rem; } }
+    @media (prefers-reduced-motion: reduce) { .arena-card-face, .atlas-dock { transition: none; } .arena-type span.is-caret::after, .arena-options button.is-wrong { animation: none; } }
     .atlas-lang { display: inline-flex; padding: 3px; border-radius: .75rem; border: 1.5px solid rgba(247, 240, 255, .28); }
     .atlas-lang button { min-width: 2.6rem; padding: .4rem .6rem; border-radius: .55rem; font-weight: 800; font-size: .8rem; letter-spacing: .04em; color: rgba(247, 240, 255, .7); transition: background-color .15s ease, color .15s ease; }
     .atlas-lang button:hover { color: var(--ivory); }
@@ -902,9 +998,14 @@
         <div class="atlas-actions">
           <button onclick="openAuth('signup')" class="atlas-cta">Bepul boshlash <i class="fa-solid fa-arrow-right"></i></button>
           <button type="button" onclick="startGoogle()" class="google-login hidden atlas-ghost"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google bilan kirish</button>
-          <button onclick="continueAsGuest()" class="atlas-ghost">Avval sinab ko'raman</button>
         </div>
-        <p class="atlas-note">Profil bilan lug'atlar, XP va natijalar istalgan qurilmada saqlanadi.</p>
+        <button type="button" onclick="continueAsGuest()" class="atlas-link">Avval ro'yxatdan o'tmasdan sinab ko'raman <i class="fa-solid fa-arrow-right"></i></button>
+        <ul class="atlas-facts">
+          <li><i class="fa-solid fa-gamepad"></i>6 ta o'yin</li>
+          <li><i class="fa-solid fa-camera"></i>Kitob suratidan so'z qo'shish</li>
+          <li><i class="fa-solid fa-calendar-check"></i>Takrorlash kunini o'zi eslatadi</li>
+          <li data-no-i18n><i class="fa-solid fa-language"></i>O'zbekcha · Русский</li>
+        </ul>
       </div>
     </section>
 
@@ -930,6 +1031,55 @@
       </ol>
     </section>
 
+
+    <section class="atlas-section" aria-labelledby="arena-h">
+      <h2 id="arena-h" class="atlas-h2">Bitta so'z, olti xil mashq.</h2>
+      <p class="atlas-sub">Har o'yin so'zni boshqa tomondan mustahkamlaydi: avval taniysiz, keyin topasiz, oxirida o'zingiz yozasiz.</p>
+      <div class="arena-grid">
+        <article class="arena-tile arena-tile--flash" style="--c: var(--cobalt-soft)">
+          <header><i class="fa-regular fa-clone"></i><h3>Tanishish</h3></header>
+          <button type="button" class="arena-card" onclick="this.classList.toggle('is-flipped')" aria-label="Kartani aylantirish">
+            <span class="arena-card-face"><b>mitigate</b><em>/ˈmɪtɪɡeɪt/</em><small>Bosib aylantiring</small></span>
+            <span class="arena-card-face arena-card-back"><b>yumshatmoq</b><em>to make something less severe</em></span>
+          </button>
+        </article>
+        <article class="arena-tile arena-tile--quiz" style="--c: var(--emerald)">
+          <header><i class="fa-solid fa-square-check"></i><h3>Test</h3></header>
+          <p class="arena-q"><b>mitigate</b> nimani anglatadi?</p>
+          <div class="arena-options" id="arena-quiz">
+            <button type="button" data-ok="0">kuchaytirmoq</button>
+            <button type="button" data-ok="1">yumshatmoq</button>
+            <button type="button" data-ok="0">kechiktirmoq</button>
+            <button type="button" data-ok="0">e'tiborsiz qoldirmoq</button>
+          </div>
+          <p class="arena-verdict" id="arena-verdict" aria-live="polite">Javobni tanlang.</p>
+        </article>
+        <article class="arena-tile" style="--c: var(--emerald)">
+          <header><i class="fa-solid fa-puzzle-piece"></i><h3>Juftlash</h3></header>
+          <div class="arena-pairs">
+            <span class="is-done">mitigate</span><span class="is-done">yumshatmoq</span>
+            <span class="is-picked">scarce</span><span>muhim</span>
+            <span>vital</span><span>kam</span>
+          </div>
+        </article>
+        <article class="arena-tile" style="--c: var(--saffron)">
+          <header><i class="fa-solid fa-pen-nib"></i><h3>Kontekst</h3></header>
+          <p class="arena-gap">New rules aim to <span>mitigate</span> the effects of traffic on city air.</p>
+        </article>
+        <article class="arena-tile arena-tile--wide" style="--c: var(--cobalt-soft)">
+          <header><i class="fa-solid fa-keyboard"></i><h3>Yozish</h3></header>
+          <p class="arena-hint">yumshatmoq</p>
+          <p class="arena-type" aria-label="mitigate"><span>m</span><span>i</span><span>t</span><span>i</span><span class="is-caret"></span><span></span><span></span><span></span></p>
+        </article>
+        <article class="arena-tile arena-tile--wide" style="--c: var(--magenta-hi)">
+          <header><i class="fa-solid fa-bolt"></i><h3>Tezlik</h3><span class="arena-timer">0:42</span></header>
+          <p class="arena-rush"><b>mitigate</b> = <span>yumshatmoq</span>?</p>
+          <div class="arena-rush-btns" aria-hidden="true"><span class="is-yes"><i class="fa-solid fa-check"></i></span><span class="is-no"><i class="fa-solid fa-xmark"></i></span></div>
+          <div class="arena-bar" aria-hidden="true"><span></span></div>
+        </article>
+      </div>
+    </section>
+
     <section class="atlas-section">
       <h2 class="atlas-h2">Har takrorlash so'zni uzoqroqqa mustahkamlaydi.</h2>
       <p class="atlas-sub">Sayt keyingi sanani o'zi tavsiya qiladi: avval ertaga, keyin oraliq kengayib boradi.</p>
@@ -943,6 +1093,19 @@
       </div>
     </section>
 
+
+    <section class="atlas-section atlas-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="atlas-h2">Ko'p so'raladigan savollar</h2>
+      <div class="faq-list">
+        <details><summary>Bu pullikmi?</summary><p>Yo'q. Profil, barcha o'yinlar va takrorlash rejasi bepul.</p></details>
+        <details><summary>Qaysi so'zlarni qo'shsam bo'ladi?</summary><p>Istalganini: ustoz bergan ro'yxat, Cambridge kitobidagi so'zlar yoki o'zingiz yig'gan lug'at. Ro'yxatni "apple - olma" ko'rinishida joylang yoki kitob sahifasini suratga oling, sayt so'zlarni o'zi ajratib oladi.</p></details>
+        <details><summary>Tarjima, talaffuz va misollarni kim yozadi?</summary><p>Sayt har bir so'zga talaffuz, inglizcha ta'rif va misol gapni o'zi qo'shadi. Agar ro'yxatda o'z tarjimangizni yozgan bo'lsangiz, u o'zgarmasdan qoladi.</p></details>
+        <details><summary>Telefonda ishlaydimi?</summary><p>Ha. Ilova o'rnatish shart emas: sayt telefon brauzerida ham, kompyuterda ham ishlaydi.</p></details>
+        <details><summary>Natijalarim yo'qolib qolmaydimi?</summary><p>Profil ochsangiz lug'atlar, XP va natijalar bulutda saqlanadi va istalgan qurilmada ochiladi. Ro'yxatdan o'tmasdan sinab ko'rsangiz, ma'lumot faqat shu qurilmada qoladi.</p></details>
+        <details><summary>Rus tilida ishlatsa bo'ladimi?</summary><p>Ha. Yuqoridagi UZ / RU tugmasi bilan tilni almashtiring: menyular ham, so'zlarning tarjimasi ham tanlangan tilda chiqadi.</p></details>
+      </div>
+    </section>
+
     <section class="atlas-close">
       <div class="atlas-close-mascot mascot">__MASCOT__</div>
       <h2 class="atlas-h2">Bugungi ro'yxatingizdan boshlang.</h2>
@@ -952,6 +1115,27 @@
         <button onclick="continueAsGuest()" class="atlas-ghost">Avval sinab ko'raman</button>
       </div>
     </section>
+
+    <footer class="atlas-foot">
+      <div class="atlas-foot-row">
+        <div class="flex items-center gap-3">
+          <span class="atlas-logo" aria-hidden="true"><i class="fa-solid fa-bolt-lightning"></i></span>
+          <span class="atlas-wordmark atlas-wordmark--foot">IELTS Vocab Arena</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="atlas-lang" role="group" aria-label="Til · Язык" data-no-i18n>
+            <button type="button" data-intro-lang="uz" onclick="setLanguage('uz')">UZ</button>
+            <button type="button" data-intro-lang="ru" onclick="setLanguage('ru')">RU</button>
+          </div>
+          <button onclick="openAuth('login')" class="atlas-ghost atlas-ghost--sm">Kirish</button>
+        </div>
+      </div>
+      <p class="atlas-foot-legal">IELTS — British Council, IDP va Cambridge University Press &amp; Assessment'ning ro'yxatdan o'tgan savdo belgisi. Bu sayt ular bilan bog'liq emas.</p>
+    </footer>
+
+    <div class="atlas-dock" id="atlas-dock" aria-hidden="true">
+      <button onclick="openAuth('signup')" class="atlas-cta" tabindex="-1">Bepul boshlash <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
   </div>
 
   <!-- ============ KIRISH / RO'YXATDAN O'TISH ============ -->
@@ -4993,6 +5177,28 @@
       if (Account.get()) { try { await Promise.race([cloudPush(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {} }
       location.reload();
     }
+    (function introDemo() {
+      const quiz = document.getElementById('arena-quiz'), verdict = document.getElementById('arena-verdict');
+      if (quiz) {
+        const reset = () => { quiz.querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('is-right', 'is-wrong'); }); verdict.textContent = 'Javobni tanlang.'; };
+        quiz.addEventListener('click', e => {
+          const b = e.target.closest('button'); if (!b || b.disabled) return;
+          if (b.dataset.ok === '1') {
+            b.classList.add('is-right'); quiz.querySelectorAll('button').forEach(x => x.disabled = true);
+            verdict.textContent = "To'g'ri! +10 XP. ";
+            const again = document.createElement('button'); again.type = 'button'; again.textContent = 'Yana'; again.onclick = reset; verdict.appendChild(again);
+          } else { b.classList.add('is-wrong'); b.disabled = true; verdict.textContent = "Yana bir urinib ko'ring."; }
+        });
+      }
+      const intro = document.getElementById('intro'), dock = document.getElementById('atlas-dock');
+      const heroCta = intro && intro.querySelector('.atlas-hero .atlas-cta'), closeSec = intro && intro.querySelector('.atlas-close');
+      if (intro && dock && heroCta && closeSec && 'IntersectionObserver' in window) {
+        let heroOut = false, closeIn = false;
+        const sync = () => { const on = heroOut && !closeIn; dock.classList.toggle('is-on', on); dock.setAttribute('aria-hidden', String(!on)); dock.querySelector('button').tabIndex = on ? 0 : -1; };
+        new IntersectionObserver(([en]) => { heroOut = !en.isIntersecting && en.boundingClientRect.top < 0; sync(); }, { root: intro }).observe(heroCta);
+        new IntersectionObserver(([en]) => { closeIn = en.isIntersecting; sync(); }, { root: intro }).observe(closeSec);
+      }
+    })();
     document.querySelectorAll('[data-intro-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.introLang === LANG)));
     if (!localStorage.getItem('ielts_lang')) setTimeout(openLangPicker, 0);
     setTimeout(() => ensureNativeMeanings(), 3000);
@@ -5274,7 +5480,8 @@
     function maybeShowIntro() {
       if (Account.get() || localStorage.getItem(INTRO_KEY)) return;
       const box = document.getElementById('intro');
-      box.innerHTML = box.innerHTML.replace('__MASCOT__', mascotSVG('cheer'));
+      const mBox = box.querySelector('.atlas-close-mascot');
+      if (mBox && mBox.innerHTML.includes('__MASCOT__')) mBox.innerHTML = mascotSVG('cheer');
       box.classList.remove('hidden');
       weaveAtlas(document.getElementById('atlas-svg'));
       animateAttr(document.getElementById('ikat-warp-map'), 'scale', 70, 16, 1600);
