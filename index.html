@@ -4597,6 +4597,9 @@
             mergeEnriched(chunk, data.words);
           } catch (err) {
             lastError = err.message;
+            // AI band yoki limit tugagan — qolgan guruhlarni yubormaymiz (ular ham xato beradi).
+            // So'zlar saqlangan, keyin "AI bilan qayta to'ldirish" bilan davom etiladi.
+            if (/juda band|limit|quota/i.test(lastError)) chunks.length = 0;
           }
           done += chunk.length;
           onProgress && onProgress(done, total);
@@ -4946,7 +4949,7 @@
             try {
               const data = await postAI({ mode: 'enrich', words: c.map(word => ({ word })) });
               (data.words || []).forEach(r => { if (r && r.word && r.ru_meaning) got.set(String(r.word).toLowerCase().trim(), String(r.ru_meaning)); });
-            } catch (_) { /* keyingi safar */ }
+            } catch (_) { chunks.length = 0; /* xato — qolganini keyingi ochilishda */ }
           }
         };
         await Promise.all([worker(), worker()]);

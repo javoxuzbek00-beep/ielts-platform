@@ -267,12 +267,9 @@ async function callGemini(apiKey, parts, mode) {
       let useThinking = !noThinkingConfig.has(model);
       let { response, data } = await requestModel(apiKey, model, parts, useThinking);
 
-      // Gemini vaqtincha band (503/429) — qisqa kutib, bir marta qayta urinamiz
-      if (response.status === 503 || response.status === 429) {
-        await new Promise(r => setTimeout(r, 1500));
-        ({ response, data } = await requestModel(apiKey, model, parts, useThinking));
-      }
-
+      // Band (503) yoki limit (429) bo'lsa — shu modelni qayta so'ramaymiz: bu faqat limitni
+      // yeydi. Har modelning o'z limiti bor, shuning uchun keyingi modelga bir marta o'tamiz.
+      // Natija: bitta so'rov ko'pi bilan 2 ta Gemini chaqiruvi (avval 4 ta edi).
       // Model "thinkingConfig" ni tanimasa — eslab qolamiz va usiz qayta so'raymiz
       if (useThinking && response.status === 400 && /think/i.test(data?.error?.message || '')) {
         noThinkingConfig.add(model);
