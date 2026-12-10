@@ -325,7 +325,7 @@ async function enrichWithCache(apiKey, words, mode) {
 // REJIMLAR
 // ==========================================
 async function handleScan(apiKey, image, pickRaw, res) {
-  const pick = pickRaw === 'marked' ? 'marked' : 'auto';
+  const pick = 'marked'; // AI o'zi tanlash rejimi olib tashlangan
   let cleanBase64 = image;
   let mimeType = 'image/jpeg';
   if (image.includes(';base64,')) {

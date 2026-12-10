@@ -710,7 +710,7 @@
         <button data-addmode="scan" onclick="showAddPane('scan')" class="mode-card" style="--accent: 34 211 238">
           <span class="nav-ic"><i class="fa-solid fa-camera"></i></span>
           <span class="block font-black text-sm text-white mt-2">Rasmdan skanerlash</span>
-          <span class="block text-[11px] text-slate-400 mt-0.5">Kitob sahifasidan</span>
+          <span class="block text-[11px] text-slate-400 mt-0.5">Belgilangan so'zlar</span>
         </button>
       </div>
 
@@ -721,23 +721,25 @@
           <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl shadow-xl shadow-blue-500/10">
             <i class="fa-solid fa-camera"></i>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-white text-balance">Sahifani suratga oling — so'zlarni AI ajratib beradi</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-white text-balance">Belgilagan so'zlaringizni suratga oling</h2>
           <p class="text-sm text-slate-400 leading-relaxed text-pretty">
-            Kitob yoki Cambridge Reading sahifasini rasmga olsangiz bas. AI matnni o'qib, siz uchun yodlashga arziydigan so'zlarni tanlaydi: talaffuzi, ta'rifi, o'zbekcha tarjimasi va kitobdagi asl gapi bilan. So'zlar soni sahifaga qarab o'zgaradi: oddiy sahifadan bir nechta, murakkab matndan 40 tagacha chiqadi.
+            Kitob yoki Cambridge Reading sahifasidagi kerakli so'zlarni marker bilan bo'yang, tagiga chizing yoki aylantiring, keyin sahifani suratga oling. AI faqat siz belgilagan so'zlarni oladi va ularga talaffuz, ta'rif, o'zbekcha tarjima hamda kitobdagi asl gapni qo'shadi.
           </p>
 
-          <!-- Qaysi so'zlar olinsin -->
-          <div class="grid sm:grid-cols-2 gap-3 text-left pt-2" role="radiogroup" aria-label="Qaysi so'zlar olinsin">
-            <button type="button" data-pick="auto" onclick="setScanPick('auto')" role="radio" class="scan-pick p-4 rounded-2xl border-2 transition">
-              <p class="text-sm font-black text-white"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-blue-300"></i> AI o'zi tanlasin</p>
-              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Sahifadagi barcha muhim akademik so'zlar. Hech narsa belgilash shart emas.</p>
-            </button>
-            <button type="button" data-pick="marked" onclick="setScanPick('marked')" role="radio" class="scan-pick p-4 rounded-2xl border-2 transition">
-              <p class="text-sm font-black text-white"><i class="fa-solid fa-highlighter mr-1.5 text-amber-300"></i> Men belgilagan so'zlar</p>
-              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Marker bilan bo'yagan, tagiga chizgan yoki aylantirgan so'zlaringizgina olinadi.</p>
-            </button>
-          </div>
-          <p id="scan-pick-tip" class="text-[11px] text-slate-400"></p>
+          <ol class="grid sm:grid-cols-3 gap-3 text-left pt-2">
+            <li class="p-4 rounded-2xl border border-slate-800 bg-slate-950/60">
+              <p class="text-sm font-black text-white"><i class="fa-solid fa-highlighter mr-1.5 text-amber-300"></i> Belgilang</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Marker, tagiga chiziq yoki doira: qaysi biri bo'lsa ham bo'ladi.</p>
+            </li>
+            <li class="p-4 rounded-2xl border border-slate-800 bg-slate-950/60">
+              <p class="text-sm font-black text-white"><i class="fa-solid fa-camera mr-1.5 text-blue-300"></i> Suratga oling</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Sahifa to'liq va yorug' tushsin, belgilar aniq ko'rinsin.</p>
+            </li>
+            <li class="p-4 rounded-2xl border border-slate-800 bg-slate-950/60">
+              <p class="text-sm font-black text-white"><i class="fa-solid fa-layer-group mr-1.5 text-emerald-300"></i> To'plam tayyor</p>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Belgilangan so'zlardan yangi to'plam yaratiladi, 40 tagacha.</p>
+            </li>
+          </ol>
 
           <div class="pt-2">
             <label class="cursor-pointer inline-flex items-center gap-3 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 font-extrabold rounded-2xl shadow-lg shadow-black/30 transition active:scale-[0.97] text-white">
@@ -3208,28 +3210,11 @@
     });
 
     // ==========================================
-    // SKANER: sahifadagi muhim so'zlar (AI tanlaydi) yoki o'quvchi belgilagan so'zlar
+    // SKANER: o'quvchi belgilagan so'zlar
     // ==========================================
-    let scanPick = (stats.prefs && stats.prefs.scanPick) || 'auto';
-    function setScanPick(pick) {
-      scanPick = pick === 'marked' ? 'marked' : 'auto';
-      stats.prefs = stats.prefs || {};
-      stats.prefs.scanPick = scanPick;
-      saveStats();
-      document.querySelectorAll('.scan-pick').forEach(b => {
-        const on = b.dataset.pick === scanPick;
-        b.setAttribute('aria-checked', on ? 'true' : 'false');
-        b.classList.toggle('border-blue-500', on && scanPick === 'auto');
-        b.classList.toggle('border-amber-400', on && scanPick === 'marked');
-        b.classList.toggle('bg-slate-800/60', on);
-        b.classList.toggle('border-slate-800', !on);
-        b.classList.toggle('bg-slate-950/60', !on);
-      });
-      const tip = document.getElementById('scan-pick-tip');
-      if (tip) tip.innerText = scanPick === 'marked'
-        ? "Kerakli so'zlarni marker bilan bo'yang yoki tagiga chizing, keyin sahifani suratga oling. Faqat shular olinadi."
-        : "AI sahifadagi barcha muhim so'zlarni oladi — sahifaga qarab bir nechtadan 40 tagacha.";
-    }
+    // Skaner faqat o'quvchi belgilagan so'zlarni oladi
+    const scanPick = 'marked';
+    function setScanPick() {}
 
     function compressImage(file, callback) {
       const reader = new FileReader();
