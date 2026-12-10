@@ -15,7 +15,8 @@
 //   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi, ko'pi bilan 2 kun saqlanadi).
 //   - O'chirilgan to'plam (data.deleted) zaxira nusxalardan ham olib tashlanadi.
 //
-// O'quvchilarning fikr-mulohazasi public.feedback jadvaliga yoziladi (faqat egasi Supabase'da o'qiydi).
+// O'quvchilarning fikr-mulohazasi: Telegram'ga darhol yuboriladi (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)
+// va/yoki public.feedback jadvaliga yoziladi. Ikkalasidan biri sozlangan bo'lsa yetarli.
 //
 // action: check | google_url | me | signup | login | refresh | load | save | versions | version | feedback
 
@@ -345,43 +346,87 @@ async function save(cfg, body) {
 // Kirmagan (mehmon) o'quvchi ham yozishi mumkin. IP o'zi saqlanmaydi — faqat tuzli xeshi (soatiga 5 ta xabar chegarasi uchun).
 const FEEDBACK_KINDS = ['idea', 'bug', 'other'];
 const FEEDBACK_PER_HOUR = 5;
+const KIND_LABEL = { idea: '💡 Taklif', bug: '🐞 Xato', other: '💬 Boshqa' };
+const feedbackHits = new Map(); // Supabase jadvali bo'lmasa ham ishlaydigan zaxira chegara (bitta server nusxasi ichida)
+
+function telegramConfig() {
+  const token = cleanSecret(process.env.TELEGRAM_BOT_TOKEN);
+  const chat = cleanSecret(process.env.TELEGRAM_CHAT_ID);
+  return token && chat ? { token, chat } : null;
+}
+const tgEsc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+async function sendTelegram(tg, fb) {
+  const lines = [
+    `<b>${KIND_LABEL[fb.kind]}</b> · ${fb.lang.toUpperCase()}${fb.page ? ' · ' + tgEsc(fb.page) : ''}`,
+    '',
+    tgEsc(fb.message),
+    '',
+    fb.login ? `👤 @${tgEsc(fb.login)}` : '👤 mehmon',
+    fb.contact ? `📞 ${tgEsc(fb.contact)}` : ''
+  ].filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''));
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${tg.token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: tg.chat, text: lines.join('\n').slice(0, 4000), parse_mode: 'HTML', disable_web_page_preview: true }),
+      signal: ctrl.signal
+    });
+    if (!res.ok) console.error(JSON.stringify({ tag: 'feedback_telegram_failed', status: res.status }));
+    return res.ok;
+  } catch (_) {
+    console.error(JSON.stringify({ tag: 'feedback_telegram_failed', status: 0 }));
+    return false;
+  } finally { clearTimeout(t); }
+}
+
 async function feedback(cfg, body, req) {
   const message = String(body.message || '').replace(/\u0000/g, '').trim().slice(0, 2000);
   if (message.length < 3) return [400, { error: 'Xabar juda qisqa' }];
   const kind = FEEDBACK_KINDS.includes(body.kind) ? body.kind : 'other';
   const contact = String(body.contact || '').trim().slice(0, 80);
+  const tg = telegramConfig();
   let user = null;
   if (body.access_token) { try { user = await userFromToken(cfg, body.access_token); } catch (_) { user = null; } }
   const headers = (req && req.headers) || {};
   const ip = String(headers['x-forwarded-for'] || headers['x-real-ip'] || '').split(',')[0].trim();
   const ipHash = createHash('sha256').update(ip + '|' + cfg.key.slice(-16)).digest('hex').slice(0, 32);
 
-  const since = new Date(Date.now() - 3600 * 1000).toISOString();
+  // Chegara: avval shu server nusxasidagi hisob, keyin (jadval bo'lsa) Supabase'dagi hisob
+  const now = Date.now();
+  const hits = (feedbackHits.get(ipHash) || []).filter(x => now - x < 3600 * 1000);
+  const tooMany = [429, { error: "Juda ko'p xabar yubordingiz. Birozdan keyin yozing." }];
+  if (hits.length >= FEEDBACK_PER_HOUR) return tooMany;
+  const since = new Date(now - 3600 * 1000).toISOString();
   const recent = await sb(cfg, `/rest/v1/feedback?ip_hash=eq.${ipHash}&created_at=gte.${encodeURIComponent(since)}&select=id`, { headers: serviceHeaders(cfg) });
-  if (!recent.ok) {
-    console.error(JSON.stringify({ tag: 'feedback_read_failed', status: recent.status }));
+  const hasTable = recent.ok;
+  if (!hasTable && !tg) {
+    console.error(JSON.stringify({ tag: 'feedback_not_configured', status: recent.status }));
     return [503, { error: "Fikr qabul qilish hali sozlanmagan" }];
   }
-  if (Array.isArray(recent.data) && recent.data.length >= FEEDBACK_PER_HOUR) {
-    return [429, { error: "Juda ko'p xabar yubordingiz. Birozdan keyin yozing." }];
-  }
-  const r = await sb(cfg, '/rest/v1/feedback', {
-    method: 'POST',
-    headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }),
-    body: JSON.stringify({
-      kind, message, contact,
-      user_id: user ? user.id : null,
-      login: user ? userOut(user).login : null,
-      lang: body.lang === 'ru' ? 'ru' : 'uz',
-      page: String(body.page || '').slice(0, 30),
-      ua: String(headers['user-agent'] || '').slice(0, 160),
-      ip_hash: ipHash
-    })
-  });
-  if (!r.ok) {
-    console.error(JSON.stringify({ tag: 'feedback_save_failed', status: r.status }));
-    return [500, { error: "Xabarni saqlab bo'lmadi. Birozdan keyin qayta urinib ko'ring." }];
-  }
+  if (hasTable && Array.isArray(recent.data) && recent.data.length >= FEEDBACK_PER_HOUR) return tooMany;
+  hits.push(now); feedbackHits.set(ipHash, hits);
+  if (feedbackHits.size > 5000) feedbackHits.clear();
+
+  const fb = {
+    kind, message, contact,
+    user_id: user ? user.id : null,
+    login: user ? userOut(user).login : null,
+    lang: body.lang === 'ru' ? 'ru' : 'uz',
+    page: String(body.page || '').slice(0, 30),
+    ua: String(headers['user-agent'] || '').slice(0, 160),
+    ip_hash: ipHash
+  };
+  const [sent, stored] = await Promise.all([
+    tg ? sendTelegram(tg, fb) : Promise.resolve(false),
+    hasTable
+      ? sb(cfg, '/rest/v1/feedback', { method: 'POST', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }), body: JSON.stringify(fb) })
+          .then(r => { if (!r.ok) console.error(JSON.stringify({ tag: 'feedback_save_failed', status: r.status })); return r.ok; })
+      : Promise.resolve(false)
+  ]);
+  if (!sent && !stored) return [500, { error: "Xabarni saqlab bo'lmadi. Birozdan keyin qayta urinib ko'ring." }];
   return [200, { ok: true }];
 }
 

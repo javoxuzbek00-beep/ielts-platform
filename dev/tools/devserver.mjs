@@ -42,6 +42,7 @@ globalThis.fetch = async (url, opts = {}) => {
   url = String(url);
   if (!url.startsWith('http://fake.supabase')) {
     if (url.includes('generativelanguage')) return json(503, { error: { message: 'offline test' } });
+    if (url.startsWith('https://api.telegram.org/')) { (db.telegram ||= []).push(JSON.parse(opts.body || '{}')); return json(200, { ok: true }); }
     return realFetch(url, opts);
   }
   const u = new URL(url);
