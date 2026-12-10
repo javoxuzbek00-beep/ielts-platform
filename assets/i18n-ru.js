@@ -384,6 +384,7 @@ window.I18N_RU = {
   "Endi yangi so'zlarni yodlash": "Теперь учим новые слова",
   "Keyin yangi so'zlarni yodlaymiz.": "Потом выучим новые слова.",
   "Keyingi qadam:": "Следующий шаг:",
+  "# ta so'z yodlash uchun tayyor.": "# {слово готово|слова готовы|слов готово} к изучению.",
   "# ta so'z yodlash uchun tayyor. #": "# {слово готово|слова готовы|слов готово} к изучению. #",
   "# ta so'z rejaga qo'shildi!": "В план добавлено # {слово|слова|слов}!",
   "· # ta yodlash sessiyasi": "· # {сессия|сессии|сессий} изучения",
