@@ -69,7 +69,7 @@ globalThis.fetch = async (url, opts = {}) => {
     return user ? json(200, user) : json(401, {});
   }
   const table = p.replace('/rest/v1/', '');
-  const rows = table === 'user_data' ? db.user_data : table === 'user_data_versions' ? db.versions : db.cache;
+  const rows = table === 'user_data' ? db.user_data : table === 'user_data_versions' ? db.versions : table === 'feedback' ? (db.feedback ||= []) : db.cache;
   const f = parseFilters(u.searchParams);
   const sel = u.searchParams.get('select');
   if (method === 'GET') {
@@ -83,6 +83,7 @@ globalThis.fetch = async (url, opts = {}) => {
       if (db.user_data.find(r => r.user_id === body.user_id)) return json(409, { code: '23505' });
       const row = { ...body, updated_at: nowIso() }; db.user_data.push(row); return json(201, [project(row, sel)]);
     }
+    if (table === 'feedback') { db.feedback.push({ id: (db.feedback.length + 1), created_at: nowIso(), ...body }); return json(201); }
     if (table === 'user_data_versions') { db.versions.push({ id: db.vid++, saved_at: nowIso(), ...body }); return json(201); } // saved_at berilsa o'shani oladi
     return json(201);
   }

@@ -15,7 +15,11 @@
 //   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi, ko'pi bilan 2 kun saqlanadi).
 //   - O'chirilgan to'plam (data.deleted) zaxira nusxalardan ham olib tashlanadi.
 //
-// action: check | google_url | me | signup | login | refresh | load | save | versions | version
+// O'quvchilarning fikr-mulohazasi public.feedback jadvaliga yoziladi (faqat egasi Supabase'da o'qiydi).
+//
+// action: check | google_url | me | signup | login | refresh | load | save | versions | version | feedback
+
+import { createHash } from 'node:crypto';
 
 const LOGIN_RE = /^[a-z0-9_.]{3,24}$/;
 const EMAIL_DOMAIN = 'users.ielts-arena.app';
@@ -337,6 +341,50 @@ async function save(cfg, body) {
   return [200, { ok: true, saved_at: (row && row.updated_at) || savedAt }];
 }
 
+// ---------- Fikr-mulohaza ----------
+// Kirmagan (mehmon) o'quvchi ham yozishi mumkin. IP o'zi saqlanmaydi — faqat tuzli xeshi (soatiga 5 ta xabar chegarasi uchun).
+const FEEDBACK_KINDS = ['idea', 'bug', 'other'];
+const FEEDBACK_PER_HOUR = 5;
+async function feedback(cfg, body, req) {
+  const message = String(body.message || '').replace(/\u0000/g, '').trim().slice(0, 2000);
+  if (message.length < 3) return [400, { error: 'Xabar juda qisqa' }];
+  const kind = FEEDBACK_KINDS.includes(body.kind) ? body.kind : 'other';
+  const contact = String(body.contact || '').trim().slice(0, 80);
+  let user = null;
+  if (body.access_token) { try { user = await userFromToken(cfg, body.access_token); } catch (_) { user = null; } }
+  const headers = (req && req.headers) || {};
+  const ip = String(headers['x-forwarded-for'] || headers['x-real-ip'] || '').split(',')[0].trim();
+  const ipHash = createHash('sha256').update(ip + '|' + cfg.key.slice(-16)).digest('hex').slice(0, 32);
+
+  const since = new Date(Date.now() - 3600 * 1000).toISOString();
+  const recent = await sb(cfg, `/rest/v1/feedback?ip_hash=eq.${ipHash}&created_at=gte.${encodeURIComponent(since)}&select=id`, { headers: serviceHeaders(cfg) });
+  if (!recent.ok) {
+    console.error(JSON.stringify({ tag: 'feedback_read_failed', status: recent.status }));
+    return [503, { error: "Fikr qabul qilish hali sozlanmagan" }];
+  }
+  if (Array.isArray(recent.data) && recent.data.length >= FEEDBACK_PER_HOUR) {
+    return [429, { error: "Juda ko'p xabar yubordingiz. Birozdan keyin yozing." }];
+  }
+  const r = await sb(cfg, '/rest/v1/feedback', {
+    method: 'POST',
+    headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }),
+    body: JSON.stringify({
+      kind, message, contact,
+      user_id: user ? user.id : null,
+      login: user ? userOut(user).login : null,
+      lang: body.lang === 'ru' ? 'ru' : 'uz',
+      page: String(body.page || '').slice(0, 30),
+      ua: String(headers['user-agent'] || '').slice(0, 160),
+      ip_hash: ipHash
+    })
+  });
+  if (!r.ok) {
+    console.error(JSON.stringify({ tag: 'feedback_save_failed', status: r.status }));
+    return [500, { error: "Xabarni saqlab bo'lmadi. Birozdan keyin qayta urinib ko'ring." }];
+  }
+  return [200, { ok: true }];
+}
+
 async function versions(cfg, body) {
   const user = await userFromToken(cfg, body.access_token);
   if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
@@ -374,7 +422,7 @@ export default async function handler(req, res) {
   }
   if (!cfg) return res.status(503).json({ error: "Profil xizmati hali sozlanmagan" });
 
-  const actions = { google_url: googleUrl, me, signup, login, refresh, load, save, versions, version };
+  const actions = { google_url: googleUrl, me, signup, login, refresh, load, save, versions, version, feedback };
   const fn = actions[body.action];
   if (!fn) return res.status(400).json({ error: "Noma'lum amal" });
 

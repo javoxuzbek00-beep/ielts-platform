@@ -637,6 +637,12 @@
     @keyframes rv-cloth { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
     @keyframes rv-up { from { opacity: 0; transform: translateY(108%); } to { opacity: 1; transform: none; } }
     @keyframes rv-soft { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .fb-kind { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .75rem .4rem; border-radius: 1rem; border: 2px solid #334155; background: #020617; color: #cbd5e1; font-weight: 900; font-size: .8rem; transition: border-color .2s, color .2s, background-color .2s; }
+    .fb-kind i { font-size: 1rem; color: #94a3b8; transition: color .2s; }
+    .fb-kind:hover { border-color: #64748b; }
+    .fb-kind:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+    .fb-kind[aria-checked="true"] { border-color: #fcd34d; background: rgba(252,211,77,.08); color: #fff; }
+    .fb-kind[aria-checked="true"] i { color: #fcd34d; }
     .lang-gate { background: radial-gradient(120% 80% at 50% 30%, #22184a 0%, #140d29 50%, #0b0716 100%); }
     .lang-gate-deck { margin-bottom: 1.4rem; }
     .lang-gate-title { font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -.03em; color: #f7f0ff; }
@@ -910,6 +916,15 @@
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
           </button>
         </div>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center gap-4">
+        <span class="w-11 h-11 shrink-0 rounded-2xl bg-amber-300/10 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-comment-dots"></i></span>
+        <div class="flex-1 min-w-0">
+          <p class="font-black text-white text-sm">Taklif yoki xato bormi?</p>
+          <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Saytni siz uchun yaxshilaymiz. Har bir xabarni o'qiymiz.</p>
+        </div>
+        <button onclick="openFeedback()" class="shrink-0 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-pen mr-1.5"></i> Fikr bildirish</button>
       </div>
     </section>
 
@@ -1381,6 +1396,42 @@
       <button type="button" id="lang-start" onclick="startWithLanguage()" class="lang-start"><span id="lang-start-text">Boshlash</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       <p id="lang-note" class="text-[11px] text-slate-500">Keyin profil oynasidan o'zgartirish mumkin</p>
     </div>
+  </div>
+
+  <div id="fb-modal" class="hidden fixed inset-0 z-[85] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if (event.target === this) closeFeedback()" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+    <form id="fb-form" onsubmit="submitFeedback(event)" class="bg-slate-900 border border-slate-700/80 rounded-[2rem] p-6 sm:p-8 max-w-md w-full shadow-2xl animate-pop my-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="fb-title" class="text-2xl font-black text-white">Fikringizni yozing</h3>
+          <p class="text-sm text-slate-400 mt-1">Taklif, xato yoki savol bo'lsa, shu yerga yozing.</p>
+        </div>
+        <button type="button" onclick="closeFeedback()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="fb-fields" class="space-y-4">
+        <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Xabar turi">
+          <button type="button" role="radio" data-fb-kind="idea" onclick="setFbKind('idea')" class="fb-kind"><i class="fa-solid fa-lightbulb"></i><span>Taklif</span></button>
+          <button type="button" role="radio" data-fb-kind="bug" onclick="setFbKind('bug')" class="fb-kind"><i class="fa-solid fa-bug"></i><span>Xato</span></button>
+          <button type="button" role="radio" data-fb-kind="other" onclick="setFbKind('other')" class="fb-kind"><i class="fa-solid fa-comment"></i><span>Boshqa</span></button>
+        </div>
+        <label class="block">
+          <span class="sr-only">Xabar</span>
+          <textarea id="fb-message" rows="5" maxlength="2000" required oninput="fbCount()" class="w-full p-3.5 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-300 outline-none text-sm text-white placeholder-slate-500 resize-y" placeholder="Masalan: o'yinlarda vaqt tezroq tugayapti..."></textarea>
+          <span class="flex justify-end text-[11px] text-slate-500 mt-1"><span id="fb-count" data-no-i18n>0</span>&nbsp;/ 2000</span>
+        </label>
+        <label class="block">
+          <span class="block text-xs font-black text-slate-300 mb-1.5">Javob uchun aloqa <span class="font-bold text-slate-500">(ixtiyoriy)</span></span>
+          <input id="fb-contact" type="text" maxlength="80" autocomplete="off" class="w-full p-3 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-300 outline-none text-sm text-white placeholder-slate-500" placeholder="Telegram @username yoki telefon">
+        </label>
+        <p id="fb-error" class="hidden text-sm font-bold text-rose-300" role="alert"></p>
+        <button id="fb-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-black transition disabled:opacity-60"><i class="fa-solid fa-paper-plane mr-1.5"></i> <span id="fb-submit-text">Yuborish</span></button>
+      </div>
+      <div id="fb-done" class="hidden text-center py-4 space-y-3" role="status">
+        <span class="mx-auto w-14 h-14 rounded-2xl bg-emerald-400/10 text-emerald-300 flex items-center justify-center text-2xl"><i class="fa-solid fa-check"></i></span>
+        <p class="font-black text-white text-lg">Rahmat! Xabaringiz yetib bordi.</p>
+        <p class="text-sm text-slate-400">Har bir xabarni o'qib chiqamiz.</p>
+        <button type="button" onclick="closeFeedback()" class="mt-2 px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition">Yopish</button>
+      </div>
+    </form>
   </div>
 
   <div id="auth-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if (event.target === this) closeAuth()">
@@ -5931,6 +5982,48 @@
       document.getElementById('auth-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById(signup ? 'auth-name' : 'auth-login').focus(), 50);
     }
+    // ---------- Fikr-mulohaza ----------
+    let fbKind = 'idea', fbBusy = false;
+    function setFbKind(k) {
+      fbKind = ['idea', 'bug', 'other'].includes(k) ? k : 'other';
+      document.querySelectorAll('[data-fb-kind]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fbKind === fbKind)));
+    }
+    function fbCount() { document.getElementById('fb-count').textContent = document.getElementById('fb-message').value.length; }
+    function openFeedback() {
+      document.getElementById('fb-fields').classList.remove('hidden');
+      document.getElementById('fb-done').classList.add('hidden');
+      document.getElementById('fb-error').classList.add('hidden');
+      setFbKind('idea'); fbCount();
+      document.getElementById('fb-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('fb-message').focus(), 60);
+    }
+    function closeFeedback() { document.getElementById('fb-modal').classList.add('hidden'); }
+    async function submitFeedback(e) {
+      e.preventDefault();
+      if (fbBusy) return;
+      const msgEl = document.getElementById('fb-message'), err = document.getElementById('fb-error'), btn = document.getElementById('fb-submit');
+      const message = msgEl.value.trim();
+      err.classList.add('hidden');
+      if (message.length < 3) { err.textContent = 'Xabar juda qisqa'; err.classList.remove('hidden'); msgEl.focus(); return; }
+      fbBusy = true; btn.disabled = true;
+      document.getElementById('fb-submit-text').textContent = 'Yuborilmoqda…';
+      try {
+        let token = null;
+        if (Account.get()) { try { const sess = await validSession(); token = sess && sess.access_token; } catch (_) { token = null; } }
+        await authApi('feedback', { kind: fbKind, message, contact: document.getElementById('fb-contact').value.trim(), lang: LANG, page: currentTab, access_token: token || undefined });
+        msgEl.value = ''; document.getElementById('fb-contact').value = ''; fbCount();
+        document.getElementById('fb-fields').classList.add('hidden');
+        document.getElementById('fb-done').classList.remove('hidden');
+      } catch (ex) {
+        err.textContent = ex.message || 'Server xatosi';
+        err.classList.remove('hidden');
+      } finally {
+        fbBusy = false; btn.disabled = false;
+        document.getElementById('fb-submit-text').textContent = 'Yuborish';
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('fb-modal').classList.contains('hidden')) closeFeedback(); });
+
     function closeAuth() { document.getElementById('auth-modal').classList.add('hidden'); }
     function togglePassVis() {
       const inp = document.getElementById('auth-pass');
@@ -6065,6 +6158,7 @@
           <p class="mt-2 text-[11px] text-slate-500">Nusxalar 2 kun saqlanadi, keyin o'zi o'chadi.</p>
         </details>
         <p class="text-[11px] text-slate-400 mt-3">Har bir o'zgarish avtomatik saqlanadi. Boshqa qurilmada shu profil bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
+        <button onclick="closeProfile(); openFeedback()" class="mt-3 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-comment-dots mr-1.5"></i> Fikr bildirish</button>
         <button onclick="logout()" class="mt-4 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
     }
 
