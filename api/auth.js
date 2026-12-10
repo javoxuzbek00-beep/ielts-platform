@@ -12,7 +12,7 @@
 //   - Optimistik versiya: klient oxirgi ko'rgan updated_at ("base") ni yuboradi. Bulut undan keyin
 //     o'zgargan bo'lsa — 409 + bulutdagi ma'lumot qaytadi, klient birlashtirib qayta yuboradi.
 //   - Bo'sh / keskin kichik ma'lumot bulutdagi to'la ma'lumot ustiga yozilmaydi (aniq tasdiqsiz).
-//   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi saqlanadi).
+//   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi, ko'pi bilan 2 kun saqlanadi).
 //   - O'chirilgan to'plam (data.deleted) zaxira nusxalardan ham olib tashlanadi.
 //
 // action: check | google_url | me | signup | login | refresh | load | save | versions | version
@@ -92,6 +92,20 @@ const countWords = data => (Array.isArray(data?.decks) ? data.decks : [])
 
 const VERSION_EVERY_MS = 6 * 3600 * 1000;
 const VERSIONS_KEEP = 8;
+const VERSION_TTL_MS = 2 * 24 * 3600 * 1000; // zaxira nusxa 2 kun yashaydi, keyin o'chadi
+const versionCutoff = () => new Date(Date.now() - VERSION_TTL_MS).toISOString();
+
+// 2 kundan eski nusxalar — barcha foydalanuvchilar uchun (kirmay qo'ygan o'quvchilarniki ham) o'chiriladi.
+// Har saqlashda chaqiriladi, lekin bitta server nusxasida 10 daqiqada ko'pi bilan bir marta.
+let lastExpire = 0;
+async function expireVersions(cfg) {
+  if (Date.now() - lastExpire < 10 * 60 * 1000) return;
+  lastExpire = Date.now();
+  await sb(cfg, `/rest/v1/user_data_versions?saved_at=lt.${encodeURIComponent(versionCutoff())}`, {
+    method: 'DELETE',
+    headers: serviceHeaders(cfg, { Prefer: 'return=minimal' })
+  });
+}
 
 async function passwordGrant(cfg, login, password) {
   return sb(cfg, '/auth/v1/token?grant_type=password', {
@@ -202,6 +216,7 @@ async function load(cfg, body) {
 
 // Oldingi holatdan nusxa (6 soatda bir marta), eng eskilari o'chiriladi
 async function snapshot(cfg, userId, data, force = false) {
+  try { await expireVersions(cfg); } catch (_) { /* keyingi safar */ }
   if (!countWords(data)) return;
   const last = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(userId)}&select=id,saved_at&order=saved_at.desc&limit=${VERSIONS_KEEP + 5}`, {
     headers: serviceHeaders(cfg)
@@ -228,16 +243,25 @@ async function purgeDeleted(cfg, userId, ids) {
   const gone = new Set((ids || []).map(String));
   if (!gone.size) return;
   const uid = encodeURIComponent(userId);
-  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&select=id,data`, { headers: serviceHeaders(cfg) });
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&select=id,data,saved_at`, { headers: serviceHeaders(cfg) });
   for (const v of Array.isArray(r.data) ? r.data : []) {
     const decks = v && v.data && Array.isArray(v.data.decks) ? v.data.decks : [];
     const keep = decks.filter(d => !gone.has(String(d && d.id)));
     if (keep.length === decks.length) continue;
     const data = { ...v.data, decks: keep, deleted: [...new Set([...(v.data.deleted || []), ...gone])].slice(-200) };
     const words = countWords(data);
-    await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&id=eq.${Number(v.id)}`, words
-      ? { method: 'PATCH', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }), body: JSON.stringify({ data, words }) }
-      : { method: 'DELETE', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }) });
+    // Jadvalda faqat insert/delete huquqi bor: tozalangan nusxani yangi qator qilib yozamiz (sanasi o'sha), eskisini o'chiramiz
+    if (words) {
+      const ins = await sb(cfg, '/rest/v1/user_data_versions', {
+        method: 'POST',
+        headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }),
+        body: JSON.stringify({ user_id: userId, data, words, saved_at: v.saved_at })
+      });
+      if (!ins.ok) continue; // yozilmasa eskisini ham o'chirmaymiz
+    }
+    await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&id=eq.${Number(v.id)}`, {
+      method: 'DELETE', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' })
+    });
   }
 }
 
@@ -316,7 +340,7 @@ async function save(cfg, body) {
 async function versions(cfg, body) {
   const user = await userFromToken(cfg, body.access_token);
   if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
-  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&select=id,saved_at,words&order=saved_at.desc&limit=${VERSIONS_KEEP}`, {
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&select=id,saved_at,words&saved_at=gte.${encodeURIComponent(versionCutoff())}&order=saved_at.desc&limit=${VERSIONS_KEEP}`, {
     headers: serviceHeaders(cfg)
   });
   return [200, { versions: Array.isArray(r.data) ? r.data : [] }];
@@ -327,7 +351,7 @@ async function version(cfg, body) {
   if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
   const id = Number(body.id);
   if (!Number.isInteger(id)) return [400, { error: "Nusxa topilmadi" }];
-  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&id=eq.${id}&select=data,saved_at`, {
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${encodeURIComponent(user.id)}&id=eq.${id}&saved_at=gte.${encodeURIComponent(versionCutoff())}&select=data,saved_at`, {
     headers: serviceHeaders(cfg)
   });
   const row = Array.isArray(r.data) ? r.data[0] : null;

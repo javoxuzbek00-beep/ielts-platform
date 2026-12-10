@@ -528,6 +528,7 @@ window.I18N_RU = {
   "Bildirishnomalar yoqildi 🔔": "Уведомления включены 🔔",
   "Ikkinchi urinishda topdingiz": "Нашли со второй попытки",
   "Oldingi nusxalar (zaxira)": "Прежние копии (резерв)",
+  "Nusxalar # kun saqlanadi, keyin o'zi o'chadi.": "Копии хранятся # дня, затем удаляются сами.",
   "Uch harakat. Bitta odat.": "Три действия. Одна привычка.",
   "Skanerlanayotgan sahifa": "Сканируемая страница",
   "Gap tuzish yakunlandi!": "Составление фраз завершено!",

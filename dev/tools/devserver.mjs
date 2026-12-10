@@ -30,12 +30,12 @@ function parseFilters(sp) {
   const f = [];
   for (const [k, v] of sp) {
     if (['select', 'order', 'limit', 'on_conflict'].includes(k)) continue;
-    const m = v.match(/^(eq|in)\.(.*)$/s);
+    const m = v.match(/^(eq|in|lt|gte)\.(.*)$/s);
     if (m) f.push([k, m[1], m[2]]);
   }
   return f;
 }
-const match = (row, f) => f.every(([k, op, v]) => op === 'eq' ? String(row[k]) === v : v.replace(/^\(|\)$/g, '').split(',').map(x => x.replace(/^"|"$/g, '')).includes(String(row[k])));
+const match = (row, f) => f.every(([k, op, v]) => op === 'lt' ? String(row[k]) < v : op === 'gte' ? String(row[k]) >= v : op === 'eq' ? String(row[k]) === v : v.replace(/^\(|\)$/g, '').split(',').map(x => x.replace(/^"|"$/g, '')).includes(String(row[k])));
 function project(row, sel) { if (!sel || sel === '*') return row; const o = {}; sel.split(',').forEach(k => { o[k] = row[k]; }); return o; }
 
 globalThis.fetch = async (url, opts = {}) => {
@@ -83,7 +83,7 @@ globalThis.fetch = async (url, opts = {}) => {
       if (db.user_data.find(r => r.user_id === body.user_id)) return json(409, { code: '23505' });
       const row = { ...body, updated_at: nowIso() }; db.user_data.push(row); return json(201, [project(row, sel)]);
     }
-    if (table === 'user_data_versions') { db.versions.push({ id: db.vid++, saved_at: nowIso(), ...body }); return json(201); }
+    if (table === 'user_data_versions') { db.versions.push({ id: db.vid++, saved_at: nowIso(), ...body }); return json(201); } // saved_at berilsa o'shani oladi
     return json(201);
   }
   if (method === 'PATCH') {
