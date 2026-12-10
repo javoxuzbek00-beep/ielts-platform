@@ -1,0 +1,4 @@
+# Saytga chiqmaydigan fayllar (GitHub'da saqlanadi, lekin Vercel'da ochiq bo'lmaydi)
+dev/
+.impeccable/
+PRODUCT.md
