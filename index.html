@@ -594,7 +594,7 @@
     }
   </style>
   <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
-  <style>.i18n-wait body{visibility:hidden}.i18n-wait body *:not(#boot):not(#boot *),.i18n-wait body *:not(#boot *)::before,.i18n-wait body *:not(#boot *)::after{transition:none!important;animation:none!important}</style>
+  <style>.i18n-wait body{visibility:hidden}.i18n-wait body *:not(#boot):not(#boot *):not(#opening):not(#opening *),.i18n-wait body *:not(#boot *):not(#opening *)::before,.i18n-wait body *:not(#boot *):not(#opening *)::after{transition:none!important;animation:none!important}</style>
   <style>
     #boot { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6rem; background: #110b1e; visibility: visible; transition: opacity .2s ease; }
     #boot.is-gone { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
@@ -621,6 +621,99 @@
       66.6% { transform: translate3d(0, -.5rem, -18px) rotateX(-360deg); }
       100% { transform: translate3d(0, 0, 0) rotateX(-360deg); }
     }
+    /* ---------- 3D kirish (birinchi marta, "Boshlash" dan keyin) ---------- */
+    #opening { position: fixed; inset: 0; z-index: 2147483100; display: none; overflow: hidden; visibility: visible; background: radial-gradient(120% 80% at 50% 58%, #22184a 0%, #140d29 45%, #0b0716 100%); color: #f7f0ff; font-family: "Golos Text", system-ui, sans-serif; }
+    #opening.is-on { display: block; }
+    #opening.is-out { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+    .op-world { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 42%; }
+    .op-floor { position: absolute; left: -60%; right: -60%; top: 47%; height: 90%; transform-origin: 50% 0; transform: rotateX(80deg); opacity: 0;
+      background: linear-gradient(rgba(127,150,255,.42) 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(127,150,255,.42) 1px, transparent 1px) 0 0 / 72px 72px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%); }
+    .op-horizon { position: absolute; left: 0; right: 0; top: 47%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, #ffc61a 30%, #fff3cf 50%, #ffc61a 70%, transparent); box-shadow: 0 0 24px 4px rgba(255,198,26,.45); transform: scaleX(0); opacity: 0; }
+    .op-glow { position: absolute; left: 50%; top: 42%; width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(63,95,255,.28), transparent 70%); opacity: 0; }
+    .op-space { position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d; }
+    .op-card { position: absolute; width: var(--cw, 9.5rem); height: calc(var(--cw, 9.5rem) * .62); margin: calc(var(--cw, 9.5rem) * -.31) 0 0 calc(var(--cw, 9.5rem) * -.5); border-radius: .6rem; overflow: hidden; display: flex; flex-direction: column; background: #f7f0ff; color: #1b1430; box-shadow: 0 30px 50px -24px rgba(0,0,0,.85), inset 0 0 0 1px rgba(27,20,48,.06); }
+    .op-card::before { content: ""; height: 5px; flex: none; background: repeating-linear-gradient(90deg, #ffc61a 0 12px, #110b1e 12px 14px, #3f5fff 14px 26px, #110b1e 26px 28px, #19c48a 28px 35px, #110b1e 35px 37px, #d6006f 37px 44px, #110b1e 44px 46px); }
+    .op-card b { flex: 1; display: grid; place-items: center; align-content: center; gap: .3rem; font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 700; font-size: calc(var(--cw, 9.5rem) * .12); letter-spacing: -.02em; line-height: 1; }
+    .op-card small { display: block; font-family: "Golos Text", system-ui, sans-serif; font-weight: 600; font-size: calc(var(--cw, 9.5rem) * .075); letter-spacing: 0; color: #6b5f86; }
+    .op-card.c2 { background: #e3e9ff; } .op-card.c3 { background: #fff3cf; } .op-card.c4 { background: #ffd9ea; }
+    .op-fly { opacity: 0; transform: translate3d(var(--x), var(--y), -3200px) rotateY(var(--ry)) rotateZ(var(--rz)); }
+    .op-deck-wrap { position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d; }
+    .op-deck { position: absolute; transform-style: preserve-3d; transform: rotateX(16deg) rotateY(-20deg); }
+    .op-dc { --cw: clamp(10rem, 26vw, 15rem); position: absolute; left: 0; top: 0; transform-style: preserve-3d; visibility: hidden; }
+    .op-dc .op-card { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .op-dc .op-back { transform: rotateY(180deg); background: #1b1430; color: #ffc61a; box-shadow: inset 0 0 0 1px rgba(255,198,26,.4), 0 30px 50px -24px rgba(0,0,0,.85); }
+    .op-dc .op-back::before { background: none; }
+    .op-dc .op-back b { font-size: calc(var(--cw) * .2); }
+    .op-title { position: absolute; left: 0; right: 0; top: calc(42% + clamp(6.5rem, 15vw, 9.5rem)); text-align: center; perspective: 600px; padding: 0 1rem; }
+    .op-name { font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 5.4vw, 3.4rem); letter-spacing: -.03em; line-height: 1.05; white-space: nowrap; }
+    .op-name span { display: inline-block; opacity: 0; transform-origin: 50% 100%; transform: rotateX(-95deg) translateY(.3em); }
+    .op-name .sp { width: .32em; }
+    .op-name .hl { color: #ffc61a; }
+    .op-tag { margin-top: .9rem; font-size: clamp(.8rem, 2.4vw, 1rem); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #a492ba; opacity: 0; }
+    .op-skip { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); padding: .6rem 1rem; border-radius: 999px; border: 1px solid rgba(247,240,255,.18); background: rgba(17,11,30,.6); color: #cfc3e6; font: 700 .78rem/1 "Golos Text", system-ui, sans-serif; letter-spacing: .04em; cursor: pointer; opacity: 0; }
+    .op-skip:hover { color: #fff; border-color: rgba(255,198,26,.6); }
+    .op-skip:focus-visible { outline: 2px solid #ffc61a; outline-offset: 3px; }
+
+    #opening.is-on .op-glow { animation: op-fade 1.2s .1s ease-out forwards; }
+    #opening.is-on .op-horizon { animation: op-horizon .9s .15s cubic-bezier(.2,.7,.2,1) forwards; }
+    #opening.is-on .op-floor { animation: op-floor-in .9s .35s ease-out forwards, op-floor-run .55s linear infinite; }
+    #opening.is-on .op-fly { animation: op-fly 1.7s var(--dl) cubic-bezier(.55,0,.85,.4) forwards; }
+    #opening.is-on .op-dc { animation: op-dc-in 1.1s var(--dl) cubic-bezier(.16,1,.3,1) forwards; }
+    #opening.is-on .op-dc.top { animation: op-dc-in 1.1s var(--dl) cubic-bezier(.16,1,.3,1) forwards, op-flip .9s 3.05s cubic-bezier(.65,0,.35,1) forwards; }
+    #opening.is-on .op-name span { animation: op-letter .7s calc(3.25s + var(--i) * 38ms) cubic-bezier(.2,.8,.2,1.15) forwards; }
+    #opening.is-on .op-tag { animation: op-rise .8s 4.05s ease-out forwards; }
+    #opening.is-on .op-skip { animation: op-fade .4s .6s ease-out forwards; }
+    #opening.is-push .op-deck-wrap { transition: transform .8s cubic-bezier(.7,0,.84,0); transform: translate3d(0, 0, 820px); }
+    #opening.is-push .op-title { transition: opacity .45s ease, transform .8s cubic-bezier(.7,0,.84,0); opacity: 0; transform: scale(1.25); }
+
+    @keyframes op-fade { to { opacity: 1; } }
+    @keyframes op-horizon { 0% { opacity: 0; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+    @keyframes op-floor-in { to { opacity: 1; } }
+    @keyframes op-floor-run { to { background-position: 0 72px, 0 0; } }
+    @keyframes op-fly {
+      0% { opacity: 0; transform: translate3d(var(--x), var(--y), -3200px) rotateY(var(--ry)) rotateZ(var(--rz)); }
+      18% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(calc(var(--x) * 1.6), calc(var(--y) * 1.6), 820px) rotateY(calc(var(--ry) * -1)) rotateZ(var(--rz)); }
+    }
+    @keyframes op-dc-in {
+      0% { visibility: visible; transform: translate3d(var(--fx), var(--fy), -2200px) rotateX(var(--frx)) rotateZ(var(--frz)); }
+      100% { visibility: visible; transform: translate3d(var(--tx), var(--ty), var(--tz)); }
+    }
+    @keyframes op-flip { from { visibility: visible; transform: translate3d(var(--tx), var(--ty), var(--tz)) rotateY(0); } to { visibility: visible; transform: translate3d(var(--tx), calc(var(--ty) - 1.2rem), calc(var(--tz) + 40px)) rotateY(180deg); } }
+    @keyframes op-letter { to { opacity: 1; transform: none; } }
+    @keyframes op-rise { from { opacity: 0; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #opening.is-on .op-fly, #opening.is-on .op-floor { animation: none; }
+      #opening.is-on .op-fly { opacity: 0; }
+      #opening.is-on .op-floor, #opening.is-on .op-glow, #opening.is-on .op-horizon { animation: none; opacity: 1; transform: rotateX(80deg); }
+      #opening.is-on .op-glow, #opening.is-on .op-horizon { transform: none; }
+      #opening.is-on .op-dc, #opening.is-on .op-dc.top { animation: none; visibility: visible; transform: translate3d(var(--tx), var(--ty), var(--tz)); }
+      #opening.is-on .op-name span, #opening.is-on .op-tag, #opening.is-on .op-skip { animation: op-fade .5s ease-out forwards; transform: none; }
+      #opening.is-push .op-deck-wrap, #opening.is-push .op-title { transition: opacity .4s ease; transform: none; }
+    }
+    .lang-gate { background: radial-gradient(120% 80% at 50% 30%, #22184a 0%, #140d29 50%, #0b0716 100%); }
+    .lang-gate-deck { margin-bottom: 1.4rem; }
+    .lang-gate-title { font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -.03em; color: #f7f0ff; }
+    .lang-gate-title span { font-size: .62em; margin-top: .35rem; letter-spacing: -.01em; }
+    .lang-opt { position: relative; display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 1.3rem .8rem 1.1rem; border-radius: 1.2rem; border: 2px solid rgba(247,240,255,.12); background: rgba(17,11,30,.7); color: #f7f0ff; transition: border-color .2s, background-color .2s, transform .2s; }
+    .lang-opt:hover { border-color: rgba(255,198,26,.5); }
+    .lang-opt:active { transform: scale(.98); }
+    .lang-opt:focus-visible { outline: 2px solid #ffc61a; outline-offset: 3px; }
+    .lang-opt[aria-checked="true"] { border-color: #ffc61a; background: rgba(255,198,26,.08); }
+    .lang-opt-code { width: 3rem; height: 3rem; border-radius: .8rem; display: grid; place-items: center; background: #2b2250; font-weight: 900; font-size: .95rem; }
+    .lang-opt[aria-checked="true"] .lang-opt-code { background: #ffc61a; color: #1b1430; }
+    .lang-opt-name { font-weight: 900; font-size: 1.05rem; }
+    .lang-opt-tick { position: absolute; top: .7rem; right: .7rem; color: #ffc61a; opacity: 0; transition: opacity .2s; }
+    .lang-opt[aria-checked="true"] .lang-opt-tick { opacity: 1; }
+    .lang-start { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem 1.2rem; border-radius: 1.1rem; background: #ffc61a; color: #1b1430; font-weight: 900; font-size: 1.05rem; box-shadow: 0 14px 30px -14px rgba(255,198,26,.7); transition: transform .2s, box-shadow .2s, filter .2s; }
+    .lang-start:hover { filter: brightness(1.05); box-shadow: 0 18px 36px -14px rgba(255,198,26,.8); }
+    .lang-start:active { transform: scale(.98); }
+    .lang-start:focus-visible { outline: 2px solid #f7f0ff; outline-offset: 3px; }
+    .lang-start i { transition: transform .2s; }
+    .lang-start:hover i { transform: translateX(3px); }
     .boot-label { font-family: "Golos Text", system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a492ba; }
     @media (prefers-reduced-motion: reduce) { .boot-card { animation: none; } .boot-card:nth-child(2) { transform: translate3d(0, -.5rem, -18px); } .boot-card:nth-child(3) { transform: translate3d(0, -1rem, -36px); } }
   </style>
@@ -650,6 +743,82 @@
         setTimeout(wait, 60);
       })();
       window.IELTS_BOOT = { show: function (l) { if (l) text(l); boot.classList.remove('is-gone'); } };
+    })();
+  </script>
+  <div id="opening" data-no-i18n aria-hidden="true">
+    <div class="op-glow"></div>
+    <div class="op-world"><div class="op-floor"></div></div>
+    <div class="op-horizon"></div>
+    <div class="op-world"><div class="op-space" id="op-space"></div></div>
+    <div class="op-world"><div class="op-deck-wrap"><div class="op-deck" id="op-deck"></div></div></div>
+    <div class="op-title"><div class="op-name" id="op-name"></div><p class="op-tag" id="op-tag"></p></div>
+    <button type="button" class="op-skip" id="op-skip"></button>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('opening');
+      var WORDS = [
+        ['mitigate', 'yumshatmoq', 'смягчать'], ['scarce', 'kam, taqchil', 'дефицитный'], ['vital', 'muhim', 'жизненно важный'], ['enhance', 'yaxshilamoq', 'улучшать'],
+        ['decline', 'kamaymoq', 'снижаться'], ['crucial', 'hal qiluvchi', 'решающий'], ['inevitable', 'muqarrar', 'неизбежный'], ['abundant', "mo'l", 'обильный'],
+        ['coherent', 'izchil', 'связный'], ['diminish', 'kamaytirmoq', 'уменьшать'], ['robust', 'mustahkam', 'надёжный'], ['notion', 'tushuncha', 'понятие'],
+        ['sustain', 'saqlab turmoq', 'поддерживать'], ['prevalent', 'keng tarqalgan', 'распространённый'], ['adverse', 'salbiy', 'неблагоприятный'], ['emerge', "paydo bo'lmoq", 'появляться']
+      ];
+      var done = false, timers = [];
+      function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function build(lang) {
+        var ru = lang === 'ru', k = ru ? 2 : 1, cols = ['', ' c2', ' c3', ' c4'];
+        var narrow = Math.min(window.innerWidth, 900) / 900;
+        var fly = '';
+        for (var i = 0; i < 16; i++) {
+          var side = i % 2 ? 1 : -1, w = WORDS[i];
+          var x = side * (160 + ((i * 97) % 380)) * (0.55 + narrow * 0.45), y = (((i * 61) % 300) - 170) * (0.7 + narrow * 0.3);
+          fly += '<div class="op-card op-fly' + cols[i % 4] + '" style="--x:' + x.toFixed(0) + 'px;--y:' + y.toFixed(0) + 'px;--ry:' + (side * -24) + 'deg;--rz:' + (((i * 37) % 16) - 8) + 'deg;--dl:' + (0.25 + i * 0.1).toFixed(2) + 's"><b>' + esc(w[0]) + '<small>' + esc(w[k]) + '</small></b></div>';
+        }
+        document.getElementById('op-space').innerHTML = fly;
+        var deck = [[WORDS[2], ' c3', '0', '0', '-60px', '-520px', '260px', '50deg', '-14deg', '2.05s'], [WORDS[1], ' c2', '0', '-.6rem', '-30px', '560px', '-220px', '-40deg', '12deg', '2.2s'], [WORDS[0], '', '0', '-1.2rem', '0px', '-80px', '-420px', '70deg', '6deg', '2.35s']];
+        document.getElementById('op-deck').innerHTML = deck.map(function (d, j) {
+          return '<div class="op-dc' + (j === 2 ? ' top' : '') + '" style="--tx:' + d[2] + ';--ty:' + d[3] + ';--tz:' + d[4] + ';--fx:' + d[5] + ';--fy:' + d[6] + ';--frx:' + d[7] + ';--frz:' + d[8] + ';--dl:' + d[9] + '">' +
+            '<div class="op-card' + d[1] + '"><b>' + esc(d[0][0]) + '<small>' + esc(d[0][k]) + '</small></b></div>' +
+            '<div class="op-card op-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>';
+        }).join('');
+        var name = 'IELTS Vocab Arena', n = 0, html = '';
+        for (var c = 0; c < name.length; c++) {
+          var ch = name[c];
+          html += ch === ' ' ? '<span class="sp"> </span>' : '<span' + (c < 5 ? ' class="hl"' : '') + ' style="--i:' + (n++) + '">' + esc(ch) + '</span>';
+        }
+        document.getElementById('op-name').innerHTML = html;
+        document.getElementById('op-tag').textContent = ru ? 'Слова, которые остаются с вами' : "Esda qoladigan so'zlar";
+        var skip = document.getElementById('op-skip');
+        skip.textContent = ru ? 'Пропустить' : "O'tkazib yuborish";
+      }
+      function finish() {
+        if (done) return; done = true;
+        timers.forEach(clearTimeout);
+        document.removeEventListener('keydown', onKey);
+        el.classList.add('is-push');
+        setTimeout(function () { el.classList.add('is-out'); }, 380);
+        setTimeout(function () { el.classList.remove('is-on', 'is-push', 'is-out'); el.style.display = 'none'; }, 1150);
+      }
+      function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } }
+      function play(lang) {
+        build(lang);
+        el.style.display = '';
+        el.removeAttribute('aria-hidden');
+        el.setAttribute('role', 'presentation');
+        void el.offsetWidth;
+        el.classList.add('is-on');
+        document.getElementById('op-skip').onclick = finish;
+        document.addEventListener('keydown', onKey);
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        timers.push(setTimeout(finish, reduce ? 1800 : 5600));
+      }
+      window.IELTS_OPENING = { play: play };
+      try {
+        if (sessionStorage.getItem('ielts_opening') === '1') {
+          sessionStorage.removeItem('ielts_opening');
+          play(localStorage.getItem('ielts_lang') === 'ru' ? 'ru' : 'uz');
+        }
+      } catch (e) {}
     })();
   </script>
   <svg class="atlas-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -1323,24 +1492,27 @@
   </div>
 
   <!-- ============ KIRISH / RO'YXATDAN O'TISH ============ -->
-  <div id="lang-modal" data-no-i18n class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lang-title">
-    <div class="w-full max-w-md p-6 sm:p-8 rounded-[2rem] bg-slate-900 border border-slate-700 shadow-2xl space-y-5 animate-slide-up">
-      <div class="text-center space-y-1.5">
-        <p class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">IELTS Vocab Arena</p>
-        <h2 id="lang-title" class="heading-font text-2xl font-black text-white">Tilni tanlang · Выберите язык</h2>
-        <p class="text-sm text-slate-400">Interfeys, flashcard va o'yinlardagi tarjimalar shu tilda bo'ladi.<br>Интерфейс, карточки и переводы в играх будут на этом языке.</p>
+  <div id="lang-modal" data-no-i18n class="hidden fixed inset-0 z-[95] flex items-center justify-center p-4 lang-gate" role="dialog" aria-modal="true" aria-labelledby="lang-title">
+    <div class="w-full max-w-md space-y-6 text-center animate-slide-up">
+      <div class="boot-deck mx-auto lang-gate-deck" aria-hidden="true"><div class="boot-tilt">
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>mitigate</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>vital</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>scarce</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+      </div></div>
+      <div class="space-y-2">
+        <p class="text-[11px] font-black uppercase tracking-[0.22em] text-amber-300">IELTS Vocab Arena</p>
+        <h2 id="lang-title" class="lang-gate-title">Tilni tanlang<span class="block text-slate-400">Выберите язык</span></h2>
       </div>
-      <div class="grid gap-3">
-        <button type="button" data-lang="uz" onclick="setLanguage('uz')" class="lang-opt group w-full text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-950/60 hover:border-amber-300 transition flex items-center gap-4">
-          <span class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 text-white font-black flex items-center justify-center">UZ</span>
-          <span><span class="block text-lg font-black text-white">O'zbekcha</span></span>
+      <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-labelledby="lang-title">
+        <button type="button" data-lang="uz" role="radio" aria-checked="false" onclick="pickLang('uz')" class="lang-opt">
+          <span class="lang-opt-code">UZ</span><span class="lang-opt-name">O'zbekcha</span><i class="fa-solid fa-circle-check lang-opt-tick" aria-hidden="true"></i>
         </button>
-        <button type="button" data-lang="ru" onclick="setLanguage('ru')" class="lang-opt group w-full text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-950/60 hover:border-amber-300 transition flex items-center gap-4">
-          <span class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 text-white font-black flex items-center justify-center">RU</span>
-          <span><span class="block text-lg font-black text-white">Русский</span></span>
+        <button type="button" data-lang="ru" role="radio" aria-checked="false" onclick="pickLang('ru')" class="lang-opt">
+          <span class="lang-opt-code">RU</span><span class="lang-opt-name">Русский</span><i class="fa-solid fa-circle-check lang-opt-tick" aria-hidden="true"></i>
         </button>
       </div>
-      <p class="text-center text-[11px] text-slate-400">Keyin profil oynasidan o'zgartirish mumkin · Можно изменить позже в профиле</p>
+      <button type="button" id="lang-start" onclick="startWithLanguage()" class="lang-start"><span id="lang-start-text">Boshlash</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <p id="lang-note" class="text-[11px] text-slate-500">Keyin profil oynasidan o'zgartirish mumkin</p>
     </div>
   </div>
 
@@ -5338,15 +5510,29 @@
       } finally { nativeFilling = false; }
     }
 
+    let pickedLang = 'uz';
+    function pickLang(l) {
+      pickedLang = l === 'ru' ? 'ru' : 'uz';
+      const m = document.getElementById('lang-modal');
+      m.querySelectorAll('.lang-opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === pickedLang)));
+      const ru = pickedLang === 'ru';
+      document.getElementById('lang-start-text').textContent = ru ? 'Начать' : 'Boshlash';
+      document.getElementById('lang-note').textContent = ru ? 'Язык можно изменить позже в профиле' : "Keyin profil oynasidan o'zgartirish mumkin";
+    }
     function openLangPicker() {
       const m = document.getElementById('lang-modal');
-      const cur = localStorage.getItem('ielts_lang') || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : '');
-      m.querySelectorAll('.lang-opt').forEach(b => {
-        const on = b.dataset.lang === cur;
-        b.classList.toggle('border-amber-300', on);
-        b.classList.toggle('border-slate-700', !on);
-      });
+      const cur = localStorage.getItem('ielts_lang') || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'uz');
+      pickLang(cur);
       m.classList.remove('hidden');
+      setTimeout(() => document.getElementById('lang-start').focus({ preventScroll: true }), 60);
+    }
+    // Birinchi kirish: til tanlanadi, "Boshlash" — 3D kirish o'ynaydi (til o'zgarsa, sahifa shu tilda ochilib, keyin o'ynaydi)
+    function startWithLanguage() {
+      const l = pickedLang;
+      if (l !== LANG) { try { sessionStorage.setItem('ielts_opening', '1'); } catch (_) {} setLanguage(l); return; }
+      setLanguage(l);
+      document.getElementById('lang-modal').classList.add('hidden');
+      if (window.IELTS_OPENING) IELTS_OPENING.play(l);
     }
     async function setLanguage(l) {
       l = l === 'ru' ? 'ru' : 'uz';
@@ -5979,7 +6165,6 @@
             ${[['uz', "O'zbekcha"], ['ru', 'Русский']].map(([k, t]) => `<button onclick="setLanguage('${k}')" aria-pressed="${LANG === k}" class="px-3 py-1.5 rounded-xl text-xs font-black transition ${LANG === k ? 'bg-amber-300 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-white'}">${t}</button>`).join('')}
           </div>
         </div>
-        <button onclick="exportMyWords()" class="mt-3 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-download mr-1.5"></i> Lug'atlarimni yuklab olish</button>
         <details class="mt-3 p-3 rounded-2xl bg-slate-950 border border-slate-800">
           <summary class="text-xs font-black text-slate-300 cursor-pointer">Oldingi nusxalar (zaxira)</summary>
           <div class="mt-2 divide-y divide-slate-800">${vers}</div>
@@ -5987,22 +6172,6 @@
         </details>
         <p class="text-[11px] text-slate-400 mt-3">Har bir o'zgarish avtomatik saqlanadi. Boshqa qurilmada shu profil bilan kirsangiz, hammasi o'sha yerda bo'ladi.</p>
         <button onclick="logout()" class="mt-4 w-full py-3 rounded-2xl border border-slate-700 text-slate-300 font-black hover:border-rose-500/60 hover:text-rose-300 transition"><i class="fa-solid fa-right-from-bracket mr-1.5"></i> Chiqish</button>`;
-    }
-
-    // To'liq zaxira: JSON (qayta tiklash uchun) — so'z, tarjima, ta'rif, misol, SRS, statistika
-    function exportMyWords() {
-      const day = DateUtil.today();
-      const data = { app: 'IELTS Vocab Arena', exported_at: new Date().toISOString(), decks, stats };
-      const lines = decks.map(d => `# ${d.title}\n` + d.words.map(w => `${w.word} - ${meaningOf(w)}`).join('\n')).join('\n\n');
-      const save = (content, name, type) => {
-        const url = URL.createObjectURL(new Blob([content], { type }));
-        const a = document.createElement('a');
-        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-      };
-      save(JSON.stringify(data, null, 1), `ielts-lugatlarim-${day}.json`, 'application/json');
-      setTimeout(() => save(lines, `ielts-lugatlarim-${day}.txt`, 'text/plain;charset=utf-8'), 300);
-      showToast("Ikki fayl yuklandi: to'liq zaxira (.json) va oddiy ro'yxat (.txt)", 'success');
     }
 
     async function restoreVersion(id) {

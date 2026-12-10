@@ -10,7 +10,7 @@ page.on('dialog', d => d.accept());
 const log = (...a) => console.log(...a);
 await page.goto('http://localhost:5600/'); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForTimeout(1200);
 log('1 picker visible on first visit:', await page.isVisible('#lang-modal'));
-await Promise.all([page.waitForNavigation(), page.click('#lang-modal [data-lang="ru"]')]);
+await page.click('#lang-modal [data-lang="ru"]'); await Promise.all([page.waitForNavigation(), page.click('#lang-start')]);
 await page.waitForTimeout(1200);
 log('2 after RU: html lang =', await page.evaluate(() => document.documentElement.lang), '| picker hidden:', !(await page.isVisible('#lang-modal')), '| stored:', await page.evaluate(() => localStorage.getItem('ielts_lang')));
 await page.evaluate(() => { localStorage.setItem('ielts_intro_seen', '1'); }); await page.reload(); await page.waitForTimeout(1000);
