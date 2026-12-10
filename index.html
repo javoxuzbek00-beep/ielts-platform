@@ -548,6 +548,49 @@
       .atlas-schedule.is-in .warp { animation: none; }
       .atlas-schedule.is-pending .warp { transform: none; }
     }
+
+    /* — intro 3D, 2 — */
+    .steps-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .scan-scene { flex: none; width: 20rem; height: 15rem; margin-bottom: 1.5rem; perspective: 1000px; display: grid; place-items: center; margin-right: 2rem; }
+    .scan-page { --dur: 5.5s; position: relative; width: 15rem; height: 17rem; padding: 2.2rem 1.4rem 1rem; border-radius: .35rem; background: linear-gradient(160deg, #fbf6ff, #e9def5); transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-32deg); box-shadow: 0 40px 60px -20px rgba(0,0,0,.7); display: flex; flex-direction: column; gap: .62rem; }
+    .scan-page::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: inherit; background: linear-gradient(90deg, rgba(27,20,48,.12), transparent 12%); pointer-events: none; }
+    .scan-folio { position: absolute; top: .8rem; left: 1.4rem; font-size: .55rem; font-weight: 700; color: #8a7aa3; letter-spacing: .02em; }
+    .scan-line { display: flex; align-items: center; gap: .3rem; height: .55rem; }
+    .scan-line i { display: block; height: .32rem; border-radius: 1px; background: #cfc2df; }
+    .scan-line em { font-style: normal; font-size: .62rem; font-weight: 800; line-height: 1; color: #1b1430; padding: 0 .15rem; border-radius: 2px; background: rgba(255,198,26,.55); }
+    .scan-beam { position: absolute; left: -6%; right: -6%; top: 0; height: 2.2rem; transform: translateY(-2.2rem) translateZ(2px); background: linear-gradient(180deg, rgba(63,95,255,0), rgba(63,95,255,.28) 70%, rgba(127,150,255,.95) 96%, rgba(63,95,255,0)); animation: scan-sweep var(--dur) cubic-bezier(.45,.05,.55,.95) infinite; pointer-events: none; }
+    @keyframes scan-sweep { 0% { transform: translateY(-2.2rem) translateZ(2px); opacity: 0; } 6% { opacity: 1; } 62% { transform: translateY(14.8rem) translateZ(2px); opacity: 1; } 68%, 100% { transform: translateY(14.8rem) translateZ(2px); opacity: 0; } }
+    .scan-line, .scan-line em { transform-style: preserve-3d; }
+    .scan-line em { position: relative; }
+    .scan-chip { position: absolute; left: 50%; top: 50%; padding: .35rem .6rem; border-radius: .45rem; background: var(--ink); color: var(--ivory); font-family: var(--display); font-weight: 700; font-size: .7rem; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255,198,26,.6); transform: translate(-50%, -50%) translateZ(0); opacity: 0; animation: scan-lift var(--dur) cubic-bezier(.22,1,.36,1) infinite; animation-delay: calc(var(--d) * var(--dur)); }
+    @keyframes scan-lift {
+      0% { transform: translate(-50%, -50%) translateZ(0); opacity: 0; box-shadow: 0 0 0 1px rgba(255,198,26,.6); }
+      4% { opacity: 1; }
+      14%, 52% { transform: translate(-50%, -50%) translateZ(46px); opacity: 1; box-shadow: 0 0 0 1px rgba(255,198,26,.6), 0 22px 18px -10px rgba(27,20,48,.45); }
+      62%, 100% { transform: translate(-50%, -50%) translateZ(0); opacity: 0; }
+    }
+
+    .arena-grid { perspective: 1600px; }
+    .arena-tile { transform-origin: 50% 100%; transform: translate3d(0, calc((1 - var(--p, 1)) * 70px), calc((1 - var(--p, 1)) * -140px)) rotateX(calc((1 - var(--p, 1)) * 32deg + var(--hx, 0deg))) rotateY(var(--hy, 0deg)); will-change: transform; }
+    .arena-tile.is-hover { box-shadow: 0 30px 50px -30px rgba(0,0,0,.9); border-color: #463a60; }
+
+    .arena-type { perspective: 400px; }
+    .arena-type span.is-flip { animation: tile-flip .38s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes tile-flip { from { transform: rotateX(-95deg); background: #2b2250; } to { transform: rotateX(0); } }
+    .arena-type.is-done span { border-color: var(--emerald); transition: border-color .2s ease; }
+
+    @media (max-width: 1100px) { .scan-scene { margin-right: 0; width: 16rem; } }
+    @media (max-width: 720px) {
+      .steps-head { flex-direction: column; align-items: flex-start; gap: .5rem; }
+      .scan-scene { align-self: center; width: 100%; height: 12rem; }
+      .scan-page { width: 13rem; height: 15rem; padding-top: 2rem; gap: .5rem; }
+      @keyframes scan-sweep { 0% { transform: translateY(-2.2rem) translateZ(2px); opacity: 0; } 6% { opacity: 1; } 62% { transform: translateY(12.8rem) translateZ(2px); opacity: 1; } 68%, 100% { transform: translateY(12.8rem) translateZ(2px); opacity: 0; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-beam { display: none; }
+      .scan-chip { animation: none; opacity: 1; transform: translate(-50%, -50%) translateZ(46px); }
+      .arena-type span.is-flip { animation: none; }
+    }
   </style>
   <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
   <style>.i18n-wait body{visibility:hidden}</style>
@@ -1078,7 +1121,16 @@
 
     <section class="atlas-section">
       <div class="selvedge selvedge--wide" aria-hidden="true"></div>
-      <h2 class="atlas-h2">Uch harakat. Bitta odat.</h2>
+      <div class="steps-head">
+        <h2 class="atlas-h2">Uch harakat. Bitta odat.</h2>
+        <div class="scan-scene" aria-hidden="true">
+          <div class="scan-page">
+            <span class="scan-folio">Cambridge 18 · 24</span>
+            <span class="scan-line"><i style="width:92%"></i></span><span class="scan-line"><i style="width:78%"></i></span><span class="scan-line"><i style="width:30%"></i><em style="--d: .17">mitigate<b class="scan-chip">mitigate</b></em><i style="width:34%"></i></span><span class="scan-line"><i style="width:88%"></i></span><span class="scan-line"><i style="width:64%"></i></span><span class="scan-line"><i style="width:95%"></i></span><span class="scan-line"><i style="width:46%"></i><em style="--d: .34">scarce<b class="scan-chip">scarce</b></em><i style="width:18%"></i></span><span class="scan-line"><i style="width:83%"></i></span><span class="scan-line"><i style="width:70%"></i></span><span class="scan-line"><i style="width:12%"></i><em style="--d: .46">vital<b class="scan-chip">vital</b></em><i style="width:52%"></i></span><span class="scan-line"><i style="width:58%"></i></span>
+            <span class="scan-beam"></span>
+          </div>
+        </div>
+      </div>
       <ol class="atlas-steps">
         <li>
           <span class="atlas-step-ic" style="--c: var(--saffron)"><i class="fa-solid fa-list-check"></i></span>
@@ -1136,7 +1188,7 @@
         <article class="arena-tile arena-tile--wide" style="--c: var(--cobalt-soft)">
           <header><i class="fa-solid fa-keyboard"></i><h3>Yozish</h3></header>
           <p class="arena-hint">yumshatmoq</p>
-          <p class="arena-type" aria-label="mitigate"><span>m</span><span>i</span><span>t</span><span>i</span><span class="is-caret"></span><span></span><span></span><span></span></p>
+          <p class="arena-type" id="arena-type" aria-label="mitigate"><span>m</span><span>i</span><span>t</span><span>i</span><span class="is-caret"></span><span></span><span></span><span></span></p>
         </article>
         <article class="arena-tile arena-tile--wide" style="--c: var(--magenta-hi)">
           <header><i class="fa-solid fa-bolt"></i><h3>Tezlik</h3><span class="arena-timer">0:42</span></header>
@@ -5332,6 +5384,47 @@
           if (!k) return; e.preventDefault(); rx = Math.max(-80, Math.min(80, rx + k[0])); ry += k[1]; vx = 0; apply(); run();
         });
         apply();
+      }
+    })();
+    (function intro3D2() {
+      const intro = document.getElementById('intro'); if (!intro) return;
+      const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
+      // A+B) O'yin kartalari 3D tekislikdan ko'tariladi va sichqonchaga qarab egiladi
+      const tiles = [...intro.querySelectorAll('.arena-tile')];
+      if (tiles.length && !reduced) {
+        const st = tiles.map(() => ({ hx: 0, hy: 0, thx: 0, thy: 0 }));
+        let raf = 0;
+        const frame = () => {
+          raf = 0; let again = false; const vh = intro.clientHeight;
+          tiles.forEach((t, i) => {
+            const r = t.getBoundingClientRect();
+            const lin = Math.max(0, Math.min(1, (vh - r.top) / (vh * .5)));
+            t.style.setProperty('--p', (1 - Math.pow(1 - lin, 3)).toFixed(3));
+            const k = st[i]; k.hx += (k.thx - k.hx) * .15; k.hy += (k.thy - k.hy) * .15;
+            if (Math.abs(k.thx - k.hx) + Math.abs(k.thy - k.hy) > .02) again = true;
+            t.style.setProperty('--hx', k.hx.toFixed(2) + 'deg'); t.style.setProperty('--hy', k.hy.toFixed(2) + 'deg');
+          });
+          if (again) raf = requestAnimationFrame(frame);
+        };
+        const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+        intro.addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+        if (fine) tiles.forEach((t, i) => {
+          t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); st[i].thy = ((e.clientX - r.left) / r.width - .5) * 7; st[i].thx = -((e.clientY - r.top) / r.height - .5) * 6; t.classList.add('is-hover'); kick(); });
+          t.addEventListener('pointerleave', () => { st[i].thx = st[i].thy = 0; t.classList.remove('is-hover'); kick(); });
+        });
+      }
+      // C) Harf plitalari "mitigate" ni yozadi
+      const typeBox = document.getElementById('arena-type');
+      if (typeBox && !reduced && 'IntersectionObserver' in window) {
+        const word = 'mitigate', cells = [...typeBox.children]; let i = 0, timer = 0, on = false;
+        const draw = () => cells.forEach((c, j) => { c.classList.toggle('is-caret', j === i && i < word.length); if (j >= i) c.textContent = ''; });
+        const step = () => {
+          if (!on) return;
+          if (i < word.length) { const c = cells[i]; c.textContent = word[i]; c.classList.remove('is-flip'); void c.offsetWidth; c.classList.add('is-flip'); i++; draw(); timer = setTimeout(step, 230 + Math.random() * 160); }
+          else { typeBox.classList.add('is-done'); timer = setTimeout(() => { typeBox.classList.remove('is-done'); i = 0; cells.forEach(c => c.classList.remove('is-flip')); draw(); timer = setTimeout(step, 600); }, 1800); }
+        };
+        new IntersectionObserver(([en]) => { on = en.isIntersecting; clearTimeout(timer); if (on) { i = 0; typeBox.classList.remove('is-done'); draw(); timer = setTimeout(step, 400); } }, { root: intro }).observe(typeBox);
       }
     })();
     document.querySelectorAll('[data-intro-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.introLang === LANG)));
