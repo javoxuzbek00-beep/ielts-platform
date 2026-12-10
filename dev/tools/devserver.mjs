@@ -18,7 +18,7 @@ const db = { users: [], tokens: new Map(), user_data: [], versions: [], vid: 1, 
 ] };
 globalThis.__fakeDb = db;
 const realFetch = globalThis.fetch;
-const json = (status, body) => new Response(body === undefined ? '' : JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const json = (status, body) => new Response(status === 204 || body === undefined ? null : JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 let clock = 0;
 const nowIso = () => new Date(Date.now() + (clock++)).toISOString();
 function issue(u) {

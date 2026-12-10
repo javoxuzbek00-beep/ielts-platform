@@ -13,6 +13,7 @@
 //     o'zgargan bo'lsa — 409 + bulutdagi ma'lumot qaytadi, klient birlashtirib qayta yuboradi.
 //   - Bo'sh / keskin kichik ma'lumot bulutdagi to'la ma'lumot ustiga yozilmaydi (aniq tasdiqsiz).
 //   - Har 6 soatda oldingi holat user_data_versions jadvaliga nusxalanadi (oxirgi 8 tasi saqlanadi).
+//   - O'chirilgan to'plam (data.deleted) zaxira nusxalardan ham olib tashlanadi.
 //
 // action: check | google_url | me | signup | login | refresh | load | save | versions | version
 
@@ -221,6 +222,25 @@ async function snapshot(cfg, userId, data, force = false) {
   }
 }
 
+// O'chirilgan to'plamlar zaxira nusxalarda ham qolmasin: o'chirildimi, bulutdan butunlay ketadi.
+// Nusxadan to'plam olib tashlanadi; bo'sh qolgan nusxa o'chiriladi.
+async function purgeDeleted(cfg, userId, ids) {
+  const gone = new Set((ids || []).map(String));
+  if (!gone.size) return;
+  const uid = encodeURIComponent(userId);
+  const r = await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&select=id,data`, { headers: serviceHeaders(cfg) });
+  for (const v of Array.isArray(r.data) ? r.data : []) {
+    const decks = v && v.data && Array.isArray(v.data.decks) ? v.data.decks : [];
+    const keep = decks.filter(d => !gone.has(String(d && d.id)));
+    if (keep.length === decks.length) continue;
+    const data = { ...v.data, decks: keep, deleted: [...new Set([...(v.data.deleted || []), ...gone])].slice(-200) };
+    const words = countWords(data);
+    await sb(cfg, `/rest/v1/user_data_versions?user_id=eq.${uid}&id=eq.${Number(v.id)}`, words
+      ? { method: 'PATCH', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }), body: JSON.stringify({ data, words }) }
+      : { method: 'DELETE', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }) });
+  }
+}
+
 async function save(cfg, body) {
   const user = await userFromToken(cfg, body.access_token);
   if (!user) return [401, { error: 'Sessiya muddati tugagan. Qayta kiring.' }];
@@ -266,6 +286,11 @@ async function save(cfg, body) {
     if (!row) {
       const fresh = await readRow(cfg, user.id);
       return [409, { error: 'conflict', reason: 'stale', data: fresh?.data || null, updated_at: fresh?.updated_at || null }];
+    }
+    // Yangi o'chirilgan to'plam bo'lsa — zaxiralardan ham tozalaymiz (eski o'chirilganlar bilan birga)
+    const before = new Set((current.data && current.data.deleted) || []);
+    if ((data.deleted || []).some(id => !before.has(id))) {
+      try { await purgeDeleted(cfg, user.id, data.deleted); } catch (e) { console.error(JSON.stringify({ tag: 'purge_deleted_failed', msg: redact(e && e.message) })); }
     }
     return [200, { ok: true, saved_at: row.updated_at }];
   }
