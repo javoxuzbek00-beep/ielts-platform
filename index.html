@@ -490,6 +490,64 @@
       .atlas-schedule { gap: .35rem; }
       .atlas-schedule b { font-size: .68rem; }
     }
+
+    /* — intro 3D — */
+    .mc-stage { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(23rem, 82%); transform: translate(-50%, -50%); perspective: 1100px; }
+    .mc-float { animation: mc-float 7s ease-in-out infinite; transform-style: preserve-3d; }
+    @keyframes mc-float { 0%, 100% { transform: translateY(0) rotateZ(-.6deg); } 50% { transform: translateY(-12px) rotateZ(.6deg); } }
+    .mc-rig { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -10deg)); }
+    #intro .memory-card { position: relative; left: auto; top: auto; width: 100%; transform: translateZ(30px); }
+    .mc-ghost { position: absolute; inset: 0; border-radius: .5rem; display: flex; align-items: flex-start; justify-content: flex-end; padding: .8rem 1rem; font-family: var(--display); font-weight: 700; font-size: .8rem; letter-spacing: -.01em; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+    .mc-ghost--1 { background: var(--cobalt); color: rgba(255,255,255,.75); transform: translateZ(-10px) translate(18px, -16px) rotateZ(4deg); }
+    .mc-ghost--2 { background: var(--saffron); color: rgba(27,20,48,.7); transform: translateZ(-50px) translate(34px, -30px) rotateZ(8deg); }
+    .mc-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.55), rgba(255,255,255,0) 45%); mix-blend-mode: soft-light; opacity: .9; }
+
+    .atlas-schedule .warp { position: relative; border-radius: 0; transform-origin: 50% 100%; }
+    .atlas-schedule .warp::before, .atlas-schedule .warp::after { content: ''; position: absolute; background: inherit; }
+    .atlas-schedule .warp::before { left: 0; right: 0; top: -10px; height: 10px; transform-origin: 0 100%; transform: skewX(-45deg); filter: brightness(1.3); }
+    .atlas-schedule .warp::after { top: 0; bottom: 0; right: -10px; width: 10px; transform-origin: 0 0; transform: skewY(-45deg); filter: brightness(.55); }
+    .atlas-schedule { gap: 1rem; padding-right: 10px; }
+    .atlas-schedule.is-pending .warp { transform: scaleY(0); }
+    .atlas-schedule.is-in .warp { animation: bar-rise 1s cubic-bezier(.22,1,.36,1) both; }
+    .atlas-schedule > div:nth-child(2) .warp { animation-delay: .09s; } .atlas-schedule > div:nth-child(3) .warp { animation-delay: .18s; }
+    .atlas-schedule > div:nth-child(4) .warp { animation-delay: .27s; } .atlas-schedule > div:nth-child(5) .warp { animation-delay: .36s; }
+    .atlas-schedule > div:nth-child(6) .warp { animation-delay: .45s; }
+    @keyframes bar-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+    .cube-scene { --s: 8.5rem; position: relative; width: var(--s); height: var(--s); margin: 1rem auto 0; perspective: 800px; cursor: grab; touch-action: none; user-select: none; border-radius: 1rem; }
+    .cube-scene:active { cursor: grabbing; }
+    .cube { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--cx, -22deg)) rotateY(var(--cy, 32deg)); }
+    .cube-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; border-radius: .8rem; border: 1px solid rgba(255,255,255,.18); backface-visibility: hidden; text-align: center; padding: .5rem; }
+    .cube-face b { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.03em; }
+    .cube-face span { font-size: .8rem; font-weight: 700; opacity: .8; }
+    .cube-face--front  { background: var(--ivory); color: var(--ink); transform: translateZ(calc(var(--s) / 2)); }
+    .cube-face--back   { background: var(--emerald); color: #04261a; transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+    .cube-face--right  { background: var(--cobalt); color: #fff; transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+    .cube-face--left   { background: var(--magenta); color: #fff; transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+    .cube-face--top    { background: var(--saffron); color: var(--ink); transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+    .cube-face--bottom { background: #2b2250; color: var(--ivory); transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+    .cube-shadow { position: absolute; left: 10%; right: 10%; bottom: -2.4rem; height: 1.2rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); filter: blur(2px); }
+    .cube-hint { margin-top: 3rem; font-size: .78rem; font-weight: 700; color: #8a7aa3; }
+    .atlas-close .cube-hint + .atlas-h2 { margin-top: 1rem; }
+
+    @media (max-width: 900px) {
+      .mc-stage { top: 58%; width: min(20rem, 76%); }
+      .mc-ghost--1 { transform: translateZ(-10px) translate(12px, -12px) rotateZ(4deg); }
+      .mc-ghost--2 { transform: translateZ(-50px) translate(24px, -22px) rotateZ(8deg); }
+    }
+    @media (max-width: 720px) {
+      #intro .atlas-schedule { gap: .95rem; padding-top: 10px; }
+      #intro .atlas-schedule .warp { transform-origin: 0 50%; }
+      .atlas-schedule.is-pending .warp { transform: scaleX(0); }
+      .atlas-schedule.is-in .warp { animation-name: bar-grow; }
+      .cube-scene { --s: 7.5rem; }
+    }
+    @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .mc-float { animation: none; }
+      .atlas-schedule.is-in .warp { animation: none; }
+      .atlas-schedule.is-pending .warp { transform: none; }
+    }
   </style>
   <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
   <style>.i18n-wait body{visibility:hidden}</style>
@@ -972,7 +1030,13 @@
 
       <div class="atlas-cloth" aria-hidden="false">
         <svg id="atlas-svg" class="atlas-svg" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="mc-stage" id="mc-stage">
+        <div class="mc-float">
+        <div class="mc-rig" id="mc-rig">
+        <div class="mc-ghost mc-ghost--2" aria-hidden="true"><span>scarce</span></div>
+        <div class="mc-ghost mc-ghost--1" aria-hidden="true"><span>vital</span></div>
         <figure class="memory-card" aria-label="Namuna: so'z kartasi">
+          <span class="mc-glare" aria-hidden="true"></span>
           <div class="selvedge" aria-hidden="true"></div>
           <div class="mc-body">
             <div class="mc-meta">
@@ -990,6 +1054,9 @@
             <p id="mc-next" class="mc-next" aria-live="polite">Bosib ko'ring: takrorlash so'zni yana tiniq qiladi.</p>
           </div>
         </figure>
+        </div>
+        </div>
+        </div>
       </div>
 
       <div class="atlas-copy">
@@ -1107,7 +1174,18 @@
     </section>
 
     <section class="atlas-close">
-      <div class="atlas-close-mascot mascot">__MASCOT__</div>
+      <div class="cube-scene" id="word-cube" tabindex="0" role="img" aria-label="So'z kubi: sichqoncha yoki barmoq bilan aylantiring">
+        <div class="cube" id="word-cube-body">
+          <div class="cube-face cube-face--front"><b>mitigate</b><span>yumshatmoq</span></div>
+          <div class="cube-face cube-face--right"><b>scarce</b><span>kam</span></div>
+          <div class="cube-face cube-face--back"><b>vital</b><span>muhim</span></div>
+          <div class="cube-face cube-face--left"><b>enhance</b><span>yaxshilamoq</span></div>
+          <div class="cube-face cube-face--top"><b>crucial</b><span>hal qiluvchi</span></div>
+          <div class="cube-face cube-face--bottom"><b>decline</b><span>kamaymoq</span></div>
+        </div>
+        <div class="cube-shadow" aria-hidden="true"></div>
+      </div>
+      <p class="cube-hint">Kubni aylantiring</p>
       <h2 class="atlas-h2">Bugungi ro'yxatingizdan boshlang.</h2>
       <p class="atlas-sub">Profil bepul. Ro'yxatni joylash bir daqiqa oladi.</p>
       <div class="atlas-actions atlas-actions--center">
@@ -5197,6 +5275,63 @@
         const sync = () => { const on = heroOut && !closeIn; dock.classList.toggle('is-on', on); dock.setAttribute('aria-hidden', String(!on)); dock.querySelector('button').tabIndex = on ? 0 : -1; };
         new IntersectionObserver(([en]) => { heroOut = !en.isIntersecting && en.boundingClientRect.top < 0; sync(); }, { root: intro }).observe(heroCta);
         new IntersectionObserver(([en]) => { closeIn = en.isIntersecting; sync(); }, { root: intro }).observe(closeSec);
+      }
+    })();
+    (function intro3D() {
+      const intro = document.getElementById('intro'); if (!intro) return;
+      const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
+      // A) Hero kartasi sichqonchaga qarab egiladi
+      const cloth = intro.querySelector('.atlas-cloth'), rig = document.getElementById('mc-rig'), glare = intro.querySelector('.mc-glare');
+      if (cloth && rig && fine && !reduced) {
+        let tx = 6, ty = -10, cx = 6, cy = -10, raf = 0;
+        const step = () => {
+          cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+          rig.style.setProperty('--rx', cx.toFixed(2) + 'deg'); rig.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+          if (glare) { glare.style.setProperty('--gx', (50 - cy * 3).toFixed(1) + '%'); glare.style.setProperty('--gy', (50 + cx * 3).toFixed(1) + '%'); }
+          raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > .05) ? requestAnimationFrame(step) : 0;
+        };
+        const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+        cloth.addEventListener('pointermove', e => {
+          const r = cloth.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          ty = px * 26; tx = -py * 20; kick();
+        });
+        cloth.addEventListener('pointerleave', () => { tx = 6; ty = -10; kick(); });
+      }
+      // B) Ustunlar ko'ringanda o'sib chiqadi
+      const sched = intro.querySelector('.atlas-schedule');
+      if (sched && !reduced && 'IntersectionObserver' in window) {
+        sched.classList.add('is-pending');
+        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { sched.classList.remove('is-pending'); sched.classList.add('is-in'); io.disconnect(); } }, { root: intro, threshold: .35 });
+        io.observe(sched);
+      }
+      // C) So'z kubi: o'zi aylanadi, sudrab yoki strelkalar bilan aylantiriladi
+      const scene = document.getElementById('word-cube'), cube = document.getElementById('word-cube-body');
+      if (scene && cube) {
+        let rx = -22, ry = 32, vx = 0, vy = reduced ? 0 : .25, drag = null, visible = false, raf = 0;
+        const apply = () => { cube.style.setProperty('--cx', rx.toFixed(2) + 'deg'); cube.style.setProperty('--cy', ry.toFixed(2) + 'deg'); };
+        const tick = () => {
+          raf = 0; if (!visible) return;
+          if (!drag) { ry += vy; rx += vx; vx *= .94; const base = reduced ? 0 : .25; vy += (Math.sign(vy || 1) * base - vy) * .03; rx += (-22 - rx) * .02; }
+          apply();
+          if (!reduced || drag || Math.abs(vx) + Math.abs(vy) > .01) raf = requestAnimationFrame(tick);
+        };
+        const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) run(); }, { root: intro }).observe(scene);
+        scene.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; vx = vy = 0; scene.setPointerCapture(e.pointerId); run(); });
+        scene.addEventListener('pointermove', e => {
+          if (!drag) return;
+          const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+          ry += dx * .5; rx = Math.max(-80, Math.min(80, rx - dy * .5)); vy = dx * .5; vx = -dy * .5; apply();
+        });
+        const end = () => { drag = null; run(); };
+        scene.addEventListener('pointerup', end); scene.addEventListener('pointercancel', end);
+        scene.addEventListener('keydown', e => {
+          const k = { ArrowLeft: [0, -90], ArrowRight: [0, 90], ArrowUp: [90, 0], ArrowDown: [-90, 0] }[e.key];
+          if (!k) return; e.preventDefault(); rx = Math.max(-80, Math.min(80, rx + k[0])); ry += k[1]; vx = 0; apply(); run();
+        });
+        apply();
       }
     })();
     document.querySelectorAll('[data-intro-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.introLang === LANG)));

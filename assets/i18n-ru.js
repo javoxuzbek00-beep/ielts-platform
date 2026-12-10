@@ -615,5 +615,10 @@ window.I18N_RU = {
   "Profil ochsangiz lug'atlar, XP va natijalar bulutda saqlanadi va istalgan qurilmada ochiladi. Ro'yxatdan o'tmasdan sinab ko'rsangiz, ma'lumot faqat shu qurilmada qoladi.": "С профилем словари, XP и результаты хранятся в облаке и открываются на любом устройстве. Если пробуете без регистрации, данные остаются только на этом устройстве.",
   "Rus tilida ishlatsa bo'ladimi?": "Можно пользоваться на русском?",
   "Ha. Yuqoridagi UZ / RU tugmasi bilan tilni almashtiring: menyular ham, so'zlarning tarjimasi ham tanlangan tilda chiqadi.": "Да. Переключите язык кнопкой UZ / RU вверху: и меню, и переводы слов будут на выбранном языке.",
-  "IELTS — British Council, IDP va Cambridge University Press & Assessment'ning ro'yxatdan o'tgan savdo belgisi. Bu sayt ular bilan bog'liq emas.": "IELTS — зарегистрированный товарный знак British Council, IDP и Cambridge University Press & Assessment. Этот сайт с ними не связан."
+  "IELTS — British Council, IDP va Cambridge University Press & Assessment'ning ro'yxatdan o'tgan savdo belgisi. Bu sayt ular bilan bog'liq emas.": "IELTS — зарегистрированный товарный знак British Council, IDP и Cambridge University Press & Assessment. Этот сайт с ними не связан.",
+  "Kubni aylantiring": "Покрутите куб",
+  "So'z kubi: sichqoncha yoki barmoq bilan aylantiring": "Куб слов: вращайте мышью или пальцем",
+  "yaxshilamoq": "улучшать",
+  "hal qiluvchi": "решающий",
+  "kamaymoq": "снижаться"
 };
