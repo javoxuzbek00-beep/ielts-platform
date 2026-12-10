@@ -291,6 +291,8 @@
     @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/unbounded-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
     @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/unbounded-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/golos-text-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Unbounded"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/unbounded-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/golos-text-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
     @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/golos-text-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
     :root {
@@ -388,6 +390,10 @@
       .atlas-schedule b { font-size: .68rem; }
     }
   </style>
+  <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
+  <style>.i18n-wait body{visibility:hidden}</style>
+  <script src="assets/i18n-ru.js"></script>
+  <script src="assets/i18n.js"></script>
 </head>
 <body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-8 select-none">
   <svg class="atlas-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -938,6 +944,27 @@
   </div>
 
   <!-- ============ KIRISH / RO'YXATDAN O'TISH ============ -->
+  <div id="lang-modal" data-no-i18n class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lang-title">
+    <div class="w-full max-w-md p-6 sm:p-8 rounded-[2rem] bg-slate-900 border border-slate-700 shadow-2xl space-y-5 animate-slide-up">
+      <div class="text-center space-y-1.5">
+        <p class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">IELTS Vocab Arena</p>
+        <h2 id="lang-title" class="heading-font text-2xl font-black text-white">Tilni tanlang · Выберите язык</h2>
+        <p class="text-sm text-slate-400">Interfeys, flashcard va o'yinlardagi tarjimalar shu tilda bo'ladi.<br>Интерфейс, карточки и переводы в играх будут на этом языке.</p>
+      </div>
+      <div class="grid gap-3">
+        <button type="button" data-lang="uz" onclick="setLanguage('uz')" class="lang-opt group w-full text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-950/60 hover:border-amber-300 transition flex items-center gap-4">
+          <span class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 text-white font-black flex items-center justify-center">UZ</span>
+          <span><span class="block text-lg font-black text-white">O'zbekcha</span><span class="block text-xs text-slate-400">mitigate — yumshatmoq</span></span>
+        </button>
+        <button type="button" data-lang="ru" onclick="setLanguage('ru')" class="lang-opt group w-full text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-950/60 hover:border-amber-300 transition flex items-center gap-4">
+          <span class="w-12 h-12 shrink-0 rounded-xl bg-slate-800 text-white font-black flex items-center justify-center">RU</span>
+          <span><span class="block text-lg font-black text-white">Русский</span><span class="block text-xs text-slate-400">mitigate — смягчать</span></span>
+        </button>
+      </div>
+      <p class="text-center text-[11px] text-slate-400">Keyin profil oynasidan o'zgartirish mumkin · Можно изменить позже в профиле</p>
+    </div>
+  </div>
+
   <div id="auth-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if (event.target === this) closeAuth()">
     <form id="auth-form" onsubmit="submitAuth(event)" class="bg-slate-900 border border-slate-700/80 rounded-[2rem] p-6 sm:p-8 max-w-sm w-full shadow-2xl animate-pop my-auto space-y-4" autocomplete="on">
       <div class="flex items-start justify-between gap-3">
@@ -968,6 +995,7 @@
       <p id="auth-error" class="hidden text-sm font-bold text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl px-3 py-2"></p>
       <button id="auth-submit" type="submit" class="btn-3d w-full py-3.5 rounded-2xl btn-primary text-white font-black">Profil yaratish</button>
       <p class="text-center text-sm text-slate-400"><span id="auth-switch-text">Profilingiz bormi?</span> <button type="button" id="auth-switch" onclick="openAuth(authMode === 'signup' ? 'login' : 'signup')" class="font-black text-orange-300 hover:text-orange-200">Kirish</button></p>
+      <p class="text-center" data-no-i18n><button type="button" onclick="closeAuth(); openLangPicker()" class="text-xs font-black text-slate-400 hover:text-white transition"><i class="fa-solid fa-globe mr-1"></i> O'zbekcha · Русский</button></p>
     </form>
   </div>
 
@@ -1185,6 +1213,10 @@
     decks = decks.filter(d => !(d.id === 'default-1' && (d.words || []).every(w => !w.lastReviewed && !w.mastered)));
 
     let stats = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATS)), Store.loadStats() || {});
+    // Interfeys va so'z tarjimalari tili: 'uz' yoki 'ru'
+    const LANG = (window.I18N && I18N.lang) || 'uz';
+    const LOCALE = LANG === 'ru' ? 'ru-RU' : 'uz-UZ';
+    function nat(w) { return (w && (LANG === 'ru' ? w.ru_meaning : w.uz_meaning)) || ''; }
     if (!stats.answers || typeof stats.answers !== 'object') stats.answers = { correct: 0, total: 0 };
     if (!stats.days || typeof stats.days !== 'object') stats.days = {};
 
@@ -1466,8 +1498,8 @@
     function normText(s) {
       return String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
     }
-    function hasMeaning(w) { return !!(w && w.word && (w.uz_meaning || w.en_meaning)); }
-    function meaningOf(w) { return w.uz_meaning || w.en_meaning || ''; }
+    function hasMeaning(w) { return !!(w && w.word && (nat(w) || w.en_meaning)); }
+    function meaningOf(w) { return nat(w) || w.en_meaning || ''; }
     function sentenceTokens(s) {
       return String(s || '').match(/[A-Za-z0-9À-ÿ]+(?:['’-][A-Za-z0-9À-ÿ]+)*/g) || [];
     }
@@ -1521,8 +1553,8 @@
     // Chalg'ituvchi variantlar: avval shu to'plamdagi boshqa so'zlar ma'nosi (eng foydali),
     // keyin AI distraktorlari, keyin boshqa to'plamlar
     function distractorMeanings(item, n = 3) {
-      const useUz = !!item.uz_meaning;
-      const pick = w => (useUz ? w.uz_meaning : w.en_meaning) || '';
+      const useUz = !!nat(item);
+      const pick = w => (useUz ? nat(w) : w.en_meaning) || '';
       const answer = normText(pick(item));
       const seen = new Set([answer]);
       const out = [];
@@ -1854,7 +1886,7 @@
             <div id="fc-inner" class="card-inner relative w-full min-h-[360px]">
               <div class="card-front absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 border-blue-500/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 font-black text-[10px] rounded-lg tracking-wider uppercase">So'z #${currentIndex + 1}</span>
+                  <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 font-black text-[10px] rounded-lg tracking-wider uppercase">${LANG === 'ru' ? 'Слово' : "So'z"} #${currentIndex + 1}</span>
                   <span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i> Aylantirish: bosing yoki Space</span>
                 </div>
                 <div class="text-center py-4">
@@ -1871,10 +1903,10 @@
                   <span class="text-lg font-black text-white">${escapeHtml(item.word)}</span>
                   <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Ma'nosi</span>
                 </div>
-                ${item.uz_meaning ? `
+                ${nat(item) ? `
                   <div class="bg-emerald-950/40 border border-emerald-500/25 p-3 rounded-2xl">
                     <p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha</p>
-                    <p class="text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(item.uz_meaning)}</p>
+                    <p class="text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(nat(item))}</p>
                   </div>` : ''}
                 ${item.en_meaning ? `
                   <div>
@@ -1924,7 +1956,7 @@
         return;
       }
       const item = gameSessionWords[currentIndex];
-      const answer = item.uz_meaning || item.en_meaning;
+      const answer = nat(item) || item.en_meaning;
       const options = shuffle([answer, ...distractorMeanings(item, 3)]);
       mcState = { attempts: 0, done: false, xp: (mcState && mcState.xp) || 0 };
       setGameStats(mcStats());
@@ -1995,7 +2027,7 @@
           b.querySelector('i').className = 'fa-solid fa-check text-emerald-400';
         }
       });
-      document.getElementById('mc-hint').innerHTML = `To'g'ri javob: <span class="text-emerald-300">${escapeHtml(item.uz_meaning || item.en_meaning)}</span>`;
+      document.getElementById('mc-hint').innerHTML = `To'g'ri javob: <span class="text-emerald-300">${escapeHtml(nat(item) || item.en_meaning)}</span>`;
       playTTS(item.word);
       nextQuestion(2000);
     }
@@ -2243,7 +2275,7 @@
 
       const uzHtml = cfg.showUz ? `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-          ${s.gaps.map((g, i) => `<p class="text-xs text-slate-400"><b class="text-amber-400">${g0 + i + 1}.</b> ${escapeHtml(g.w.uz_meaning || g.w.en_meaning)}</p>`).join('')}
+          ${s.gaps.map((g, i) => `<p class="text-xs text-slate-400"><b class="text-amber-400">${g0 + i + 1}.</b> ${escapeHtml(nat(g.w) || g.w.en_meaning)}</p>`).join('')}
         </div>` : '';
 
       const canHint = cfg.type && !s.roundDone;
@@ -2278,7 +2310,7 @@
           <p class="text-[11px] uppercase font-black tracking-widest text-slate-400">Shu matndagi so'zlar</p>
           ${gapState.gaps.map(g => `
             <p class="text-sm"><b class="${g.state === 'ok' ? 'text-emerald-300' : 'text-amber-300'}">${escapeHtml(g.answer)}</b>
-            <span class="text-slate-400">— ${escapeHtml(g.w.uz_meaning || g.w.en_meaning)}</span>
+            <span class="text-slate-400">— ${escapeHtml(nat(g.w) || g.w.en_meaning)}</span>
             ${g.state === 'ok' ? '<i class="fa-solid fa-check text-emerald-400 ml-1"></i>' : '<i class="fa-solid fa-rotate-left text-amber-400 ml-1"></i>'}</p>`).join('')}
         </div>`;
     }
@@ -2441,7 +2473,7 @@
       const r = levelRank(activeLevel());
       const useEn = r >= 4 && item.en_meaning;
       const mainPrompt = useEn ? item.en_meaning : meaningOf(item);
-      const subPrompt = r === 3 && item.uz_meaning && item.en_meaning ? item.en_meaning : '';
+      const subPrompt = r === 3 && nat(item) && item.en_meaning ? item.en_meaning : '';
 
       stage.innerHTML = `
         <div class="max-w-xl w-full space-y-5 text-center animate-pop">
@@ -3817,7 +3849,7 @@
     }
 
     // Bosh sahifa: salomlashish, maqsad halqasi, haftalik faollik
-    const UZ_WEEKDAYS = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
+    const UZ_WEEKDAYS = LANG === 'ru' ? ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'] : ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
 
     function renderHomeExtras(plan) {
       const greet = document.getElementById('home-greeting');
@@ -4070,8 +4102,8 @@
 
     // Takrorlash uchun chalg'ituvchi ma'nolar: barcha to'plamlardagi boshqa so'zlardan
     function reviewDistractors(w, n = 3) {
-      const useUz = !!w.uz_meaning;
-      const pick = x => (useUz ? x.uz_meaning : x.en_meaning) || '';
+      const useUz = !!nat(w);
+      const pick = x => (useUz ? nat(x) : x.en_meaning) || '';
       const seen = new Set([normText(pick(w))]);
       const out = [];
       shuffle(allWords().map(x => x.w).filter(x => x !== w)).forEach(x => {
@@ -4133,7 +4165,7 @@
           </div>
           <div class="space-y-3 animate-slide-up text-left">
             ${banner}
-            ${w.uz_meaning ? `<div class="bg-emerald-950/30 border border-emerald-500/20 p-3 rounded-2xl"><p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha</p><p class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(w.uz_meaning)}</p></div>` : ''}
+            ${nat(w) ? `<div class="bg-emerald-950/30 border border-emerald-500/20 p-3 rounded-2xl"><p class="text-[10px] text-emerald-400 uppercase font-black tracking-wider">O'zbekcha</p><p class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">${escapeHtml(nat(w))}</p></div>` : ''}
             ${w.en_meaning ? `<div><p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">English definition</p><p class="text-sm sm:text-base font-semibold text-slate-200 mt-0.5 leading-snug">${escapeHtml(w.en_meaning)}</p></div>` : ''}
             ${w.context_sentence ? `<div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl"><p class="text-[10px] text-slate-400 uppercase font-black tracking-wider">Misol</p><p class="text-xs sm:text-sm text-slate-300 italic mt-1 leading-relaxed">"${highlightWordInSentence(w.context_sentence, w.word)}"</p></div>` : ''}
           </div>`;
@@ -4162,7 +4194,7 @@
           <div class="text-center py-3">
             <p class="text-[10px] text-indigo-300 uppercase font-black tracking-widest">Shu ma'noli so'zni yozing</p>
             <p class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug">${escapeHtml(meaningOf(w))}</p>
-            ${w.uz_meaning && w.en_meaning ? `<p class="text-xs text-slate-400 italic mt-1.5">${escapeHtml(w.en_meaning)}</p>` : ''}
+            ${nat(w) && w.en_meaning ? `<p class="text-xs text-slate-400 italic mt-1.5">${escapeHtml(w.en_meaning)}</p>` : ''}
           </div>
           <input id="review-input" type="text" value="${escapeHtml(item.value)}" oninput="reviewSession.queue[reviewSession.index].value=this.value"
             onkeydown="if(event.key==='Enter'){event.preventDefault(); event.stopPropagation(); reviewTypeCheck();}"
@@ -4535,8 +4567,10 @@
         if (!r) return;
         if (r.phonetic) w.phonetic = String(r.phonetic);
         if (r.en_meaning) w.en_meaning = String(r.en_meaning);
-        // Foydalanuvchi (ustoz) o'zi yozgan tarjima ustun turadi
-        if (r.uz_meaning && !w.userMeaning) w.uz_meaning = String(r.uz_meaning);
+        // Foydalanuvchi (ustoz) o'zi yozgan tarjima ustun turadi (true = eski yozuv, o'zbekcha)
+        const own = w.userMeaning === true ? 'uz' : w.userMeaning;
+        if (r.uz_meaning && own !== 'uz') w.uz_meaning = String(r.uz_meaning);
+        if (r.ru_meaning && own !== 'ru') w.ru_meaning = String(r.ru_meaning);
         if (r.context_sentence) w.context_sentence = String(r.context_sentence);
         if (Array.isArray(r.distractors) && r.distractors.length) w.distractors = r.distractors.slice(0, 3).map(String);
         if (w.en_meaning && w.context_sentence) delete w.needsAI;
@@ -4666,8 +4700,9 @@
           word: e.word,
           phonetic: '',
           en_meaning: '',
-          uz_meaning: e.meaning,
-          userMeaning: true, // tarjima faqat foydalanuvchidan — AI uni o'zgartirmaydi
+          uz_meaning: LANG === 'ru' ? '' : e.meaning,
+          ru_meaning: LANG === 'ru' ? e.meaning : '',
+          userMeaning: LANG, // shu tildagi tarjima foydalanuvchidan — AI uni o'zgartirmaydi
           context_sentence: '',
           distractors: [],
           needsAI: true
@@ -4891,9 +4926,65 @@
     }
 
     // Bulutdan kelgan yengil so'zlarga ta'rif/talaffuzni umumiy bazadan qaytaramiz (AI chaqirilmaydi)
+    // Rus tilida: ruscha tarjimasi yo'q eski so'zlarga AI'dan (avval umumiy keshdan) tarjima olinadi.
+    // Faqat ru_meaning yoziladi — kitobdagi asl gap va boshqa ma'lumotlar o'zgarmaydi.
+    let nativeFilling = false;
+    async function ensureNativeMeanings() {
+      if (LANG !== 'ru' || nativeFilling || !navigator.onLine) return;
+      const need = [];
+      decks.forEach(d => d.words.forEach(w => { if (w.word && !w.ru_meaning) need.push(w); }));
+      if (!need.length) return;
+      nativeFilling = true;
+      try {
+        const uniq = [...new Map(need.map(w => [w.word.toLowerCase().trim(), w.word])).values()].slice(0, 400);
+        const chunks = [];
+        for (let i = 0; i < uniq.length; i += 10) chunks.push(uniq.slice(i, i + 10));
+        const got = new Map();
+        const worker = async () => {
+          while (chunks.length) {
+            const c = chunks.shift();
+            try {
+              const data = await postAI({ mode: 'enrich', words: c.map(word => ({ word })) });
+              (data.words || []).forEach(r => { if (r && r.word && r.ru_meaning) got.set(String(r.word).toLowerCase().trim(), String(r.ru_meaning)); });
+            } catch (_) { /* keyingi safar */ }
+          }
+        };
+        await Promise.all([worker(), worker()]);
+        let changed = false;
+        need.forEach(w => { const v = got.get(w.word.toLowerCase().trim()); if (v && !w.ru_meaning) { w.ru_meaning = v; changed = true; } });
+        if (changed) Store.saveDecks(decks);
+      } finally { nativeFilling = false; }
+    }
+
+    function openLangPicker() {
+      const m = document.getElementById('lang-modal');
+      const cur = localStorage.getItem('ielts_lang') || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : '');
+      m.querySelectorAll('.lang-opt').forEach(b => {
+        const on = b.dataset.lang === cur;
+        b.classList.toggle('border-amber-300', on);
+        b.classList.toggle('border-slate-700', !on);
+      });
+      m.classList.remove('hidden');
+    }
+    async function setLanguage(l) {
+      l = l === 'ru' ? 'ru' : 'uz';
+      const prev = localStorage.getItem('ielts_lang');
+      localStorage.setItem('ielts_lang', l);
+      stats.prefs = stats.prefs || {};
+      if (stats.prefs.lang !== l) { stats.prefs.lang = l; saveStats(); }
+      if (l === LANG && prev) { document.getElementById('lang-modal').classList.add('hidden'); return; }
+      if (l === LANG) { document.getElementById('lang-modal').classList.add('hidden'); return; }
+      // Yangi til — sahifa shu tilda qayta ochiladi (avval bulutga yuboramiz)
+      document.documentElement.classList.add('i18n-wait');
+      if (Account.get()) { try { await Promise.race([cloudPush(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {} }
+      location.reload();
+    }
+    if (!localStorage.getItem('ielts_lang')) setTimeout(openLangPicker, 0);
+    setTimeout(() => ensureNativeMeanings(), 3000);
+
     async function hydrateFromCache() {
       const need = [];
-      decks.forEach(d => d.words.forEach(w => { if (w.word && !w.en_meaning) need.push(w); }));
+      decks.forEach(d => d.words.forEach(w => { if (w.word && (!w.en_meaning || (LANG === 'ru' && !w.ru_meaning))) need.push(w); }));
       if (!need.length) return;
       try {
         const res = await fetch('/api/ai', {
@@ -4910,6 +5001,7 @@
           if (!w.en_meaning && hit.en_meaning) { w.en_meaning = hit.en_meaning; changed = true; }
           if (!w.phonetic && hit.phonetic) { w.phonetic = hit.phonetic; changed = true; }
           if (!w.context_sentence && hit.context_sentence) { w.context_sentence = hit.context_sentence; changed = true; }
+          if (!w.ru_meaning && hit.ru_meaning) { w.ru_meaning = hit.ru_meaning; changed = true; }
         });
         if (changed) {
           window.skipDirtyOnce = true; // faqat ko'rinish ma'lumoti — bulutga qayta yuborish shart emas
@@ -5010,6 +5102,11 @@
       Store.saveStats(merged.stats || {});
       window.skipDirtyOnce = false;
       localStorage.setItem(DELETED_KEY, JSON.stringify(merged.deleted || []));
+      const cloudLang = merged.stats && merged.stats.prefs && merged.stats.prefs.lang;
+      if ((cloudLang === 'uz' || cloudLang === 'ru') && cloudLang !== LANG) {
+        localStorage.setItem('ielts_lang', cloudLang);
+        setTimeout(() => location.reload(), 1500);
+      }
       localStorage.setItem(OWNER_KEY, sess.user.id);
       localStorage.setItem(INTRO_KEY, '1');
       localStorage.setItem(SEEN_KEY, cloudAt || '');
@@ -5038,7 +5135,7 @@
         if (!cloud && countLocalWords(localSnapshot()) > 0) localStorage.setItem('ielts_dirty', '1');
         if (localStorage.getItem('ielts_dirty') === '1') await cloudPush();
         else { cloudState = { status: 'saved', at: Date.parse(updated_at) || Date.now(), error: '' }; renderProfileButton(); }
-        hydrateFromCache();
+        hydrateFromCache().then(ensureNativeMeanings);
       } catch (e) {
         cloudState = { status: e.offline ? 'offline' : 'error', at: cloudState.at, error: e.message };
         renderProfileButton();
@@ -5286,13 +5383,13 @@
       const bad = cloudState.status === 'error' || cloudState.status === 'offline';
       const syncText = cloudState.status === 'saving' ? 'Saqlanmoqda…'
         : bad ? `${cloudLabel()}. Ma'lumotlar shu qurilmada xavfsiz turibdi.`
-        : cloudState.at ? `Hammasi bulutda saqlangan · ${new Date(cloudState.at).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
+        : cloudState.at ? `Hammasi bulutda saqlangan · ${new Date(cloudState.at).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })}` : 'Bulutga ulangan';
       const tile = (label, value, cls) => `<div class="p-3 rounded-2xl bg-slate-950 border border-slate-800"><p class="text-[11px] uppercase font-black tracking-wider text-slate-400">${label}</p><p class="text-xl font-black ${cls} mt-0.5">${value}</p></div>`;
       const vers = profileVersions === null ? '<p class="text-[11px] text-slate-400">Yuklanmoqda…</p>'
         : !profileVersions.length ? "<p class=\"text-[11px] text-slate-400\">Hozircha nusxa yo'q — server har 6 soatda avtomatik nusxa oladi.</p>"
         : profileVersions.map(v => `
           <div class="flex items-center justify-between gap-2 py-1.5">
-            <span class="text-xs text-slate-300">${new Date(v.saved_at).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.words} ta so'z</span>
+            <span class="text-xs text-slate-300">${new Date(v.saved_at).toLocaleString(LOCALE, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${v.words} ta so'z</span>
             <button onclick="restoreVersion(${Number(v.id)})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-black text-slate-200">Tiklash</button>
           </div>`).join('');
       document.getElementById('profile-body').innerHTML = `
@@ -5308,7 +5405,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5 mt-6">
           ${tile('Daraja', `${lv.level}-daraja`, 'text-indigo-300')}
-          ${tile('XP', userXP.toLocaleString('uz-UZ'), 'text-white')}
+          ${tile('XP', userXP.toLocaleString(LOCALE), 'text-white')}
           ${tile('Streak', `${currentStreak()} kun`, 'text-orange-300')}
           ${tile('Aniqlik', acc, 'text-emerald-400')}
           ${tile("To'plamlar", decks.length, 'text-white')}
@@ -5316,6 +5413,12 @@
         </div>
         <div class="mt-4 p-3 rounded-2xl ${bad ? 'bg-amber-950/40 border border-amber-500/30 text-amber-200' : 'bg-emerald-950/30 border border-emerald-500/20 text-emerald-200'} text-xs font-bold">
           <i class="fa-solid ${bad ? 'fa-cloud-arrow-up' : 'fa-cloud'} mr-1.5"></i>${syncText}
+        </div>
+        <div class="mt-3 p-3 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3" data-no-i18n>
+          <span class="text-xs font-black text-slate-300"><i class="fa-solid fa-globe mr-1.5 text-slate-400"></i>${LANG === 'ru' ? 'Язык' : 'Til'}</span>
+          <div class="flex gap-1.5" role="group" aria-label="${LANG === 'ru' ? 'Язык интерфейса' : 'Interfeys tili'}">
+            ${[['uz', "O'zbekcha"], ['ru', 'Русский']].map(([k, t]) => `<button onclick="setLanguage('${k}')" aria-pressed="${LANG === k}" class="px-3 py-1.5 rounded-xl text-xs font-black transition ${LANG === k ? 'bg-amber-300 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-white'}">${t}</button>`).join('')}
+          </div>
         </div>
         <button onclick="exportMyWords()" class="mt-3 w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-download mr-1.5"></i> Lug'atlarimni yuklab olish</button>
         <details class="mt-3 p-3 rounded-2xl bg-slate-950 border border-slate-800">

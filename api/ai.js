@@ -39,10 +39,10 @@ function scanPromptFull(pick) {
   return `Analyze this photo of a book / IELTS Reading page.
 1. Create a concise TOPIC TITLE in CAPITAL LETTERS (e.g. "URBAN MIGRATION").
 2. ${PICK_RULES[pick]} Give each in its dictionary (base) form.
-3. For each: word, British IPA, short English definition (max 12 words), natural Uzbek (Latin) translation, and the exact sentence from the text that contains it.
+3. For each: word, British IPA, short English definition (max 12 words), natural Uzbek (Latin) translation, natural Russian translation, and the exact sentence from the text that contains it.
 
 Return ONLY raw JSON:
-{"title":"TOPIC TITLE","words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something less severe","uz_meaning":"yumshatmoq","context_sentence":"Exact sentence from the text."}]}`;
+{"title":"TOPIC TITLE","words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something less severe","uz_meaning":"yumshatmoq","ru_meaning":"смягчать","context_sentence":"Exact sentence from the text."}]}`;
 }
 
 // Kesh yoqilganda: rasmdan faqat so'z va asl gap (chiquvchi tokenlar ~3 baravar kam)
@@ -59,18 +59,19 @@ Return ONLY raw JSON:
 // Foydalanuvchining o'z tarjimasi AI'ga yuborilmaydi: umumiy bazaga faqat AI'ning
 // o'z natijasi yoziladi (bitta foydalanuvchi boshqalar uchun noto'g'ri tarjima kirita olmasin).
 function buildEnrichPrompt(words) {
-  return `You are an IELTS vocabulary teacher for Uzbek-speaking B1-B2 learners.
+  return `You are an IELTS vocabulary teacher for Uzbek- and Russian-speaking B1-B2 learners.
 For EACH input word return learning data. Rules:
 - "word": EXACTLY as given, same order.
 - "phonetic": British IPA between slashes.
 - "en_meaning": short learner-dictionary definition of its most common academic/IELTS meaning, max 12 words.
 - "uz_meaning": natural Uzbek (Latin script) translation of that meaning.
+- "ru_meaning": natural Russian (Cyrillic) translation of that meaning.
 - "context_sentence": one natural IELTS-style sentence (10-18 words) containing the word EXACTLY as given.
 
 Input: ${JSON.stringify(words)}
 
 Return ONLY raw JSON:
-{"words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something bad less severe","uz_meaning":"yumshatmoq","context_sentence":"Governments must act to mitigate the effects of climate change."}]}`;
+{"words":[{"word":"mitigate","phonetic":"/ˈmɪtɪɡeɪt/","en_meaning":"to make something bad less severe","uz_meaning":"yumshatmoq","ru_meaning":"смягчать","context_sentence":"Governments must act to mitigate the effects of climate change."}]}`;
 }
 
 // ==========================================
@@ -84,6 +85,7 @@ function normalizeWord(w) {
     phonetic: str(w?.phonetic, 80),
     en_meaning: str(w?.en_meaning, 300),
     uz_meaning: str(w?.uz_meaning, 200),
+    ru_meaning: str(w?.ru_meaning, 200),
     context_sentence: str(w?.context_sentence, 400)
   };
 }
@@ -178,7 +180,7 @@ async function cacheGet(keys) {
   try {
     const list = keys.map(k => `"${k.replace(/"/g, '')}"`).join(',');
     const res = await sbFetch(cfg,
-      `word_cache?select=word_key,word,phonetic,en_meaning,uz_meaning,context_sentence&word_key=in.(${encodeURIComponent(list)})`);
+      `word_cache?select=word_key,word,phonetic,en_meaning,uz_meaning,ru_meaning,context_sentence&word_key=in.(${encodeURIComponent(list)})`);
     if (!res.ok) {
       console.warn(JSON.stringify({ tag: 'cache_error', op: 'get', status: res.status }));
       return found;
@@ -210,6 +212,22 @@ async function cachePut(words, source) {
   } catch (err) {
     console.warn(JSON.stringify({ tag: 'cache_error', op: 'put', error: err.name, message: redact(err.message) }));
   }
+}
+
+// Eski yozuvlarga faqat ruscha tarjima qo'shiladi (boshqa ustunlar o'zgarmaydi)
+async function cacheFillRu(list) {
+  const cfg = cacheConfig();
+  if (!cfg || !list.length) return;
+  await Promise.all(list.filter(x => isCacheable(x.key)).slice(0, 60).map(async x => {
+    try {
+      const res = await sbFetch(cfg, `word_cache?word_key=eq.${encodeURIComponent(x.key)}&ru_meaning=is.null`, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ru_meaning: str(x.ru, 200) })
+      });
+      if (!res.ok) console.warn(JSON.stringify({ tag: 'cache_error', op: 'fill_ru', status: res.status }));
+    } catch (err) {
+      console.warn(JSON.stringify({ tag: 'cache_error', op: 'fill_ru', error: err.name }));
+    }
+  }));
 }
 
 // ==========================================
@@ -291,21 +309,27 @@ async function enrichWithCache(apiKey, words, mode) {
   const cached = await cacheGet(keys);
 
   const missing = items.filter(w => !cached.has(wordKey(w)));
+  const needRu = items.filter(w => { const c = cached.get(wordKey(w)); return c && !c.ru_meaning; });
+  const ask = [...new Set([...missing, ...needRu])];
   const fresh = new Map();
   let usage = null;
+  const ruFill = [];
 
-  if (missing.length) {
-    const r = await callGemini(apiKey, [{ text: buildEnrichPrompt(missing) }], mode);
+  if (ask.length) {
+    const r = await callGemini(apiKey, [{ text: buildEnrichPrompt(ask) }], mode);
     usage = r.usage;
     const list = (Array.isArray(r.parsed) ? r.parsed : r.parsed?.words) || [];
     const normalized = list.map(normalizeWord).filter(w => w.word);
     const byKey = new Map(normalized.map(w => [wordKey(w.word), w]));
     // AI so'z yozilishini o'zgartirgan bo'lsa — tartib bo'yicha moslaymiz
-    missing.forEach((w, i) => {
-      const hit = byKey.get(wordKey(w)) || (normalized.length === missing.length ? normalized[i] : null);
-      if (hit) fresh.set(wordKey(w), { ...hit, word: w });
+    ask.forEach((w, i) => {
+      const hit = byKey.get(wordKey(w)) || (normalized.length === ask.length ? normalized[i] : null);
+      if (!hit) return;
+      const c = cached.get(wordKey(w));
+      if (c) { if (hit.ru_meaning) { c.ru_meaning = hit.ru_meaning; ruFill.push({ key: wordKey(w), ru: hit.ru_meaning }); } }
+      else fresh.set(wordKey(w), { ...hit, word: w });
     });
-    await cachePut([...fresh.values()], mode);
+    await Promise.all([cachePut([...fresh.values()], mode), cacheFillRu(ruFill)]);
   }
 
   const out = items
@@ -406,7 +430,7 @@ async function handleLookup(words, res) {
   const out = [];
   for (let i = 0; i < keys.length; i += 80) {
     const found = await cacheGet(keys.slice(i, i + 80));
-    found.forEach((v, k) => out.push({ key: k, phonetic: v.phonetic, en_meaning: v.en_meaning, context_sentence: v.context_sentence }));
+    found.forEach((v, k) => out.push({ key: k, phonetic: v.phonetic, en_meaning: v.en_meaning, uz_meaning: v.uz_meaning, ru_meaning: v.ru_meaning, context_sentence: v.context_sentence }));
   }
   return res.status(200).json({ words: out });
 }
