@@ -594,11 +594,64 @@
     }
   </style>
   <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
-  <style>.i18n-wait body{visibility:hidden}.i18n-wait body *,.i18n-wait body *::before,.i18n-wait body *::after{transition:none!important;animation:none!important}</style>
+  <style>.i18n-wait body{visibility:hidden}.i18n-wait body *:not(#boot):not(#boot *),.i18n-wait body *:not(#boot *)::before,.i18n-wait body *:not(#boot *)::after{transition:none!important;animation:none!important}</style>
+  <style>
+    #boot { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.6rem; background: #110b1e; visibility: visible; transition: opacity .2s ease; }
+    #boot.is-gone { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    #boot .boot-stage { opacity: 0; animation: boot-in .5s .2s ease-out forwards; display: flex; flex-direction: column; align-items: center; gap: 2.6rem; }
+    @keyframes boot-in { to { opacity: 1; } }
+    .boot-deck { --d: 3.3s; position: relative; width: 8.5rem; height: 5.4rem; perspective: 700px; }
+    .boot-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(18deg) rotateY(-22deg); }
+    .boot-card { position: absolute; inset: 0; transform-style: preserve-3d; animation: boot-deck var(--d) cubic-bezier(.65,0,.35,1) infinite; }
+    .boot-card:nth-child(2) { animation-delay: calc(var(--d) / -3); }
+    .boot-card:nth-child(3) { animation-delay: calc(var(--d) / -1.5); }
+    .boot-face { position: absolute; inset: 0; border-radius: .45rem; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 16px 24px -14px rgba(0,0,0,.9); display: flex; flex-direction: column; }
+    .boot-face b { flex: 1; display: grid; place-items: center; font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -.02em; }
+    .boot-front { background: #f7f0ff; color: #1b1430; }
+    .boot-card:nth-child(2) .boot-front { background: #e3e9ff; }
+    .boot-card:nth-child(3) .boot-front { background: #fff3cf; }
+    .boot-back { background: #3f5fff; color: #fff; transform: rotateX(180deg); }
+    .boot-back b { font-size: 1.5rem; }
+    .boot-selv { height: 4px; flex: none; background: repeating-linear-gradient(90deg, #ffc61a 0 10px, #110b1e 10px 12px, #3f5fff 12px 22px, #110b1e 22px 24px, #19c48a 24px 30px, #110b1e 30px 32px, #f7f0ff 32px 35px, #110b1e 35px 37px); }
+    @keyframes boot-deck {
+      0% { transform: translate3d(0, 0, 0) rotateX(0); }
+      9% { transform: translate3d(0, -2.6rem, 40px) rotateX(-90deg); }
+      20% { transform: translate3d(0, -1.2rem, -50px) rotateX(-180deg); }
+      33.3% { transform: translate3d(0, -1rem, -36px) rotateX(-360deg); }
+      66.6% { transform: translate3d(0, -.5rem, -18px) rotateX(-360deg); }
+      100% { transform: translate3d(0, 0, 0) rotateX(-360deg); }
+    }
+    .boot-label { font-family: "Golos Text", system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a492ba; }
+    @media (prefers-reduced-motion: reduce) { .boot-card { animation: none; } .boot-card:nth-child(2) { transform: translate3d(0, -.5rem, -18px); } .boot-card:nth-child(3) { transform: translate3d(0, -1rem, -36px); } }
+  </style>
   <script src="assets/i18n-ru.js"></script>
   <script src="assets/i18n.js"></script>
 </head>
 <body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-8 select-none">
+  <div id="boot" role="status" aria-live="polite" data-no-i18n>
+    <div class="boot-stage" aria-hidden="true">
+      <div class="boot-deck"><div class="boot-tilt">
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>mitigate</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>vital</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+        <div class="boot-card"><div class="boot-face boot-front"><span class="boot-selv"></span><b>scarce</b></div><div class="boot-face boot-back"><b><i class="fa-solid fa-bolt-lightning"></i></b></div></div>
+      </div></div>
+    </div>
+    <p class="boot-label" id="boot-label">Yuklanmoqda</p>
+  </div>
+  <script>
+    (function () {
+      var boot = document.getElementById('boot'), label = document.getElementById('boot-label'), t0 = Date.now();
+      var text = function (l) { label.textContent = l === 'ru' ? 'Загрузка' : 'Yuklanmoqda'; };
+      try { text(localStorage.getItem('ielts_lang')); } catch (e) {}
+      // Sahifa to'liq yuklanib, tarjima tugagach yopiladi (eng ko'pi 12 soniya)
+      (function wait() {
+        var h = document.documentElement;
+        if ((document.readyState === 'complete' && !h.classList.contains('i18n-wait')) || Date.now() - t0 > 12000) { boot.classList.add('is-gone'); return; }
+        setTimeout(wait, 60);
+      })();
+      window.IELTS_BOOT = { show: function (l) { if (l) text(l); boot.classList.remove('is-gone'); } };
+    })();
+  </script>
   <svg class="atlas-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="ikat-warp" x="-4%" y="-2%" width="108%" height="104%" color-interpolation-filters="sRGB">
@@ -5304,6 +5357,7 @@
       if (l === LANG && prev) { document.getElementById('lang-modal').classList.add('hidden'); return; }
       if (l === LANG) { document.getElementById('lang-modal').classList.add('hidden'); return; }
       // Yangi til — sahifa shu tilda qayta ochiladi (avval bulutga yuboramiz)
+      if (window.IELTS_BOOT) IELTS_BOOT.show(l);
       document.documentElement.classList.add('i18n-wait');
       if (Account.get()) { try { await Promise.race([cloudPush(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {} }
       location.reload();
