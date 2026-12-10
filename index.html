@@ -118,7 +118,7 @@
       width: 2.7rem; height: 2.7rem; border-radius: .95rem; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
       background: rgba(var(--accent), .15); color: rgb(var(--accent));
-      transition: all .25s;
+      transition: background-color .25s, color .25s, box-shadow .25s, transform .25s;
     }
     .nav-card.is-active .nav-ic, .mode-card.is-active .nav-ic {
       background: rgb(var(--accent)); color: #fff; box-shadow: 0 8px 20px -6px rgba(var(--accent), .8);
@@ -594,7 +594,7 @@
     }
   </style>
   <script>try{if(localStorage.getItem('ielts_lang')==='ru'){document.documentElement.lang='ru';document.documentElement.classList.add('i18n-wait');}}catch(e){}</script>
-  <style>.i18n-wait body{visibility:hidden}</style>
+  <style>.i18n-wait body{visibility:hidden}.i18n-wait body *,.i18n-wait body *::before,.i18n-wait body *::after{transition:none!important;animation:none!important}</style>
   <script src="assets/i18n-ru.js"></script>
   <script src="assets/i18n.js"></script>
 </head>
