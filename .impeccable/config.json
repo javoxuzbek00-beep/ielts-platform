@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dev/loader-preview.html"
+        ],
+        "createdAt": "2026-12-10T18:18:53.030Z",
+        "reason": "agent decided: dev-only loader comparison page; words are centered in 8.5rem cards/4.2rem cube faces via grid, not edge-flush"
+      }
+    ]
+  }
+}
