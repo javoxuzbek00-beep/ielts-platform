@@ -101,6 +101,10 @@ create table if not exists public.feedback (
   ip_hash     text not null default '',               -- IP emas, faqat tuzli xesh (spam chegarasi uchun)
   constraint feedback_message_len check (char_length(message) between 3 and 2000)
 );
+alter table public.feedback add column if not exists rating smallint check (rating between 1 and 5);
+alter table public.feedback add column if not exists device text not null default '';
+alter table public.feedback alter column message drop not null;
+alter table public.feedback drop constraint if exists feedback_message_len;
 create index if not exists feedback_ip_idx on public.feedback (ip_hash, created_at desc);
 
 alter table public.feedback enable row level security;

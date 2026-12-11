@@ -637,6 +637,12 @@
     @keyframes rv-cloth { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
     @keyframes rv-up { from { opacity: 0; transform: translateY(108%); } to { opacity: 1; transform: none; } }
     @keyframes rv-soft { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .fb-stars { display: inline-flex; gap: .35rem; }
+    .fb-stars button { width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: grid; place-items: center; font-size: 1.5rem; color: #334155; transition: color .15s, transform .15s; }
+    .fb-stars button:hover { transform: scale(1.1); }
+    .fb-stars button:active { transform: scale(.95); }
+    .fb-stars button:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; }
+    .fb-stars button.is-on { color: #fcd34d; }
     .fb-kind { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .75rem .4rem; border-radius: 1rem; border: 2px solid #334155; background: #020617; color: #cbd5e1; font-weight: 900; font-size: .8rem; transition: border-color .2s, color .2s, background-color .2s; }
     .fb-kind i { font-size: 1rem; color: #94a3b8; transition: color .2s; }
     .fb-kind:hover { border-color: #64748b; }
@@ -1408,6 +1414,16 @@
         <button type="button" onclick="closeFeedback()" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="fb-fields" class="space-y-4">
+        <div class="text-center">
+          <p class="text-xs font-black text-slate-300 mb-2">Saytni baholang</p>
+          <div class="fb-stars" role="radiogroup" aria-label="Baho" onmouseleave="fbStarHover(0)">
+            <button type="button" role="radio" aria-checked="false" data-fb-star="1" onclick="setFbRating(1)" onmouseenter="fbStarHover(1)" aria-label="1 / 5"><i class="fa-solid fa-star"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-fb-star="2" onclick="setFbRating(2)" onmouseenter="fbStarHover(2)" aria-label="2 / 5"><i class="fa-solid fa-star"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-fb-star="3" onclick="setFbRating(3)" onmouseenter="fbStarHover(3)" aria-label="3 / 5"><i class="fa-solid fa-star"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-fb-star="4" onclick="setFbRating(4)" onmouseenter="fbStarHover(4)" aria-label="4 / 5"><i class="fa-solid fa-star"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-fb-star="5" onclick="setFbRating(5)" onmouseenter="fbStarHover(5)" aria-label="5 / 5"><i class="fa-solid fa-star"></i></button>
+          </div>
+        </div>
         <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Xabar turi">
           <button type="button" role="radio" data-fb-kind="idea" onclick="setFbKind('idea')" class="fb-kind"><i class="fa-solid fa-lightbulb"></i><span>Taklif</span></button>
           <button type="button" role="radio" data-fb-kind="bug" onclick="setFbKind('bug')" class="fb-kind"><i class="fa-solid fa-bug"></i><span>Xato</span></button>
@@ -1415,7 +1431,7 @@
         </div>
         <label class="block">
           <span class="sr-only">Xabar</span>
-          <textarea id="fb-message" rows="5" maxlength="2000" required oninput="fbCount()" class="w-full p-3.5 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-300 outline-none text-sm text-white placeholder-slate-500 resize-y" placeholder="Masalan: o'yinlarda vaqt tezroq tugayapti..."></textarea>
+          <textarea id="fb-message" rows="4" maxlength="2000" oninput="fbCount()" class="w-full p-3.5 rounded-2xl bg-slate-950 border border-slate-700 focus:border-amber-300 outline-none text-sm text-white placeholder-slate-500 resize-y" placeholder="Masalan: o'yinlarda vaqt tezroq tugayapti..."></textarea>
           <span class="flex justify-end text-[11px] text-slate-500 mt-1"><span id="fb-count" data-no-i18n>0</span>&nbsp;/ 2000</span>
         </label>
         <label class="block">
@@ -5983,7 +5999,21 @@
       setTimeout(() => document.getElementById(signup ? 'auth-name' : 'auth-login').focus(), 50);
     }
     // ---------- Fikr-mulohaza ----------
-    let fbKind = 'idea', fbBusy = false;
+    let fbKind = 'idea', fbBusy = false, fbRating = 0;
+    function paintStars(n) { document.querySelectorAll('[data-fb-star]').forEach(b => b.classList.toggle('is-on', Number(b.dataset.fbStar) <= n)); }
+    function setFbRating(n, reset) {
+      fbRating = reset ? 0 : (fbRating === n ? 0 : n);
+      document.querySelectorAll('[data-fb-star]').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.fbStar) === fbRating)));
+      paintStars(fbRating);
+      document.getElementById('fb-error').classList.add('hidden');
+    }
+    function fbStarHover(n) { paintStars(n || fbRating); }
+    // Mehmonlarni ajratish uchun: shu brauzerning tasodifiy raqami (shaxsiy ma'lumot emas)
+    function deviceId() {
+      let id = localStorage.getItem('ielts_device');
+      if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('ielts_device', id); }
+      return id;
+    }
     function setFbKind(k) {
       fbKind = ['idea', 'bug', 'other'].includes(k) ? k : 'other';
       document.querySelectorAll('[data-fb-kind]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fbKind === fbKind)));
@@ -5993,7 +6023,7 @@
       document.getElementById('fb-fields').classList.remove('hidden');
       document.getElementById('fb-done').classList.add('hidden');
       document.getElementById('fb-error').classList.add('hidden');
-      setFbKind('idea'); fbCount();
+      setFbKind('idea'); fbCount(); setFbRating(0, true);
       document.getElementById('fb-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('fb-message').focus(), 60);
     }
@@ -6004,14 +6034,15 @@
       const msgEl = document.getElementById('fb-message'), err = document.getElementById('fb-error'), btn = document.getElementById('fb-submit');
       const message = msgEl.value.trim();
       err.classList.add('hidden');
-      if (message.length < 3) { err.textContent = 'Xabar juda qisqa'; err.classList.remove('hidden'); msgEl.focus(); return; }
+      if (!fbRating && message.length < 3) { err.textContent = "Baho qo'ying yoki fikringizni yozing"; err.classList.remove('hidden'); msgEl.focus(); return; }
+      if (message && message.length < 3) { err.textContent = 'Xabar juda qisqa'; err.classList.remove('hidden'); msgEl.focus(); return; }
       fbBusy = true; btn.disabled = true;
       document.getElementById('fb-submit-text').textContent = 'Yuborilmoqda…';
       try {
         let token = null;
         if (Account.get()) { try { const sess = await validSession(); token = sess && sess.access_token; } catch (_) { token = null; } }
-        await authApi('feedback', { kind: fbKind, message, contact: document.getElementById('fb-contact').value.trim(), lang: LANG, page: currentTab, access_token: token || undefined });
-        msgEl.value = ''; document.getElementById('fb-contact').value = ''; fbCount();
+        await authApi('feedback', { kind: fbKind, rating: fbRating || undefined, device: deviceId(), message, contact: document.getElementById('fb-contact').value.trim(), lang: LANG, page: currentTab, access_token: token || undefined });
+        msgEl.value = ''; document.getElementById('fb-contact').value = ''; fbCount(); setFbRating(0, true);
         document.getElementById('fb-fields').classList.add('hidden');
         document.getElementById('fb-done').classList.remove('hidden');
       } catch (ex) {

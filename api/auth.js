@@ -357,12 +357,17 @@ function telegramConfig() {
 const tgEsc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 async function sendTelegram(tg, fb) {
+  const stars = fb.rating ? '⭐'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating) + ` ${fb.rating}/5` : '';
+  const who = fb.login
+    ? `👤 ${fb.name ? tgEsc(fb.name) + ' · ' : ''}@${tgEsc(fb.login)}\n🆔 <code>${tgEsc(fb.user_id)}</code>`
+    : `👤 mehmon (ro'yxatdan o'tmagan)${fb.device ? `\n📱 qurilma <code>${tgEsc(fb.device)}</code>` : ''}`;
   const lines = [
     `<b>${KIND_LABEL[fb.kind]}</b> · ${fb.lang.toUpperCase()}${fb.page ? ' · ' + tgEsc(fb.page) : ''}`,
+    stars,
     '',
-    tgEsc(fb.message),
+    fb.message ? tgEsc(fb.message) : '<i>(izohsiz, faqat baho)</i>',
     '',
-    fb.login ? `👤 @${tgEsc(fb.login)}` : '👤 mehmon',
+    who,
     fb.contact ? `📞 ${tgEsc(fb.contact)}` : ''
   ].filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''));
   const ctrl = new AbortController();
@@ -384,7 +389,11 @@ async function sendTelegram(tg, fb) {
 
 async function feedback(cfg, body, req) {
   const message = String(body.message || '').replace(/\u0000/g, '').trim().slice(0, 2000);
-  if (message.length < 3) return [400, { error: 'Xabar juda qisqa' }];
+  const rating = Number.isInteger(Number(body.rating)) && Number(body.rating) >= 1 && Number(body.rating) <= 5 ? Number(body.rating) : 0;
+  // Baho qo'yilgan bo'lsa, izoh ixtiyoriy; bahosiz — kamida 3 belgi
+  if (!rating && message.length < 3) return [400, { error: 'Xabar juda qisqa' }];
+  if (message && message.length < 3) return [400, { error: 'Xabar juda qisqa' }];
+  const device = String(body.device || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
   const kind = FEEDBACK_KINDS.includes(body.kind) ? body.kind : 'other';
   const contact = String(body.contact || '').trim().slice(0, 80);
   const tg = telegramConfig();
@@ -411,7 +420,7 @@ async function feedback(cfg, body, req) {
   if (feedbackHits.size > 5000) feedbackHits.clear();
 
   const fb = {
-    kind, message, contact,
+    kind, message, contact, rating: rating || null, device,
     user_id: user ? user.id : null,
     login: user ? userOut(user).login : null,
     lang: body.lang === 'ru' ? 'ru' : 'uz',
@@ -420,7 +429,7 @@ async function feedback(cfg, body, req) {
     ip_hash: ipHash
   };
   const [sent, stored] = await Promise.all([
-    tg ? sendTelegram(tg, fb) : Promise.resolve(false),
+    tg ? sendTelegram(tg, { ...fb, name: user ? userOut(user).name : '' }) : Promise.resolve(false),
     hasTable
       ? sb(cfg, '/rest/v1/feedback', { method: 'POST', headers: serviceHeaders(cfg, { Prefer: 'return=minimal' }), body: JSON.stringify(fb) })
           .then(r => { if (!r.ok) console.error(JSON.stringify({ tag: 'feedback_save_failed', status: r.status })); return r.ok; })
