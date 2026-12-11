@@ -614,9 +614,11 @@
     .boot-back b { font-size: 1.5rem; }
     .boot-selv { height: 4px; flex: none; background: repeating-linear-gradient(90deg, #ffc61a 0 10px, #110b1e 10px 12px, #3f5fff 12px 22px, #110b1e 22px 24px, #19c48a 24px 30px, #110b1e 30px 32px, #f7f0ff 32px 35px, #110b1e 35px 37px); }
     @keyframes boot-deck {
+      /* karta avval to'plamdan yuqoriga ko'tariladi, havoda ag'dariladi, tekis holda orqaga tushadi — boshqa kartalarni kesib o'tmaydi */
       0% { transform: translate3d(0, 0, 0) rotateX(0); }
-      9% { transform: translate3d(0, -2.6rem, 40px) rotateX(-90deg); }
-      20% { transform: translate3d(0, -1.2rem, -50px) rotateX(-180deg); }
+      7% { transform: translate3d(0, -3.4rem, 24px) rotateX(-30deg); }
+      17% { transform: translate3d(0, -7rem, 8px) rotateX(-210deg); }
+      24% { transform: translate3d(0, -7rem, -36px) rotateX(-360deg); }
       33.3% { transform: translate3d(0, -1rem, -36px) rotateX(-360deg); }
       66.6% { transform: translate3d(0, -.5rem, -18px) rotateX(-360deg); }
       100% { transform: translate3d(0, 0, 0) rotateX(-360deg); }
