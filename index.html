@@ -192,6 +192,43 @@
     .game-card .gc-title { color: var(--ivory); font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
     .game-card .gc-tag { color: color-mix(in oklab, rgb(var(--accent)) 72%, white); }
     .game-card .gc-desc { color: #c3b3d6; }
+    /* ===== O'yinlar: qog'oz karta dunyosi ===== */
+    .game-shell { background: #1d0f33; border: 1px solid rgba(247, 240, 255, .08); }
+    .gs-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.35rem); letter-spacing: -.025em; color: var(--ivory); }
+    .gs-bar { background: linear-gradient(90deg, var(--emerald), var(--saffron)); }
+    :is(#game-stage, #review-root) .wplate,
+    #game-stage div:has(> h2.heading-font):not(.card-front):not(.card-back):not(.wplate) {
+      position: relative; width: 100%; overflow: hidden; background: var(--ivory); color: var(--ink); border-radius: .6rem;
+      padding: 1.9rem 1.25rem 1.5rem; text-align: center;
+      box-shadow: 0 34px 60px -32px rgba(0, 0, 0, .9), 0 2px 0 rgba(255, 255, 255, .45) inset;
+    }
+    :is(#game-stage, #review-root) .wplate::before, #game-stage div:has(> h2.heading-font):not(.card-front):not(.card-back):not(.wplate)::before,
+    #game-stage .card-front::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 6px;
+      background: repeating-linear-gradient(90deg, var(--saffron) 0 14px, var(--ground) 14px 16px, var(--cobalt) 16px 30px, var(--ground) 30px 32px, var(--emerald) 32px 40px, var(--ground) 40px 42px, var(--ivory) 42px 46px, var(--ground) 46px 48px, var(--magenta) 48px 54px, var(--ground) 54px 56px);
+    }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) :is(h2, p.text-white, .text-white) { color: var(--ink) !important; }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) h2 { font-family: var(--display); letter-spacing: -.035em; }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) p.text-2xl { font-family: var(--display); font-weight: 700; letter-spacing: -.025em; }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) :is(span, p):not(.text-white) { color: #6b5a84; }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) .font-mono { color: #5b4b73 !important; }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) button[data-say] { background: var(--ink); color: var(--ivory); }
+    :is(#game-stage, #review-root) :is(.wplate, .card-front) button[data-say]:hover { background: #2a2040; }
+    #game-stage div:has(> h2.heading-font):not(.card-front):not(.card-back) { color: var(--ink); }
+    #game-stage div:has(> h2.heading-font) > h2 { color: var(--ink) !important; font-family: var(--display); }
+    #game-stage .card-front { background: var(--ivory) !important; border: 0 !important; border-radius: .7rem !important; overflow: hidden; box-shadow: 0 40px 70px -34px rgba(0,0,0,.95), 0 2px 0 rgba(255,255,255,.45) inset !important; }
+    #game-stage .card-front > .flex span:first-child { background: rgba(27, 20, 48, .08); color: var(--ink); }
+    #game-stage .card-back { background: #2a2040 !important; border: 1px solid rgba(247, 240, 255, .1) !important; border-radius: .7rem !important; }
+    :is(#game-stage, #review-root) button:is(.bg-indigo-600, .bg-blue-600, .bg-amber-500) { background: var(--magenta) !important; color: #fff !important; box-shadow: 0 14px 30px -14px rgba(214, 0, 111, .9); }
+    :is(#game-stage, #review-root) button:is(.bg-indigo-600, .bg-blue-600, .bg-amber-500):hover { background: var(--magenta-hi) !important; }
+    #game-stage .card-front div:has(> h2.heading-font) { background: none !important; box-shadow: none !important; padding: 1rem 0 !important; overflow: visible !important; }
+    #game-stage .card-front div:has(> h2.heading-font)::before { display: none !important; }
+    #review-card { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+    #review-card > .flex:first-child { margin-bottom: .75rem; }
+    #review-card .wplate { transition: box-shadow .3s ease; }
+    #review-card.border-emerald-500\/40 .wplate { box-shadow: 0 0 0 3px var(--emerald), 0 34px 60px -32px rgba(0,0,0,.9) !important; }
+    #review-card.border-rose-500\/40 .wplate { box-shadow: 0 0 0 3px #ff5d7a, 0 34px 60px -32px rgba(0,0,0,.9) !important; }
+    #review-card .wplate + * { margin-top: 1rem; }
     /* ===== App ichi: intro dunyosining davomi ===== */
     .lh-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.7vw, 2.3rem); line-height: 1.08; letter-spacing: -.035em; color: var(--ivory); text-wrap: balance; max-width: 20ch; }
     .app-home { display: flex; flex-direction: column; gap: 3rem; }
@@ -1161,22 +1198,22 @@
       </div>
 
       <!-- O'yin maydoni (Arena) -->
-      <div id="game-arena" class="hidden bg-slate-900/95 border border-slate-800/90 p-4 sm:p-8 rounded-3xl shadow-2xl relative">
+      <div id="game-arena" class="hidden game-shell p-4 sm:p-8 rounded-[1.25rem] shadow-2xl relative">
         <div class="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800/80">
           <div class="flex items-center gap-3 min-w-0">
             <button onclick="closeGameArena()" title="Chiqish" class="w-10 h-10 shrink-0 rounded-2xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 transition">
               <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="min-w-0">
-              <h2 id="current-game-title" class="font-black text-base sm:text-lg text-white truncate">O'yin</h2>
-              <p id="current-game-deck-name" class="text-[11px] text-blue-400 font-bold uppercase tracking-wider truncate"></p>
+              <h2 id="current-game-title" class="gs-title truncate">O'yin</h2>
+              <p id="current-game-deck-name" class="text-xs text-[#c3b3d6] font-bold truncate mt-0.5"></p>
             </div>
           </div>
           <div id="game-header-stats" class="text-right shrink-0"></div>
         </div>
         <div id="learn-stepper" class="hidden mb-5"></div>
         <div class="h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
-          <div id="game-progress-bar" class="shine h-full rounded-full bg-indigo-600 transition-all duration-500" style="width:0%"></div>
+          <div id="game-progress-bar" class="h-full rounded-full gs-bar transition-all duration-500" style="width:0%"></div>
         </div>
         <div id="game-stage" class="min-h-[380px] flex flex-col items-center justify-center"></div>
       </div>
@@ -2679,7 +2716,7 @@
 
       stage.innerHTML = `
         <div class="max-w-lg w-full space-y-6 animate-pop">
-          <div class="text-center">
+          <div class="text-center wplate">
             <span class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">Bu so'z nimani anglatadi?</span>
             <h2 class="text-4xl sm:text-5xl font-black text-white mt-1 heading-font break-words">${escapeHtml(item.word)}</h2>
             ${item.phonetic ? `<p class="text-sm text-indigo-400/90 font-mono mt-1">${escapeHtml(item.phonetic)}</p>` : ''}
@@ -3193,7 +3230,7 @@
 
       stage.innerHTML = `
         <div class="max-w-xl w-full space-y-5 text-center animate-pop">
-          <div>
+          <div class="wplate">
             <span class="text-[10px] text-indigo-400 font-black uppercase tracking-widest">${useEn ? 'Definition — so\'zni yozing' : "Shu ma'noli so'zni yozing"}</span>
             <p class="text-2xl sm:text-3xl font-black text-white mt-1 leading-snug">${escapeHtml(mainPrompt)}</p>
             ${subPrompt ? `<p class="text-xs text-slate-400 mt-1 italic">${escapeHtml(subPrompt)}</p>` : ''}
@@ -4943,7 +4980,7 @@
             ? `<div class="p-3 rounded-2xl bg-amber-950/50 border-2 border-amber-500/40 text-amber-200 font-black text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Ikkinchi urinishda topdingiz</div>`
             : `<div class="p-3 rounded-2xl bg-rose-950/50 border-2 border-rose-500/40 text-rose-200 font-black text-sm"><i class="fa-solid fa-rotate-left mr-1"></i> Bu so'z hali mustahkam emas${item.again ? '' : ' — sessiya oxirida yana chiqadi'}</div>`;
         body = `
-          <div class="text-center py-3">
+          <div class="text-center wplate">
             <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(w.word)}</h2>
             ${w.phonetic ? `<p class="text-sm font-semibold text-indigo-400/90 mt-2 font-mono tracking-widest">${escapeHtml(w.phonetic)}</p>` : ''}
             <button data-say="${escapeHtml(w.word)}" onclick="playTTS(this.dataset.say)" class="mt-3 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-full text-xs font-black transition inline-flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> Tinglash</button>
@@ -4956,7 +4993,7 @@
           </div>`;
       } else if (item.mode === 'choice') {
         body = `
-          <div class="text-center py-4">
+          <div class="text-center wplate">
             <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight heading-font break-words">${escapeHtml(w.word)}</h2>
             ${w.phonetic ? `<p class="text-sm font-semibold text-indigo-400/90 mt-2 font-mono tracking-widest">${escapeHtml(w.phonetic)}</p>` : ''}
             <button data-say="${escapeHtml(w.word)}" onclick="playTTS(this.dataset.say)" class="mt-3 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 rounded-full text-xs font-black transition inline-flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> Tinglash</button>
@@ -4976,7 +5013,7 @@
         const len = w.word.length;
         const ph = item.hinted ? w.word[0] + '_'.repeat(Math.max(0, len - 1)) : '_'.repeat(len);
         body = `
-          <div class="text-center py-3">
+          <div class="text-center wplate">
             <p class="text-[10px] text-indigo-300 uppercase font-black tracking-widest">Shu ma'noli so'zni yozing</p>
             <p class="text-2xl sm:text-3xl font-black text-white mt-2 leading-snug">${escapeHtml(meaningOf(w))}</p>
             ${nat(w) && w.en_meaning ? `<p class="text-xs text-slate-400 italic mt-1.5">${escapeHtml(w.en_meaning)}</p>` : ''}
