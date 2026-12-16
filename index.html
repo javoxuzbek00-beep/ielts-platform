@@ -179,20 +179,86 @@
     .scope-btn.is-active { background: #3f5fff; color: #fff; box-shadow: 0 8px 18px -8px rgba(63, 95, 255, .9); }
     .scope-count { font-size: .65rem; padding: .05rem .45rem; border-radius: 999px; background: rgba(255, 255, 255, .12); }
     .game-card {
-      position: relative; text-align: left; padding: 1.25rem; border-radius: 1.5rem; display: flex; flex-direction: column;
-      background: linear-gradient(155deg, rgb(var(--accent) / .24) 0%, rgb(var(--accent) / .07) 42%, rgb(27 20 48 / .9) 100%);
-      border: 1px solid rgb(var(--accent) / .26);
-      transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s, box-shadow .25s;
+      position: relative; text-align: left; padding: 1.35rem; border-radius: 1rem; display: flex; flex-direction: column;
+      background: #1b1430; border: 1px solid rgba(247, 240, 255, .08); border-top: 3px solid rgb(var(--accent));
+      transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .25s, box-shadow .3s, background .25s;
     }
-    .game-card:hover { transform: translateY(-3px); border-color: rgb(var(--accent) / .65); box-shadow: 0 22px 44px -22px rgb(var(--accent) / .8); }
+    .game-card:hover { transform: translateY(-4px); background: #211838; box-shadow: 0 26px 50px -28px rgb(var(--accent) / .75); }
     .game-card .gc-ic {
-      border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-      background: rgb(var(--accent)); color: #110b1e; box-shadow: 0 10px 22px -10px rgb(var(--accent) / .9);
+      border-radius: .6rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      background: rgb(var(--accent)); color: #110b1e; transition: transform .3s cubic-bezier(.16,1,.3,1);
     }
-    .game-card .gc-title { color: #fff; }
+    .game-card:hover .gc-ic { transform: rotate(-6deg) scale(1.06); }
+    .game-card .gc-title { color: var(--ivory); font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
     .game-card .gc-tag { color: color-mix(in oklab, rgb(var(--accent)) 72%, white); }
-    .game-card:hover .gc-title { color: #fff; }
-    .game-card .gc-desc { color: #c9bcd9; }
+    .game-card .gc-desc { color: #c3b3d6; }
+    /* ===== App ichi: intro dunyosining davomi ===== */
+    .lh-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.7vw, 2.3rem); line-height: 1.08; letter-spacing: -.035em; color: var(--ivory); text-wrap: balance; max-width: 20ch; }
+    .app-home { display: flex; flex-direction: column; gap: 3rem; }
+    .app-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: 25rem; border-radius: 1.25rem; overflow: hidden; background: #1d0f33; border: 1px solid rgba(247, 240, 255, .08); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
+    .app-hero-copy { position: relative; z-index: 1; align-self: center; padding: clamp(1.5rem, 3.6vw, 3.25rem); }
+    .app-greet { font-size: .95rem; font-weight: 700; color: #c3b3d6; }
+    .app-h1 { margin-top: .7rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.85rem, 3.5vw, 3.2rem); line-height: 1.04; letter-spacing: -.035em; color: var(--ivory); text-wrap: balance; max-width: 15ch; }
+    .app-lede { margin-top: 1rem; color: #d6cae6; font-size: 1.02rem; line-height: 1.6; max-width: 44ch; text-wrap: pretty; }
+    .app-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .app-hero-cloth { position: relative; min-height: 21rem; background: var(--plum); overflow: hidden; }
+    .app-hero-cloth::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #1d0f33 0, rgba(29, 15, 51, 0) 24%); }
+    .app-deck { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; }
+    .app-ghost { position: absolute; width: min(19rem, 78%); height: 13.5rem; border-radius: .5rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+    .app-ghost--1 { background: var(--cobalt); transform: rotate(3deg) translate(12px, -10px); }
+    .app-ghost--2 { background: var(--saffron); transform: rotate(7deg) translate(24px, -18px); }
+    .memory-card.app-card { position: relative; left: auto; top: auto; transform: rotate(-2.5deg); width: min(19rem, 78%); cursor: pointer; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+    .memory-card.app-card:hover { transform: rotate(0deg) translateY(-4px); }
+    .app-card-word { margin-top: 1.1rem; overflow-wrap: anywhere; }
+    .hc-goal { margin-top: 1.25rem; padding-top: .9rem; border-top: 1px solid #e6dcf2; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    .hc-goal-n { font-weight: 700; color: #6b5a84; font-size: .9rem; }
+    .hc-goal-n b { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--ink); letter-spacing: -.03em; }
+    .hc-goal-l { font-size: .75rem; font-weight: 700; color: #6b5a84; }
+    .hc-bar { margin-top: .6rem; height: 6px; border-radius: 99px; background: #e7ddf3; overflow: hidden; }
+    .hc-bar i, .app-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--emerald), var(--saffron)); transition: width 1.1s cubic-bezier(.16,1,.3,1); }
+    .app-sec { border-top: 1px solid #2f2445; padding-top: 2rem; }
+    .app-row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; }
+    .app-h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 2.1vw, 1.85rem); line-height: 1.1; letter-spacing: -.03em; color: var(--ivory); text-wrap: balance; }
+    .app-h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: -.02em; color: var(--ivory); }
+    .app-sub { margin-top: .45rem; color: #c3b3d6; font-size: .95rem; line-height: 1.55; }
+    .app-note { margin-top: 1rem; color: #a492ba; font-size: .85rem; line-height: 1.55; }
+    .app-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 2.25rem; align-items: center; }
+    .app-num { font-family: var(--display); font-weight: 800; font-size: clamp(3.6rem, 8vw, 6rem); line-height: .85; letter-spacing: -.055em; color: var(--saffron); font-variant-numeric: tabular-nums; }
+    .app-bar { margin-top: 1rem; height: 8px; border-radius: 99px; background: #2a2040; overflow: hidden; max-width: 34rem; }
+    .app-steps { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .app-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: .25rem 1.75rem .25rem 0; }
+    .app-step + .app-step { padding-left: 1.75rem; border-left: 1px solid #2f2445; }
+    .app-step-ic { width: 3rem; height: 3rem; border-radius: .6rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; background: rgb(var(--c)); color: var(--ink); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+    .app-step:hover .app-step-ic { transform: translateY(-3px) rotate(-4deg); }
+    .app-step-t { margin-top: 1.1rem; font-family: var(--display); font-weight: 600; font-size: 1.08rem; letter-spacing: -.02em; color: var(--ivory); }
+    .app-step:hover .app-step-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: rgb(var(--c)); }
+    .app-step-p { margin-top: .45rem; color: #c3b3d6; font-size: .9rem; line-height: 1.55; }
+    .app-tag { margin-top: .9rem; font-size: .72rem; font-weight: 800; padding: .25rem .65rem; border-radius: 999px; color: #c3b3d6; border: 1px solid #3f3256; }
+    .app-step.is-now .app-tag { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .app-step.is-done .app-tag { background: rgba(25, 196, 138, .14); border-color: rgba(25, 196, 138, .4); color: #7fe3bf; }
+    .app-step.is-done .app-step-ic { background: var(--emerald); }
+    .app-step.is-done .app-step-t { color: #c3b3d6; }
+    .app-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; }
+    .app-mh > div + div { border-left: 1px solid #2f2445; padding-left: 1rem; }
+    .app-mh-n { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -.03em; line-height: 1; }
+    .app-mh-l { margin-top: .4rem; font-size: .8rem; font-weight: 700; color: #c3b3d6; }
+    .app-fb { align-items: center; }
+    @media (max-width: 767px) {
+      .app-home { gap: 2.25rem; }
+      .app-hero { grid-template-columns: minmax(0, 1fr); }
+      .app-hero-cloth { grid-row: 1; min-height: 20rem; }
+      .memory-card.app-card, .app-ghost { width: min(17rem, 80%); }
+      .app-ghost { height: 12.5rem; }
+      .app-hero-cloth::after { background: linear-gradient(0deg, #1d0f33 0, rgba(29, 15, 51, 0) 30%); }
+      .app-hero-copy { padding: .25rem 1.25rem 1.5rem; }
+      .app-actions { flex-direction: column; }
+      .app-actions > * { width: 100%; }
+      .app-steps { grid-template-columns: minmax(0, 1fr); }
+      .app-step { padding: 1.25rem 0 0; }
+      .app-step + .app-step { padding-left: 0; border-left: 0; border-top: 1px solid #2f2445; margin-top: 1.25rem; }
+      .app-split { grid-template-columns: minmax(0, 1fr); }
+      .app-stat { gap: .75rem 1.25rem; }
+    }
 
     /* --- Bo'lim panellari: har biri atlas ipining rangini oladi --- */
     .thread-panel {
@@ -258,7 +324,7 @@
     }
 
     .mascot { cursor: pointer; }
-    .mascot-cheer { animation: hh-hop 1.6s cubic-bezier(.3,0,.3,1) infinite; }
+    .mascot-cheer { animation: hh-hop 2.4s cubic-bezier(.3,0,.3,1) infinite; }
     /* Hudhud: nafas, qanot, toj — sekin va tabiiy */
     .hh .hh-bird { transform-box: view-box; transform-origin: 60px 108px; transition: transform .6s cubic-bezier(.16,1,.3,1); }
     .hh .hh-body { transform-box: view-box; transform-origin: 60px 104px; animation: hh-breathe 3.8s ease-in-out infinite; }
@@ -921,145 +987,119 @@
     </nav>
 
     <!-- 0. BOSH SAHIFA -->
-    <section id="section-home" class="space-y-5 stagger">
-      <!-- Hero: bugungi maqsad -->
-      <div class="relative overflow-hidden rounded-[1.25rem] p-6 sm:p-8 atlas-panel shadow-2xl">
-        <div class="atlas-panel-cloth" aria-hidden="true"><svg class="atlas-svg" data-atlas="11" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice"></svg></div>
-
-        <div class="relative grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
-          <div class="min-w-0 text-center md:text-left">
-            <div class="flex items-center gap-3 justify-center md:justify-start">
-              <div id="home-mascot" onclick="mascotPoke()" title="Meni bosing!" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 mascot"></div>
-              <div class="speech text-left px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 max-w-[240px] sm:max-w-xs">
-                <p id="home-greeting" class="text-sm font-black text-white">Xush kelibsiz! 👋</p>
-                <p id="home-mascot-say" class="text-xs text-slate-300 mt-0.5 leading-snug"></p>
-              </div>
-            </div>
-            <h2 id="home-review-title" class="text-3xl sm:text-4xl font-black text-white mt-2 tracking-tight leading-tight">Yuklanmoqda...</h2>
-            <p id="home-review-sub" class="text-sm text-slate-400 mt-2 leading-relaxed"></p>
-            <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <button id="home-review-btn" onclick="homePrimaryAction()" class="btn-3d shine px-7 py-4 btn-primary text-white font-black text-base rounded-2xl flex items-center justify-center gap-2.5">
-                <i class="fa-solid fa-play"></i> <span id="home-review-btn-text">Boshlash</span>
-              </button>
-              <button onclick="switchTab('vocab')" class="btn-3d px-6 py-4 bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm rounded-2xl flex items-center justify-center gap-2">
-                <i class="fa-solid fa-gamepad text-blue-400"></i> O'yin o'ynash
-              </button>
-            </div>
+    <section id="section-home" class="app-home">
+      <!-- Hero: bugungi reja + navbatdagi so'z kartasi (intro dunyosi) -->
+      <div class="app-hero">
+        <div class="app-hero-copy">
+          <p id="home-greeting" class="app-greet">Xush kelibsiz!</p>
+          <h2 id="home-review-title" class="app-h1">Yuklanmoqda...</h2>
+          <p id="home-review-sub" class="app-lede"></p>
+          <div class="app-actions">
+            <button id="home-review-btn" onclick="homePrimaryAction()" class="atlas-cta">
+              <span id="home-review-btn-text">Boshlash</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button onclick="switchTab('vocab')" class="atlas-ghost"><i class="fa-solid fa-gamepad"></i> O'yin o'ynash</button>
           </div>
-
-          <!-- Maqsad halqasi -->
-          <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-full atlas-disc">
-            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
-              <defs>
-                <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffc61a"/>
-                  <stop offset="100%" stop-color="#19c48a"/>
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(51,65,85,0.55)" stroke-width="10"/>
-              <circle id="goal-ring" cx="60" cy="60" r="52" fill="none" stroke="url(#goalGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" style="transition: stroke-dashoffset 1s cubic-bezier(.34,1.2,.64,1)"/>
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span id="goal-done" class="text-4xl font-black text-white heading-font leading-none">0</span>
-              <span id="goal-total" class="text-xs text-slate-400 font-bold mt-1">/ 0 karta</span>
-              <span class="text-[11px] uppercase tracking-widest text-orange-300 font-black mt-1.5">Bugungi maqsad</span>
-            </div>
+          <p id="home-mascot-say" hidden></p>
+        </div>
+        <div class="app-hero-cloth">
+          <svg class="atlas-svg" data-atlas="11" viewBox="0 0 640 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="app-deck">
+            <span class="app-ghost app-ghost--2" aria-hidden="true"></span>
+            <span class="app-ghost app-ghost--1" aria-hidden="true"></span>
+            <figure class="memory-card app-card" onclick="homePrimaryAction()">
+              <div class="selvedge" aria-hidden="true"></div>
+              <div class="mc-body">
+                <div class="mc-meta"><span id="hc-deck" data-no-i18n class="truncate"></span><span id="hc-state" class="mc-state shrink-0"></span></div>
+                <p id="hc-word" data-no-i18n class="mc-word app-card-word">—</p>
+                <p id="hc-tr" data-no-i18n class="mc-tr"></p>
+                <div class="hc-goal">
+                  <span class="hc-goal-n"><b id="goal-done">0</b> <span id="goal-total">/ 0</span></span>
+                  <span class="hc-goal-l">Bugungi maqsad</span>
+                </div>
+                <div class="hc-bar"><i id="goal-ring"></i></div>
+              </div>
+            </figure>
           </div>
         </div>
       </div>
 
       <!-- Jami yodlangan so'zlar -->
-      <div id="home-learned" class="thread-panel hidden p-5 sm:p-6 rounded-3xl border shadow-xl items-center gap-4 sm:gap-5" style="--accent: 255 198 26">
-        <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 text-lg sm:text-xl" style="background: #ffc61a; color: #110b1e; box-shadow: 0 12px 26px -12px rgba(255,198,26,.9)"><i class="fa-solid fa-book-bookmark"></i></span>
-        <div class="flex-1 min-w-0">
-          <p class="thread-h text-[11px] uppercase font-black tracking-widest">Jami yodlangan so'zlar</p>
-          <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
-            <b id="hl-num" data-no-i18n class="text-3xl sm:text-4xl font-black leading-none text-white" style="font-family: Unbounded, 'Golos Text', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em">0</b>
-            <span id="hl-of" class="text-xs sm:text-sm font-bold text-slate-300"></span>
+      <div id="home-learned" class="app-sec hidden">
+        <div class="app-stat">
+          <b id="hl-num" data-no-i18n class="app-num">0</b>
+          <div class="min-w-0">
+            <h2 class="app-h2">Jami yodlangan so'zlar</h2>
+            <p id="hl-of" class="app-sub"></p>
+            <div class="app-bar"><i id="hl-bar"></i></div>
           </div>
-          <div class="mt-3 h-2 rounded-full bg-slate-800 overflow-hidden"><i id="hl-bar" class="block h-full rounded-full" style="width: 0; background: linear-gradient(90deg, #19c48a, #ffc61a); transition: width 1.1s cubic-bezier(.16,1,.3,1)"></i></div>
         </div>
       </div>
 
       <!-- Bugungi vazifalar -->
-      <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 86 120 255">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-list-check mr-1"></i> Bugungi vazifalar</span>
-          <span class="text-[11px] font-bold text-slate-400">Tartib bilan bajaring</span>
+      <div id="home-plan" class="app-sec">
+        <div class="app-row">
+          <h2 class="app-h2">Bugungi rejangiz</h2>
+          <p class="app-sub !mt-0">Tartib bilan bajaring</p>
         </div>
-        <div id="home-missions" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+        <div id="home-missions" class="app-steps"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="app-sec app-split">
         <!-- Haftalik faollik -->
-        <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 255 159 28">
-          <div class="flex items-center justify-between gap-3">
-            <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-fire mr-1"></i> Haftalik faollik</span>
-            <span id="streak-big" class="text-xs font-black text-orange-300"></span>
+        <div>
+          <div class="app-row">
+            <h3 class="app-h3">Haftalik faollik</h3>
+            <span id="streak-big" class="text-sm font-black text-[#ffc61a]"></span>
           </div>
-          <div id="week-dots" class="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2"></div>
-          <p id="streak-hint" class="text-[11px] text-slate-400 mt-3 leading-relaxed"></p>
+          <div id="week-dots" class="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+          <p id="streak-hint" class="app-note"></p>
         </div>
 
         <!-- Xotira salomatligi -->
-        <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 25 196 138">
-          <div class="flex items-center justify-between">
-            <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-heart-pulse mr-1"></i> Xotira salomatligi</span>
-            <span id="mh-total" class="text-[11px] font-bold text-slate-400"></span>
+        <div>
+          <div class="app-row">
+            <h3 class="app-h3">Xotira salomatligi</h3>
+            <span id="mh-total" class="text-xs font-bold text-slate-400"></span>
           </div>
-          <div id="mh-bar" class="mt-4 h-3 rounded-full bg-slate-800 overflow-hidden flex"></div>
-          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-              <p id="mh-green" class="text-xl font-black text-emerald-400 leading-none">0</p>
-              <p class="text-[11px] font-bold text-emerald-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1 align-middle"></span>Mustahkam</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-              <p id="mh-yellow" class="text-xl font-black text-amber-400 leading-none">0</p>
-              <p class="text-[11px] font-bold text-amber-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 mr-1 align-middle"></span>O'rganilmoqda</p>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/20">
-              <p id="mh-red" class="text-xl font-black text-rose-400 leading-none">0</p>
-              <p class="text-[11px] font-bold text-rose-300/80 mt-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-400 mr-1 align-middle"></span>Xavf ostida</p>
-            </div>
+          <div id="mh-bar" class="mt-5 h-2.5 rounded-full bg-slate-800 overflow-hidden flex"></div>
+          <div class="mt-4 grid grid-cols-3 app-mh">
+            <div><p id="mh-green" class="app-mh-n text-[#19c48a]">0</p><p class="app-mh-l">Mustahkam</p></div>
+            <div><p id="mh-yellow" class="app-mh-n text-[#ffc61a]">0</p><p class="app-mh-l">O'rganilmoqda</p></div>
+            <div><p id="mh-red" class="app-mh-n text-[#ff6b7d]">0</p><p class="app-mh-l">Xavf ostida</p></div>
           </div>
-          <p id="mh-hint" class="text-[11px] text-slate-400 mt-3 leading-relaxed"></p>
+          <p id="mh-hint" class="app-note"></p>
         </div>
       </div>
 
-      <!-- Qanday ishlaydi -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/50 border border-slate-800">
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <h3 class="text-base sm:text-lg font-black text-white">Qanday ishlaydi? <span class="text-slate-400 font-bold text-sm">3 qadam</span></h3>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
-          <button onclick="switchTab('add')" class="step-card group" style="--accent: 160 118 255">
-            <span class="step-num">1</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-list-check"></i></span>
-            <span class="block font-black text-sm text-white mt-2">So'z qo'shing</span>
-            <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling.</span>
+      <!-- Qanday ishlaydi (faqat so'z hali yo'q bo'lganda) -->
+      <div id="home-how" class="app-sec">
+        <h2 class="app-h2">Qanday ishlaydi?</h2>
+        <div class="app-steps">
+          <button onclick="switchTab('add')" class="app-step" style="--c: 255 198 26">
+            <span class="app-step-ic"><i class="fa-solid fa-list-check"></i></span>
+            <span class="app-step-t">So'z qo'shing</span>
+            <span class="app-step-p">Ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling.</span>
           </button>
-          <button onclick="openReview(false)" class="step-card group" style="--accent: 255 159 28">
-            <span class="step-num">2</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-rotate"></i></span>
-            <span class="block font-black text-sm text-white mt-2">Har kuni takrorlang</span>
-            <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yodlangan so'zlarni qachon takrorlashni sayt o'zi hisoblaydi (1 → 3 → 8 → 20 kun...).</span>
+          <button onclick="switchTab('vocab')" class="app-step" style="--c: 127 150 255">
+            <span class="app-step-ic"><i class="fa-solid fa-gamepad"></i></span>
+            <span class="app-step-t">6 ta o'yinda yodlang</span>
+            <span class="app-step-p">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
           </button>
-          <button onclick="switchTab('vocab')" class="step-card group" style="--accent: 86 120 255">
-            <span class="step-num">3</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-gamepad"></i></span>
-            <span class="block font-black text-sm text-white mt-2">6 ta o'yinda yodlang</span>
-            <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
+          <button onclick="openReview(false)" class="app-step" style="--c: 25 196 138">
+            <span class="app-step-ic"><i class="fa-solid fa-rotate"></i></span>
+            <span class="app-step-t">Har kuni takrorlang</span>
+            <span class="app-step-p">Yodlangan so'zlarni qachon takrorlashni sayt o'zi hisoblaydi (1 → 3 → 8 → 20 kun...).</span>
           </button>
         </div>
       </div>
 
-      <div class="thread-panel p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center gap-4" style="--accent: 255 198 26">
-        <span class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center" style="background: #ffc61a; color: #110b1e"><i class="fa-solid fa-comment-dots"></i></span>
-        <div class="flex-1 min-w-0">
-          <p class="font-black text-white text-sm">Taklif yoki xato bormi?</p>
-          <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Saytni siz uchun yaxshilaymiz. Har bir xabarni o'qiymiz.</p>
+      <div class="app-sec app-row app-fb">
+        <div class="min-w-0">
+          <h3 class="app-h3">Taklif yoki xato bormi?</h3>
+          <p class="app-sub">Saytni siz uchun yaxshilaymiz. Har bir xabarni o'qiymiz.</p>
         </div>
-        <button onclick="openFeedback()" class="shrink-0 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm transition"><i class="fa-solid fa-pen mr-1.5"></i> Fikr bildirish</button>
+        <button onclick="openFeedback()" class="atlas-ghost atlas-ghost--sm shrink-0"><i class="fa-solid fa-pen"></i> Fikr bildirish</button>
       </div>
     </section>
 
@@ -3563,7 +3603,7 @@
       if (!box) return;
       const deck = getActiveDeck();
       const info = learnAvailability(deck);
-      const chips = ws => ws.slice(0, 10).map(w => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${escapeHtml(w.word)}</span>`).join('') +
+      const chips = ws => ws.slice(0, 10).map(w => `<span class="px-2.5 py-1 rounded-md bg-[#f7f0ff] text-[#1b1430] text-xs font-bold">${escapeHtml(w.word)}</span>`).join('') +
         (ws.length > 10 ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">+${ws.length - 10}</span>` : '');
       const steps = (current = -1) => `
         <div class="flex items-center gap-1.5 sm:gap-2 mt-4">
@@ -3577,32 +3617,32 @@
       if (info.state === 'resume') {
         const step = info.saved.step;
         html = `
-          <h3 class="text-2xl sm:text-3xl font-black text-white">Yodlash yo'li: ${step}/${LEARN_N} bosqich bajarildi</h3>
+          <h3 class="lh-title">Yodlash yo'li: ${step}/${LEARN_N} bosqich bajarildi</h3>
           <p class="text-sm text-violet-100/80 mt-1">Keyingi: <b>${GAME_BY_ID[LEARN_STEPS[Math.min(step, LEARN_N - 1)]].title}</b> · ${info.words.length} ta so'z</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(step)}
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
-            <button onclick="startLearnPath()" class="btn-3d px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2"><i class="fa-solid fa-play"></i> Davom etish</button>
+            <button onclick="startLearnPath()" class="atlas-cta"><i class="fa-solid fa-play"></i> Davom etish</button>
             <button onclick="resetLearnPath()" class="px-4 py-3 rounded-2xl text-violet-100/80 hover:text-white text-xs font-bold">Boshidan boshlash</button>
           </div>`;
       } else if (info.state === 'new') {
         const mins = Math.max(8, Math.round(info.words.length * 1.4));
         html = `
-          <h3 class="text-2xl sm:text-3xl font-black text-white">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
+          <h3 class="lh-title">Navbatdagi ${info.words.length} ta so'zni yodlang</h3>
           <p class="text-sm text-violet-100/80 mt-1">${LEARN_N} ta o'yin: tanishish → juftlash → test → kontekst → yozish → tezlik · ~${mins} daqiqa · daraja ${deckLevel(deck)}${info.remaining > info.words.length ? ` · to'plamda jami <b>${info.remaining}</b> ta yangi so'z` : ''}</p>
           <div class="flex flex-wrap gap-1.5 mt-3">${chips(info.words)}</div>
           ${steps(-1)}
           <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-            <button onclick="startLearnPath()" class="btn-3d shine px-7 py-3.5 rounded-2xl bg-white text-violet-700 font-black text-base flex items-center justify-center gap-2"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
+            <button onclick="startLearnPath()" class="atlas-cta"><i class="fa-solid fa-graduation-cap"></i> Yodlashni boshlash</button>
             <p class="text-xs text-violet-100/70">Tugagach so'zlar takrorlash jadvaliga avtomatik qo'shiladi.</p>
           </div>`;
       } else {
         html = `
-          <h3 class="text-2xl font-black text-white">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan" : "Hali so'z yo'q"}</h3>
+          <h3 class="lh-title">${deck && deck.words.length ? "Bu to'plamdagi barcha so'zlar o'rganilgan" : "Hali so'z yo'q"}</h3>
           <p class="text-sm text-violet-100/80 mt-1">${deck && deck.words.length ? "Endi takrorlash va erkin mashq orqali mustahkamlang." : "Ro'yxat qo'shing — sayt uni 6 ta o'yinda yodlatadi."}${info.pendingAI ? ` ${info.pendingAI} ta so'z AI ma'lumotini kutmoqda.` : ''}</p>
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
             ${info.words.length ? `<button onclick="startLearnPath(null, true)" class="btn-3d px-6 py-3 rounded-2xl bg-white/15 border border-white/20 text-white font-black text-sm inline-flex items-center justify-center gap-2"><i class="fa-solid fa-dumbbell"></i> Bugungi so'zlarni qayta mashq qilish</button>` : ''}
-            <button onclick="switchTab('add')" class="btn-3d px-6 py-3 rounded-2xl bg-white text-violet-700 font-black text-sm inline-flex items-center justify-center gap-2"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
+            <button onclick="switchTab('add')" class="atlas-cta"><i class="fa-solid fa-plus"></i> Yangi ro'yxat qo'shish</button>
           </div>`;
       }
 
@@ -4063,13 +4103,37 @@
     // ==========================================
     // MASKOT "CHAQMOQ" (original SVG personaj)
     // ==========================================
+    // Bosh sahifa kartasi: navbatdagi so'z (intro'dagi ikat kartaning davomi)
+    function renderHomeCard(plan, total, left) {
+      const w = document.getElementById('hc-word'); if (!w) return;
+      const pick = (plan.queue && plan.queue[0]) || (plan.news && plan.news[0]);
+      const st = document.getElementById('hc-state');
+      st.classList.remove('is-sharp');
+      if (!plan.totalWords) {
+        w.textContent = 'mitigate'; document.getElementById('hc-tr').textContent = 'yumshatmoq';
+        document.getElementById('hc-deck').textContent = 'IELTS Vocab Arena'; st.textContent = 'Namuna';
+        return;
+      }
+      if (pick) {
+        w.textContent = pick.w.word; document.getElementById('hc-tr').textContent = meaningOf(pick.w);
+        document.getElementById('hc-deck').textContent = pick.deck && pick.deck.title || '';
+        st.textContent = plan.queue.length ? 'Esdan chiqmoqda' : "Yangi so'z";
+      } else {
+        const any = (decks.find(d => d.words && d.words.length) || {}).words || [];
+        const r = any[Math.floor(Math.random() * any.length)];
+        w.textContent = r ? r.word : '✓'; document.getElementById('hc-tr').textContent = r ? meaningOf(r) : '';
+        document.getElementById('hc-deck').textContent = LANG === 'ru' ? 'Сегодня' : 'Bugun'; st.textContent = 'Esda'; st.classList.add('is-sharp');
+      }
+      w.style.fontSize = w.textContent.length > 11 ? 'clamp(1.5rem, 2.4vw, 1.9rem)' : '';
+    }
+
     // Bosh sahifa: barcha to'plamlardagi yodlangan so'zlar (yuklanish ekranidagi bilan bir xil hisob)
     let hlShown = -1;
     function renderHomeLearned() {
       const box = document.getElementById('home-learned'); if (!box) return;
       let learned = 0, total = 0;
       (decks || []).forEach(d => (d && d.words || []).forEach(w => { if (!w || !w.word) return; total++; if (w.mastered || w.lastReviewed) learned++; }));
-      box.classList.toggle('hidden', !learned); box.classList.toggle('flex', !!learned);
+      box.classList.toggle('hidden', !learned);
       if (!learned) return;
       document.getElementById('hl-of').textContent = `jami ${total} ta so'zdan`;
       document.getElementById('hl-bar').style.width = Math.max(3, Math.round(learned / total * 100)) + '%';
@@ -4084,68 +4148,27 @@
     // Hudhud — "Lison ut-tayr"dagi yo'lboshchi qush. Za'faron toj, atlas kabi yo'l-yo'l qanotlar.
     // mood: 'idle' | 'cheer' | 'think'
     function mascotSVG(mood = 'idle') {
-      const id = ++mascotSeq, cheer = mood === 'cheer', think = mood === 'think';
-      const g = n => `hh${n}${id}`;
-      // Toj patlari: [burchak, uzunlik]
-      const fan = cheer ? [[-62, 30], [-38, 36], [-14, 39], [10, 37], [34, 32], [56, 25]]
-                        : [[-96, 24], [-80, 28], [-64, 30], [-48, 29], [-32, 25], [-18, 20]];
-      const feathers = fan.map(([a, l]) => `
-            <g transform="rotate(${a} 56 34)">
-              <path d="M56 34 C52 ${34 - l * .45} 53 ${34 - l * .8} 56 ${34 - l} C59 ${34 - l * .8} 60 ${34 - l * .45} 56 34 Z" fill="url(#${g('c')})"/>
-              <path d="M53.9 ${34 - l * .78} C54.6 ${34 - l * .9} 55.2 ${34 - l * .97} 56 ${34 - l} C56.8 ${34 - l * .97} 57.4 ${34 - l * .9} 58.1 ${34 - l * .78} Z" fill="#1b1430"/>
-              <path d="M53.6 ${34 - l * .7} L58.4 ${34 - l * .7} L58.1 ${34 - l * .78} L53.9 ${34 - l * .78} Z" fill="#fff6e8"/>
-            </g>`).join('');
-      const wing = (side) => {
-        const up = cheer, m = side === 'l' ? 1 : -1, x = side === 'l' ? 0 : 120;
-        const tf = `translate(${x} 0) scale(${m} 1)` + (up ? ' rotate(38 36 64)' : '');
-        return `<g transform="${tf}"><g class="hh-wing">
-            <path d="M35 61 C26 68 25 85 33 96 C41 92 45 79 42 65 C40 62 37 60 35 61 Z" fill="#2b2238" stroke="#3d2f4f" stroke-width="1.2"/>
-            <path d="M30 71 L42 68.5 M28.6 78 L43 75.5 M29.6 85 L42.4 82.6 M32 91.4 L40 90" stroke="#fff6e8" stroke-width="2.6" stroke-linecap="round"/>
-          </g></g>`;
-      };
-      const eyes = cheer
-        ? `<path d="M41 58 Q47 51 53 58" stroke="#1b1430" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-           <path d="M63 58 Q69 51 75 58" stroke="#1b1430" stroke-width="3.6" stroke-linecap="round" fill="none"/>`
-        : `<g class="hh-eyes">
-            <ellipse cx="47" cy="57" rx="7.2" ry="8.2" fill="#fff"/><ellipse cx="69" cy="57" rx="7.2" ry="8.2" fill="#fff"/>
-            <g class="hh-pupils" style="transform: translate(${think ? '-1.5px, -2.5px' : '0, 0'})">
-              <circle cx="48" cy="58" r="4.4" fill="#1b1430"/><circle cx="70" cy="58" r="4.4" fill="#1b1430"/>
-              <circle cx="49.6" cy="56" r="1.5" fill="#fff"/><circle cx="71.6" cy="56" r="1.5" fill="#fff"/>
-            </g>
-            <g class="hh-lids">
-              <ellipse cx="47" cy="57" rx="7.9" ry="8.9" fill="#eb9a72"/><ellipse cx="69" cy="57" rx="7.9" ry="8.9" fill="#eb9a72"/>
-              <path d="M40.5 60 Q47 65 53.5 60 M62.5 60 Q69 65 75.5 60" stroke="#1b1430" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            </g>
-          </g>`;
-      const beak = cheer
-        ? `<path d="M54.5 64.5 C56.5 62.4 61.5 62.4 63.5 64.5 C66.5 69 71 74 77 78.5 C70.5 77 63.5 72.5 57.5 69 C55.3 67.6 54 66 54.5 64.5 Z" fill="#2b2238"/>
-           <path d="M56 68.6 Q60 72.6 64.5 74.4" stroke="#d9534f" stroke-width="1.8" stroke-linecap="round" fill="none"/>`
-        : `<path d="M54.5 64.5 C56.5 62.4 61.5 62.4 63.5 64.5 C65.5 70 67.5 78 68 87 C65 80 61 73.5 56.8 69.2 C55 67.5 54 66 54.5 64.5 Z" fill="#2b2238"/>
-           <path d="M57 64.2 C58.5 63.4 60.5 63.4 62 64.2" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round" fill="none"/>`;
+      // Brend belgisi: atlas kartalari dastasi. idle — chaqmoq, cheer — belgi, think — savol
+      const id = ++mascotSeq;
+      const sym = mood === 'cheer'
+        ? `<circle cx="60" cy="66" r="17" fill="#19c48a"/><path d="M51.5 66.5 L57.5 72.5 L69 60.5" stroke="#110b1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+        : mood === 'think'
+          ? `<circle cx="60" cy="66" r="17" fill="#1b1430"/><path d="M54.5 60.5 Q54.5 53.5 60.5 53.5 Q66.5 53.5 66.5 59.5 Q66.5 63.5 61 65.5 L60.5 69" stroke="#ffc61a" stroke-width="4.4" stroke-linecap="round" fill="none"/><circle cx="60.5" cy="76.5" r="2.8" fill="#ffc61a"/>`
+          : `<circle cx="60" cy="66" r="17" fill="#1b1430"/><path d="M63 52 L53 68 L60 68 L56.5 80 L68 63 L61 63 L65 52 Z" fill="#ffc61a"/>`;
       return `
-        <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible hh hh-${mood}" aria-hidden="true">
-          <defs>
-            <radialGradient id="${g('b')}" cx=".38" cy=".3" r=".8">
-              <stop offset="0" stop-color="#f6b48c"/><stop offset=".65" stop-color="#e08a63"/><stop offset="1" stop-color="#b9603f"/>
-            </radialGradient>
-            <linearGradient id="${g('c')}" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#e98a3a"/><stop offset="1" stop-color="#ffc61a"/>
-            </linearGradient>
-          </defs>
-          <ellipse class="hh-shadow" cx="60" cy="113" rx="26" ry="4.5" fill="rgba(0,0,0,.35)"/>
-          <g class="hh-bird">
-            <path d="M50 101 l-3 8 M50 101 l1 8 M70 101 l-1 8 M70 101 l3 8" stroke="#c46a3f" stroke-width="3" stroke-linecap="round"/>
-            <g class="hh-body">
-              <g class="hh-crest">${feathers}</g>
-              <path d="M60 30 C84 30 94 52 92 74 C90 94 77 104 60 104 C43 104 30 94 28 74 C26 52 36 30 60 30 Z" fill="url(#${g('b')})"/>
-              <path d="M60 70 C74 70 80 82 78 92 C75 100 68 103 60 103 C52 103 45 100 42 92 C40 82 46 70 60 70 Z" fill="#fbe2c8" opacity=".9"/>
-              <ellipse cx="46" cy="40" rx="9" ry="4.5" fill="#fff" opacity=".22" transform="rotate(-28 46 40)"/>
-              <ellipse cx="38" cy="69" rx="5.5" ry="3.4" fill="#ff7a8a" opacity=".45"/>
-              <ellipse cx="80" cy="69" rx="5.5" ry="3.4" fill="#ff7a8a" opacity=".45"/>
-              ${wing('l')}${wing('r')}
-              ${eyes}
-              ${beak}
+        <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" aria-hidden="true">
+          <defs><clipPath id="emb${id}"><rect x="27" y="26" width="66" height="80" rx="6"/></clipPath></defs>
+          <ellipse cx="60" cy="114" rx="30" ry="4.5" fill="rgba(0,0,0,.35)"/>
+          <rect x="27" y="26" width="66" height="80" rx="6" fill="#ffc61a" transform="rotate(11 60 66)"/>
+          <rect x="27" y="26" width="66" height="80" rx="6" fill="#3f5fff" transform="rotate(5 60 66)"/>
+          <g transform="rotate(-4 60 66)">
+            <rect x="27" y="26" width="66" height="80" rx="6" fill="#f7f0ff"/>
+            <g clip-path="url(#emb${id})">
+              <rect x="27" y="26" width="18" height="5" fill="#ffc61a"/><rect x="46" y="26" width="16" height="5" fill="#3f5fff"/>
+              <rect x="63" y="26" width="10" height="5" fill="#19c48a"/><rect x="74" y="26" width="6" height="5" fill="#d6006f"/><rect x="81" y="26" width="12" height="5" fill="#ffc61a"/>
             </g>
+            ${sym}
+            <rect x="40" y="90" width="40" height="4" rx="2" fill="#d9cde8"/><rect x="46" y="97" width="28" height="3.5" rx="1.75" fill="#e7ddf3"/>
           </g>
         </svg>`;
     }
@@ -4616,7 +4639,9 @@
       const greet = document.getElementById('home-greeting');
       if (!greet) return;
       const h = new Date().getHours();
-      greet.innerText = h < 5 ? 'Xayrli tun! 🌙' : h < 12 ? 'Xayrli tong! ☀️' : h < 18 ? 'Xayrli kun! 👋' : 'Xayrli kech! 🌆';
+      greet.innerText = h < 5 ? 'Xayrli tun!' : h < 12 ? 'Xayrli tong!' : h < 18 ? 'Xayrli kun!' : 'Xayrli kech!';
+      const how = document.getElementById('home-how'); if (how) how.classList.toggle('hidden', !!plan.totalWords);
+      const hp = document.getElementById('home-plan'); if (hp) hp.classList.toggle('hidden', !plan.totalWords);
 
       // Maskot va uning gapi
       renderHomeLearned();
@@ -4639,31 +4664,29 @@
       const total = done + left;
       const C = 326.73;
       const ratio = total ? done / total : 0;
-      document.getElementById('goal-ring').style.strokeDashoffset = String(C * (1 - ratio));
+      document.getElementById('goal-ring').style.width = Math.round(ratio * 100) + '%';
+      renderHomeCard(plan, total, left);
       document.getElementById('goal-done').innerText = total && !left ? '✓' : String(done);
       document.getElementById('goal-total').innerText = total ? `/ ${total} so'z` : "reja yo'q";
 
       // Bugungi vazifalar ro'yxati
       const missions = document.getElementById('home-missions');
       if (missions) {
+        const TAG = { now: 'Hozir', done: 'Bajarildi', next: 'Keyin' };
         const row = (icon, accent, title, sub, state, action) => `
-          <button onclick="${action}" class="w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition hover:-translate-y-0.5 ${state === 'done' ? 'bg-emerald-950/40 border-emerald-500/30' : ''}" style="${state === 'done' ? '' : state === 'now' ? `background: linear-gradient(135deg, rgb(${accent} / .2), rgb(${accent} / .05)); border-color: rgb(${accent} / .6)` : `background: rgb(${accent} / .06); border-color: rgb(${accent} / .2)`}">
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${state === 'done' ? 'bg-emerald-500 text-white' : ''}" style="${state === 'done' ? '' : state === 'now' ? `background: rgb(${accent}); color: #110b1e` : `background: rgb(${accent} / .18); color: rgb(${accent})`}">
-              <i class="${state === 'done' ? 'fa-solid fa-check' : icon}"></i>
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-sm font-black ${state === 'done' ? 'text-emerald-300 line-through decoration-2' : 'text-white'}">${title}</span>
-              <span class="block text-[11px] text-slate-400 truncate">${sub}</span>
-            </span>
-            ${state === 'now' ? `<span class="text-[10px] font-black px-2 py-1 rounded-lg shrink-0" style="background: rgb(${accent}); color: #110b1e">HOZIR</span>` : ''}
+          <button onclick="${action}" class="app-step is-${state}" style="--c: ${accent}">
+            <span class="app-step-ic"><i class="${state === 'done' ? 'fa-solid fa-check' : icon}"></i></span>
+            <span class="app-step-t">${title}</span>
+            <span class="app-step-p">${sub}</span>
+            <span class="app-tag">${TAG[state] || TAG.next}</span>
           </button>`;
         const reviewState = plan.queue.length ? 'now' : 'done';
         const learnState = plan.news.length ? (plan.queue.length ? 'next' : 'now') : (plan.day.news ? 'done' : 'skip');
         missions.innerHTML = !plan.totalWords ? '' : [
-          row('fa-solid fa-rotate', '255 159 28', '1. Takrorlash', plan.queue.length ? `${plan.dueDecks.length} ta to'plam · ${plan.queue.length} ta so'z` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
+          row('fa-solid fa-rotate', '255 198 26', '1. Takrorlash', plan.queue.length ? `${plan.dueDecks.length} ta to'plam · ${plan.queue.length} ta so'z` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
           learnState === 'skip'
-            ? row('fa-solid fa-graduation-cap', '86 120 255', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
-            : row('fa-solid fa-graduation-cap', '86 120 255', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 6 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
+            ? row('fa-solid fa-graduation-cap', '127 150 255', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
+            : row('fa-solid fa-graduation-cap', '127 150 255', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 6 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
           row('fa-solid fa-gamepad', '25 196 138', '3. Erkin mashq', "Ixtiyoriy · xato qilingan so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
         ].join('');
       }
