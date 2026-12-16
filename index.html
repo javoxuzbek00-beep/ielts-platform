@@ -229,6 +229,7 @@
     #review-card.border-emerald-500\/40 .wplate { box-shadow: 0 0 0 3px var(--emerald), 0 34px 60px -32px rgba(0,0,0,.9) !important; }
     #review-card.border-rose-500\/40 .wplate { box-shadow: 0 0 0 3px #ff5d7a, 0 34px 60px -32px rgba(0,0,0,.9) !important; }
     #review-card .wplate + * { margin-top: 1rem; }
+
     /* ===== App ichi: intro dunyosining davomi ===== */
     .lh-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.7vw, 2.3rem); line-height: 1.08; letter-spacing: -.035em; color: var(--ivory); text-wrap: balance; max-width: 20ch; }
     .app-home { display: flex; flex-direction: column; gap: 3rem; }
@@ -303,6 +304,79 @@
       border-color: rgb(var(--accent) / .24) !important;
     }
     .thread-panel .thread-h { color: color-mix(in oklab, rgb(var(--accent)) 70%, white); }
+    /* ===== Telefon: ixcham ko'rinish (kam aylantirish) ===== */
+    @media (max-width: 767px) {
+      body { padding-top: .6rem; }
+      .app-top { flex-wrap: wrap; gap: .5rem .5rem; padding-bottom: .9rem; }
+      .app-brand { flex: 1 1 auto; gap: .6rem; }
+      .app-brand > div:first-child { width: 2.4rem; height: 2.4rem; font-size: 1rem; }
+      .app-brand h1 { font-size: .95rem; }
+      .app-top #sound-btn, .app-top #profile-btn { order: 0; }
+      .app-top #sound-btn { width: 2.6rem; height: 2.6rem; }
+      .app-top #profile-btn { padding: .2rem; }
+      .app-top #profile-avatar { width: 2.1rem; height: 2.1rem; }
+      .app-top > div.order-2 { order: 3; gap: .4rem; }
+      .app-top > div.order-2 > div { padding: .35rem .55rem; }
+      main { margin-top: 1rem !important; }
+      .app-home { gap: 1.5rem; }
+      .app-sec { padding-top: 1.25rem; }
+      .app-hero-cloth { min-height: 13.5rem; }
+      .memory-card.app-card, .app-ghost { width: min(15rem, 72%); }
+      .app-ghost { height: 9.5rem; }
+      .app-card .mc-body { padding: 1rem 1.1rem .95rem; }
+      .app-card .app-card-word { margin-top: .55rem; font-size: 1.7rem; }
+      .app-card .mc-tr { font-size: .95rem; margin-top: .15rem; }
+      .app-card .hc-goal { margin-top: .7rem; padding-top: .6rem; }
+      .app-card .hc-goal-n b { font-size: 1.15rem; }
+      .app-hero-copy { padding: 0 1.1rem 1.25rem; }
+      .app-greet { font-size: .82rem; }
+      .app-h1 { margin-top: .3rem; font-size: 1.6rem; }
+      .app-lede { margin-top: .55rem; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .app-actions { margin-top: 1rem; flex-direction: row; gap: .5rem; }
+      .app-actions > * { width: auto; padding: .85rem 1rem; font-size: .92rem; }
+      .app-actions { flex-wrap: nowrap; }
+      .app-actions > .atlas-cta { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; }
+      .app-actions .app-ghost-t { display: none; }
+      .app-actions > .atlas-ghost { flex: 0 0 auto; padding: .85rem 1.05rem; }
+      .app-num { font-size: 3rem; }
+      .app-stat { gap: .5rem 1rem; }
+      .app-h2 { font-size: 1.2rem; }
+      .app-h3 { font-size: 1rem; }
+      .app-sub { font-size: .85rem; margin-top: .25rem; }
+      .app-note { font-size: .78rem; margin-top: .6rem; }
+      .app-bar { margin-top: .6rem; }
+      /* Reja qadamlari: ixcham qatorlar */
+      .app-steps { margin-top: .75rem; }
+      .app-step, .app-step + .app-step { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: .8rem; align-items: center; padding: .75rem 0; margin: 0; border-left: 0; }
+      .app-step + .app-step { border-top: 1px solid #2f2445; }
+      .app-step-ic { grid-row: 1 / span 2; width: 2.4rem; height: 2.4rem; font-size: .95rem; }
+      .app-step-t { margin: 0; font-size: .95rem; }
+      .app-step-p { grid-column: 2; margin: .1rem 0 0; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .app-step .app-tag { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+      .app-split { gap: 1.5rem; }
+      #week-dots, #mh-bar { margin-top: .75rem !important; }
+      .app-mh-n { font-size: 1.4rem; }
+      .app-fb { flex-wrap: nowrap; }
+      .app-fb .app-sub { display: none; }
+      /* O'yinlar markazi: 2 ustun, tavsif yashirin */
+      #games-list { gap: .6rem; }
+      .game-card { padding: .9rem; }
+      .game-card .gc-ic { width: 2.3rem; height: 2.3rem; font-size: .95rem; }
+      .game-card .gc-title { font-size: .92rem; margin-top: .6rem; line-height: 1.15; }
+      .game-card .gc-tag { font-size: .65rem; }
+      .game-card .gc-desc { display: none; }
+      .game-card > div:last-child { margin-top: .55rem; font-size: .68rem; }
+      #learn-hero { padding: 1.1rem !important; }
+      #learn-hero .lh-title { font-size: 1.35rem; }
+      #learn-hero p.text-sm { font-size: .8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #learn-hero .flex-wrap > span:nth-child(n+7):not(:last-child) { display: none; }
+      #learn-hero p.text-xs { display: none; }
+      /* So'z qo'shish: sarlavha matni qisqa */
+      #section-add > div:first-child > p { display: none; }
+      #section-add .text-center.space-y-3 > div:first-child { display: none; }
+      #section-add .text-center.space-y-3 > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      #section-add .mode-card { padding: .75rem; }
+    }
     .game-card.is-disabled { opacity: .5; }
     .match-card { transition: transform .15s, border-color .2s, background .2s; }
 
@@ -934,14 +1008,14 @@
   </svg>
 
   <!-- Yuqori Header -->
-  <header class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-6 atlas-rule">
-    <div class="flex items-center gap-3.5">
+  <header class="app-top max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-6 atlas-rule">
+    <div class="app-brand flex items-center gap-3.5 min-w-0">
       <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl" style="background: var(--saffron); color: var(--ink)">
         <i class="fa-solid fa-bolt-lightning"></i>
       </div>
       <div>
         <h1 class="text-base sm:text-xl font-black tracking-tight flex items-center gap-2 whitespace-nowrap">
-          IELTS VOCAB ARENA <span class="px-2 py-0.5 text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-md font-bold">PRO</span>
+          IELTS VOCAB ARENA <span class="hidden sm:inline px-2 py-0.5 text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-md font-bold">PRO</span>
         </h1>
         <p class="hidden sm:block text-xs text-slate-400">IELTS lug'atini yodlash va o'z vaqtida takrorlash</p>
       </div>
@@ -1035,7 +1109,7 @@
             <button id="home-review-btn" onclick="homePrimaryAction()" class="atlas-cta">
               <span id="home-review-btn-text">Boshlash</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <button onclick="switchTab('vocab')" class="atlas-ghost"><i class="fa-solid fa-gamepad"></i> O'yin o'ynash</button>
+            <button onclick="switchTab('vocab')" class="atlas-ghost" title="O'yin o'ynash"><i class="fa-solid fa-gamepad"></i> <span class="app-ghost-t">O'yin o'ynash</span></button>
           </div>
           <p id="home-mascot-say" hidden></p>
         </div>
@@ -1194,7 +1268,7 @@
         </div>
 
         <!-- 7 ta o'yin (JS orqali chiziladi) -->
-        <div id="games-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger wiggle-hover"></div>
+        <div id="games-list" class="grid grid-cols-2 lg:grid-cols-4 gap-4 stagger wiggle-hover"></div>
       </div>
 
       <!-- O'yin maydoni (Arena) -->
