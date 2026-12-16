@@ -138,6 +138,20 @@
       background: rgb(var(--accent)); box-shadow: 0 0 14px rgb(var(--accent));
     }
 
+    /* --- Kompyuterda pastki menyu: ekran pastida suzuvchi panel --- */
+    @media (min-width: 768px) {
+      nav.app-dock { left: 50% !important; right: auto !important; bottom: 1.25rem !important; width: 34rem; transform: translateX(-50%); border: 1px solid rgb(51 65 85 / .8); border-radius: 1.6rem; box-shadow: 0 24px 60px -20px rgba(0,0,0,.85); padding: .35rem .5rem; overflow: hidden; }
+      .app-dock > div { max-width: none; }
+      .app-dock .mnav-item { flex-direction: row; justify-content: center; gap: .55rem; padding: .8rem .4rem; font-size: 13px; border-radius: 1.2rem; }
+      .app-dock .mnav-item i { font-size: 1.05rem; }
+      .app-dock .mnav-item:hover { color: rgb(226 232 240); background: rgb(30 41 59 / .6); }
+      .app-dock .mnav-item.is-active { background: rgb(var(--accent) / .12); }
+      .app-dock .mnav-item.is-active i { transform: none; }
+      .app-dock .mnav-item.is-active::before { display: none; }
+      #fb-remind { bottom: 6.5rem !important; }
+      #toast-root { bottom: 6.5rem !important; }
+    }
+
     /* --- "Qanday ishlaydi" va qo'shish usuli kartalari --- */
     .step-card, .mode-card {
       position: relative; text-align: left; padding: 1.1rem; border-radius: 1.35rem;
@@ -691,7 +705,7 @@
   <script src="assets/i18n-ru.js"></script>
   <script src="assets/i18n.js"></script>
 </head>
-<body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-8 select-none">
+<body class="p-3 sm:p-6 md:p-8 pb-28 md:pb-32 select-none">
   <div id="boot" role="status" aria-live="polite" data-no-i18n>
     <div class="boot-stage" aria-hidden="true">
       <div class="boot-deck"><div class="boot-tilt">
@@ -840,7 +854,7 @@
   <main class="max-w-6xl mx-auto mt-6">
     
     <!-- NAVIGATSIYA (kompyuter): 4 ta aniq bo'lim -->
-    <nav class="hidden md:grid grid-cols-4 gap-3 mb-6">
+    <nav class="hidden" aria-hidden="true">
       <button data-tab="home" onclick="switchTab('home')" class="nav-card" style="--accent: 99 102 241">
         <span class="nav-ic"><i class="fa-solid fa-house"></i></span>
         <span class="min-w-0">
@@ -1212,7 +1226,7 @@
   </main>
 
   <!-- NAVIGATSIYA (telefon): pastki menyu -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800/80" style="padding-bottom: env(safe-area-inset-bottom)">
+  <nav class="app-dock fixed bottom-0 inset-x-0 z-40 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800/80" style="padding-bottom: env(safe-area-inset-bottom)">
     <div class="max-w-md mx-auto flex">
       <button data-tab="home" onclick="switchTab('home')" class="mnav-item" style="--accent: 129 140 248">
         <i class="fa-solid fa-house"></i><span>Bosh sahifa</span>
