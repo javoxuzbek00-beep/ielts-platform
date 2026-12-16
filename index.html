@@ -108,20 +108,20 @@
       background: rgba(15, 23, 42, .75); border: 1px solid rgb(30 41 59);
       transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;
     }
-    .nav-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent), .45); }
+    .nav-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .45); }
     .nav-card.is-active {
-      background: linear-gradient(135deg, rgba(var(--accent), .22), rgba(15, 23, 42, .92) 70%);
-      border-color: rgba(var(--accent), .65);
-      box-shadow: 0 14px 34px -14px rgba(var(--accent), .7);
+      background: linear-gradient(135deg, rgb(var(--accent) / .22), rgba(15, 23, 42, .92) 70%);
+      border-color: rgb(var(--accent) / .65);
+      box-shadow: 0 14px 34px -14px rgb(var(--accent) / .7);
     }
     .nav-ic {
       width: 2.7rem; height: 2.7rem; border-radius: .95rem; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
-      background: rgba(var(--accent), .15); color: rgb(var(--accent));
+      background: rgb(var(--accent) / .15); color: rgb(var(--accent));
       transition: background-color .25s, color .25s, box-shadow .25s, transform .25s;
     }
     .nav-card.is-active .nav-ic, .mode-card.is-active .nav-ic {
-      background: rgb(var(--accent)); color: #fff; box-shadow: 0 8px 20px -6px rgba(var(--accent), .8);
+      background: rgb(var(--accent)); color: #fff; box-shadow: 0 8px 20px -6px rgb(var(--accent) / .8);
     }
 
     /* --- Pastki menyu (telefon) --- */
@@ -155,16 +155,17 @@
     /* --- "Qanday ishlaydi" va qo'shish usuli kartalari --- */
     .step-card, .mode-card {
       position: relative; text-align: left; padding: 1.1rem; border-radius: 1.35rem;
-      background: rgba(2, 6, 23, .55); border: 1px solid rgb(30 41 59);
-      transition: transform .25s, border-color .25s, background .25s;
+      background: linear-gradient(160deg, rgb(var(--accent) / .13), rgb(var(--accent) / .03) 55%, rgba(17, 11, 30, .6));
+      border: 1px solid rgb(var(--accent) / .2);
+      transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;
     }
-    .step-card:hover, .mode-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent), .55); background: rgba(var(--accent), .07); }
+    .step-card:hover, .mode-card:hover { transform: translateY(-2px); border-color: rgb(var(--accent) / .55); box-shadow: 0 18px 36px -22px rgb(var(--accent) / .7); }
     .mode-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .mode-card.is-active { border-color: rgba(var(--accent), .7); background: linear-gradient(160deg, rgba(var(--accent), .2), rgba(2, 6, 23, .6)); }
+    .mode-card.is-active { border-color: rgb(var(--accent) / .7); background: linear-gradient(160deg, rgb(var(--accent) / .24), rgba(17, 11, 30, .6)); }
     .step-num {
       position: absolute; top: .9rem; right: .9rem; width: 1.6rem; height: 1.6rem; border-radius: 999px;
       display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 900;
-      background: rgba(var(--accent), .18); color: rgb(var(--accent));
+      background: rgb(var(--accent) / .18); color: rgb(var(--accent));
     }
 
     .section-enter { animation: slideUp .3s ease-out; }
@@ -174,21 +175,31 @@
       padding: .6rem .75rem; border-radius: .9rem; font-size: .75rem; font-weight: 800; color: rgb(148 163 184);
       transition: all .2s; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: .35rem;
     }
-    .scope-btn:hover { color: #fff; background: rgba(51, 65, 85, .5); }
-    .scope-btn.is-active { background: rgb(37 99 235); color: #fff; box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .8); }
+    .scope-btn:hover { color: #fff; background: rgba(63, 50, 86, .6); }
+    .scope-btn.is-active { background: #3f5fff; color: #fff; box-shadow: 0 8px 18px -8px rgba(63, 95, 255, .9); }
     .scope-count { font-size: .65rem; padding: .05rem .45rem; border-radius: 999px; background: rgba(255, 255, 255, .12); }
     .game-card {
       position: relative; text-align: left; padding: 1.25rem; border-radius: 1.5rem; display: flex; flex-direction: column;
-      background: rgba(15, 23, 42, .8); border: 1px solid rgb(30 41 59);
-      transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;
+      background: linear-gradient(155deg, rgb(var(--accent) / .24) 0%, rgb(var(--accent) / .07) 42%, rgb(27 20 48 / .9) 100%);
+      border: 1px solid rgb(var(--accent) / .26);
+      transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .25s, box-shadow .25s;
     }
-    .game-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent), .6); background: rgb(15 23 42); box-shadow: 0 18px 40px -18px rgba(var(--accent), .65); }
+    .game-card:hover { transform: translateY(-3px); border-color: rgb(var(--accent) / .65); box-shadow: 0 22px 44px -22px rgb(var(--accent) / .8); }
     .game-card .gc-ic {
       border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-      background: rgba(var(--accent), .15); color: rgb(var(--accent));
+      background: rgb(var(--accent)); color: #110b1e; box-shadow: 0 10px 22px -10px rgb(var(--accent) / .9);
     }
     .game-card .gc-title { color: #fff; }
-    .game-card:hover .gc-title { color: rgb(var(--accent)); }
+    .game-card .gc-tag { color: color-mix(in oklab, rgb(var(--accent)) 72%, white); }
+    .game-card:hover .gc-title { color: #fff; }
+    .game-card .gc-desc { color: #c9bcd9; }
+
+    /* --- Bo'lim panellari: har biri atlas ipining rangini oladi --- */
+    .thread-panel {
+      background: radial-gradient(120% 140% at 0% 0%, rgb(var(--accent) / .17), transparent 58%), rgb(27 20 48 / .85) !important;
+      border-color: rgb(var(--accent) / .24) !important;
+    }
+    .thread-panel .thread-h { color: color-mix(in oklab, rgb(var(--accent)) 70%, white); }
     .game-card.is-disabled { opacity: .5; }
     .match-card { transition: transform .15s, border-color .2s, background .2s; }
 
@@ -936,9 +947,9 @@
       </div>
 
       <!-- Bugungi vazifalar -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+      <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 86 120 255">
         <div class="flex items-center justify-between gap-3 mb-3">
-          <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-list-check text-violet-400 mr-1"></i> Bugungi vazifalar</span>
+          <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-list-check mr-1"></i> Bugungi vazifalar</span>
           <span class="text-[11px] font-bold text-slate-400">Tartib bilan bajaring</span>
         </div>
         <div id="home-missions" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
@@ -946,9 +957,9 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- Haftalik faollik -->
-        <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+        <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 255 159 28">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-fire text-orange-400 mr-1"></i> Haftalik faollik</span>
+            <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-fire mr-1"></i> Haftalik faollik</span>
             <span id="streak-big" class="text-xs font-black text-orange-300"></span>
           </div>
           <div id="week-dots" class="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2"></div>
@@ -956,9 +967,9 @@
         </div>
 
         <!-- Xotira salomatligi -->
-        <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
+        <div class="thread-panel p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl" style="--accent: 25 196 138">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] uppercase font-black tracking-widest text-slate-400"><i class="fa-solid fa-heart-pulse text-emerald-400 mr-1"></i> Xotira salomatligi</span>
+            <span class="thread-h text-[11px] uppercase font-black tracking-widest"><i class="fa-solid fa-heart-pulse mr-1"></i> Xotira salomatligi</span>
             <span id="mh-total" class="text-[11px] font-bold text-slate-400"></span>
           </div>
           <div id="mh-bar" class="mt-4 h-3 rounded-full bg-slate-800 overflow-hidden flex"></div>
@@ -986,29 +997,29 @@
           <h3 class="text-base sm:text-lg font-black text-white">Qanday ishlaydi? <span class="text-slate-400 font-bold text-sm">3 qadam</span></h3>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 stagger">
-          <button onclick="switchTab('add')" class="step-card group" style="--accent: 168 85 247">
+          <button onclick="switchTab('add')" class="step-card group" style="--accent: 160 118 255">
             <span class="step-num">1</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-list-check"></i></span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-list-check"></i></span>
             <span class="block font-black text-sm text-white mt-2">So'z qo'shing</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Ustoz bergan ro'yxatni joylang yoki kitob sahifasini suratga oling.</span>
           </button>
-          <button onclick="openReview(false)" class="step-card group" style="--accent: 249 115 22">
+          <button onclick="openReview(false)" class="step-card group" style="--accent: 255 159 28">
             <span class="step-num">2</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-rotate"></i></span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-rotate"></i></span>
             <span class="block font-black text-sm text-white mt-2">Har kuni takrorlang</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yodlangan so'zlarni qachon takrorlashni sayt o'zi hisoblaydi (1 → 3 → 8 → 20 kun...).</span>
           </button>
-          <button onclick="switchTab('vocab')" class="step-card group" style="--accent: 59 130 246">
+          <button onclick="switchTab('vocab')" class="step-card group" style="--accent: 86 120 255">
             <span class="step-num">3</span>
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(var(--accent), .15); color: rgb(var(--accent))"><i class="fa-solid fa-gamepad"></i></span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgb(var(--accent) / .15); color: rgb(var(--accent))"><i class="fa-solid fa-gamepad"></i></span>
             <span class="block font-black text-sm text-white mt-2">6 ta o'yinda yodlang</span>
             <span class="block text-xs text-slate-400 mt-1 leading-relaxed">Yangi so'zlar 6 ta o'yin orqali ketma-ket yodlanadi, keyin takrorlashga o'tadi.</span>
           </button>
         </div>
       </div>
 
-      <div class="p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center gap-4">
-        <span class="w-11 h-11 shrink-0 rounded-2xl bg-amber-300/10 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-comment-dots"></i></span>
+      <div class="thread-panel p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center gap-4" style="--accent: 255 198 26">
+        <span class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center" style="background: #ffc61a; color: #110b1e"><i class="fa-solid fa-comment-dots"></i></span>
         <div class="flex-1 min-w-0">
           <p class="font-black text-white text-sm">Taklif yoki xato bormi?</p>
           <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Saytni siz uchun yaxshilaymiz. Har bir xabarni o'qiymiz.</p>
@@ -2029,13 +2040,13 @@
     // O'YIN DVIGATELI (7 ta o'yin + Yodlash yo'li)
     // ==========================================
     const GAMES = [
-      { id: 'flashcards',       title: 'Flashcards',       short: 'Tanishish',  icon: 'fa-regular fa-clone',      accent: '59 130 246',  grad: 'from-blue-500 to-indigo-500',     shadow: '#1e3a8a', desc: "So'z, talaffuz, ta'rif va misol gap. Kartani aylantirib, so'z bilan bemalol tanishing.", min: 1 },
-      { id: 'matching',         title: 'Matching Pairs',   short: 'Juftlash',   icon: 'fa-solid fa-puzzle-piece', accent: '20 184 166',  grad: 'from-teal-500 to-emerald-500',    shadow: '#134e4a', desc: "So'zni ma'nosi bilan juftlang. Xatosiz ketma-ketlik combo beradi.", min: 2 },
-      { id: 'multiple-choice',  title: 'Multiple Choice',  short: 'Test',       icon: 'fa-solid fa-square-check', accent: '16 185 129',  grad: 'from-emerald-500 to-green-500',   shadow: '#064e3b', desc: "4 ta variantdan to'g'ri ma'noni toping. Xato qilsangiz — yana bitta imkoniyat.", min: 2 },
-      { id: 'fill-gap',         title: 'Fill The Gap',     short: 'Kontekst',   icon: 'fa-solid fa-pen-nib',      accent: '245 158 11',  grad: 'from-amber-500 to-orange-500',    shadow: '#78350f', desc: "IELTS uslubidagi matnni to'ldiring. Qiyinligi to'plam darajasiga (A1–C2) moslashadi.", min: 1 },
-      { id: 'typing-race',      title: 'Typing Race',      short: 'Yozish',     icon: 'fa-solid fa-keyboard',     accent: '99 102 241',  grad: 'from-indigo-500 to-violet-500',   shadow: '#312e81', desc: "Ma'nosiga qarab so'zni yozing. Yordam — faqat bosh harf.", min: 1 },
-      { id: 'sentence-builder', title: 'Sentence Builder', short: 'Gap tuzish', icon: 'fa-solid fa-cubes-stacked',accent: '217 70 239',  grad: 'from-fuchsia-500 to-pink-500',    shadow: '#701a75', desc: "Bo'laklardan gapni to'g'ri tartibda yig'ing. So'z kontekstda o'rganiladi.", min: 1 },
-      { id: 'word-rush',        title: 'Word Rush',        short: 'Tezlik',     icon: 'fa-solid fa-bolt',         accent: '244 63 94',   grad: 'from-rose-500 to-red-500',        shadow: '#881337', desc: "60 soniyalik poyga: juftlik to'g'rimi yoki xato? Ketma-ket to'g'ri javoblar ballni ko'paytiradi.", min: 2 }
+      { id: 'flashcards',       title: 'Flashcards',       short: 'Tanishish',  icon: 'fa-regular fa-clone',      accent: '86 120 255',  grad: 'from-blue-500 to-indigo-500',     shadow: '#1e3a8a', desc: "So'z, talaffuz, ta'rif va misol gap. Kartani aylantirib, so'z bilan bemalol tanishing.", min: 1 },
+      { id: 'matching',         title: 'Matching Pairs',   short: 'Juftlash',   icon: 'fa-solid fa-puzzle-piece', accent: '34 200 214',  grad: 'from-teal-500 to-emerald-500',    shadow: '#134e4a', desc: "So'zni ma'nosi bilan juftlang. Xatosiz ketma-ketlik combo beradi.", min: 2 },
+      { id: 'multiple-choice',  title: 'Multiple Choice',  short: 'Test',       icon: 'fa-solid fa-square-check', accent: '25 196 138',  grad: 'from-emerald-500 to-green-500',   shadow: '#064e3b', desc: "4 ta variantdan to'g'ri ma'noni toping. Xato qilsangiz — yana bitta imkoniyat.", min: 2 },
+      { id: 'fill-gap',         title: 'Fill The Gap',     short: 'Kontekst',   icon: 'fa-solid fa-pen-nib',      accent: '255 198 26',  grad: 'from-amber-500 to-orange-500',    shadow: '#78350f', desc: "IELTS uslubidagi matnni to'ldiring. Qiyinligi to'plam darajasiga (A1–C2) moslashadi.", min: 1 },
+      { id: 'typing-race',      title: 'Typing Race',      short: 'Yozish',     icon: 'fa-solid fa-keyboard',     accent: '160 118 255',  grad: 'from-indigo-500 to-violet-500',   shadow: '#312e81', desc: "Ma'nosiga qarab so'zni yozing. Yordam — faqat bosh harf.", min: 1 },
+      { id: 'sentence-builder', title: 'Sentence Builder', short: 'Gap tuzish', icon: 'fa-solid fa-cubes-stacked',accent: '255 96 168',  grad: 'from-fuchsia-500 to-pink-500',    shadow: '#701a75', desc: "Bo'laklardan gapni to'g'ri tartibda yig'ing. So'z kontekstda o'rganiladi.", min: 1 },
+      { id: 'word-rush',        title: 'Word Rush',        short: 'Tezlik',     icon: 'fa-solid fa-bolt',         accent: '255 112 76',   grad: 'from-rose-500 to-red-500',        shadow: '#881337', desc: "60 soniyalik poyga: juftlik to'g'rimi yoki xato? Ketma-ket to'g'ri javoblar ballni ko'paytiradi.", min: 2 }
     ];
     const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
     // Yodlash yo'li: 6 ta o'yin (Sentence Builder faqat erkin mashqda)
@@ -2237,15 +2248,15 @@
               <span class="gc-ic w-11 h-11"><i class="${g.icon}"></i></span>
             </div>
             <h3 class="gc-title font-black text-base mt-3.5 transition">${g.title}</h3>
-            <p class="text-[11px] font-bold uppercase tracking-wider mt-0.5" style="color: rgb(${g.accent})">${g.short}</p>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed flex-1">${g.desc}</p>
+            <p class="gc-tag text-[11px] font-bold uppercase tracking-wider mt-0.5">${g.short}</p>
+            <p class="gc-desc text-xs mt-2 leading-relaxed flex-1">${g.desc}</p>
             <div class="mt-4 flex items-center justify-between text-[11px] font-bold">
-              <span class="${ok ? 'text-slate-300' : 'text-rose-400'}">${ok ? count : `Kamida ${g.min} ta so'z kerak`}</span>
+              <span class="${ok ? 'text-white/80' : 'text-rose-300'}">${ok ? count : `Kamida ${g.min} ta so'z kerak`}</span>
               <i class="fa-solid fa-arrow-right opacity-0 group-hover:opacity-100 transition transform group-hover:translate-x-1" style="color: rgb(${g.accent})"></i>
             </div>
           </button>`;
       }).join('') + `
-        <div class="p-5 rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 flex flex-col justify-between gap-3">
+        <div class="thread-panel p-5 rounded-3xl border flex flex-col justify-between gap-3" style="--accent: 255 198 26">
           <div>
             <p class="text-base font-black text-white">${SCOPE_LABELS[usingFallback ? 'all' : gameScope]}</p>
             <p class="text-xs text-slate-400 mt-1 leading-relaxed">${pool.length} ta so'z · daraja <b class="text-amber-300">${deckLevel(deck)}</b>. ${usingFallback ? "Tanlangan doirada so'z kam — butun to'plam ishlatilmoqda." : "O'yinlar har safar so'zlarni aralashtirib beradi."}</p>
@@ -2332,7 +2343,7 @@
 
     function counterBadge(game, extra = '') {
       const g = GAME_BY_ID[game];
-      return `<span class="px-3 py-1 rounded-xl font-black text-xs border" style="color: rgb(${g.accent}); background: rgba(${g.accent}, .1); border-color: rgba(${g.accent}, .3)">${Math.min(currentIndex + 1, totalQuestions)} / ${totalQuestions}</span>${extra}`;
+      return `<span class="px-3 py-1 rounded-xl font-black text-xs border" style="color: rgb(${g.accent}); background: rgb(${g.accent} / .1); border-color: rgb(${g.accent} / .3)">${Math.min(currentIndex + 1, totalQuestions)} / ${totalQuestions}</span>${extra}`;
     }
 
     function closeGameArena() {
@@ -3635,7 +3646,7 @@
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-sm border-2 transition ${done
                   ? 'bg-emerald-500 border-emerald-400 text-white'
                   : active ? 'text-white scale-110 bounce-in' : 'bg-slate-900 border-slate-800 text-slate-600'}"
-                  style="${active ? `background: rgb(${g.accent}); border-color: rgba(255,255,255,.35); box-shadow: 0 0 18px rgba(${g.accent}, .6)` : ''}">
+                  style="${active ? `background: rgb(${g.accent}); border-color: rgba(255,255,255,.35); box-shadow: 0 0 18px rgb(${g.accent} / .6)` : ''}">
                   <i class="${done ? 'fa-solid fa-check' : g.icon}"></i>
                 </div>
                 <span class="hidden sm:block text-[10px] font-black truncate ${active ? 'text-white' : done ? 'text-emerald-400' : 'text-slate-600'}">${g.short}</span>
@@ -3665,7 +3676,7 @@
         skipRecord: true,
         noScore: opts.noScore,
         extra: `${opts.extra || ''}${lowNote}
-          <div class="p-3 rounded-2xl border-2 flex items-center gap-3 text-left" style="border-color: rgba(${next.accent}, .4); background: rgba(${next.accent}, .1)">
+          <div class="p-3 rounded-2xl border-2 flex items-center gap-3 text-left" style="border-color: rgb(${next.accent} / .4); background: rgb(${next.accent} / .1)">
             <span class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background: rgb(${next.accent})"><i class="${next.icon}"></i></span>
             <div class="min-w-0"><p class="text-[11px] uppercase font-black text-slate-400">Keyingi bosqich</p><p class="text-sm font-black text-white truncate">${next.title} · ${next.short}</p></div>
           </div>`,
@@ -3787,7 +3798,7 @@
                   const pct = r && !r.skipped && !r.info && r.total ? Math.round(r.correct / r.total * 100) : null;
                   const label = r && r.info ? '✓' : pct === null ? '—' : pct + '%';
                   const alpha = r && r.info ? .6 : pct === null ? .15 : .25 + (pct / 100) * .6;
-                  return `<div class="text-center"><div class="h-9 rounded-lg flex items-center justify-center text-xs text-white" style="background: rgba(${g.accent}, ${alpha})"><i class="${g.icon}"></i></div><p class="text-[9px] font-black mt-1 ${pct !== null && pct < 60 ? 'text-rose-300' : 'text-slate-300'}">${label}</p></div>`;
+                  return `<div class="text-center"><div class="h-9 rounded-lg flex items-center justify-center text-xs text-white" style="background: rgb(${g.accent} / ${alpha})"><i class="${g.icon}"></i></div><p class="text-[9px] font-black mt-1 ${pct !== null && pct < 60 ? 'text-rose-300' : 'text-slate-300'}">${label}</p></div>`;
                 }).join('')}
               </div>
               ${streakUp ? `<p class="text-xs font-black text-orange-300 mt-3">🔥 Streak: ${currentStreak()} kun!</p>` : ''}
@@ -4468,24 +4479,24 @@
       const missions = document.getElementById('home-missions');
       if (missions) {
         const row = (icon, accent, title, sub, state, action) => `
-          <button onclick="${action}" class="w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition hover:-translate-y-0.5 ${state === 'done' ? 'bg-emerald-950/40 border-emerald-500/30' : state === 'now' ? 'border-white/20 bg-white/5' : 'bg-slate-950/40 border-slate-800'}">
-            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${state === 'done' ? 'bg-emerald-500 text-white' : ''}" style="${state === 'done' ? '' : `background: rgba(${accent}, .18); color: rgb(${accent})`}">
+          <button onclick="${action}" class="w-full flex items-center gap-3 p-3 rounded-2xl border-2 text-left transition hover:-translate-y-0.5 ${state === 'done' ? 'bg-emerald-950/40 border-emerald-500/30' : ''}" style="${state === 'done' ? '' : state === 'now' ? `background: linear-gradient(135deg, rgb(${accent} / .2), rgb(${accent} / .05)); border-color: rgb(${accent} / .6)` : `background: rgb(${accent} / .06); border-color: rgb(${accent} / .2)`}">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${state === 'done' ? 'bg-emerald-500 text-white' : ''}" style="${state === 'done' ? '' : state === 'now' ? `background: rgb(${accent}); color: #110b1e` : `background: rgb(${accent} / .18); color: rgb(${accent})`}">
               <i class="${state === 'done' ? 'fa-solid fa-check' : icon}"></i>
             </span>
             <span class="min-w-0 flex-1">
               <span class="block text-sm font-black ${state === 'done' ? 'text-emerald-300 line-through decoration-2' : 'text-white'}">${title}</span>
               <span class="block text-[11px] text-slate-400 truncate">${sub}</span>
             </span>
-            ${state === 'now' ? `<span class="text-[10px] font-black px-2 py-1 rounded-lg text-white shrink-0" style="background: rgb(${accent})">HOZIR</span>` : ''}
+            ${state === 'now' ? `<span class="text-[10px] font-black px-2 py-1 rounded-lg shrink-0" style="background: rgb(${accent}); color: #110b1e">HOZIR</span>` : ''}
           </button>`;
         const reviewState = plan.queue.length ? 'now' : 'done';
         const learnState = plan.news.length ? (plan.queue.length ? 'next' : 'now') : (plan.day.news ? 'done' : 'skip');
         missions.innerHTML = !plan.totalWords ? '' : [
-          row('fa-solid fa-rotate', '249 115 22', '1. Takrorlash', plan.queue.length ? `${plan.dueDecks.length} ta to'plam · ${plan.queue.length} ta so'z` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
+          row('fa-solid fa-rotate', '255 159 28', '1. Takrorlash', plan.queue.length ? `${plan.dueDecks.length} ta to'plam · ${plan.queue.length} ta so'z` : (plan.day.reviews ? `${plan.day.reviews} ta takrorlandi` : "Bugun takrorlash yo'q"), reviewState, 'openReview(true)'),
           learnState === 'skip'
-            ? row('fa-solid fa-graduation-cap', '139 92 246', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
-            : row('fa-solid fa-graduation-cap', '139 92 246', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 6 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
-          row('fa-solid fa-gamepad', '59 130 246', '3. Erkin mashq', "Ixtiyoriy · xato qilingan so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
+            ? row('fa-solid fa-graduation-cap', '86 120 255', '2. Yangi so\'zlar', "Yangi ro'yxat qo'shing", 'next', "switchTab('add')")
+            : row('fa-solid fa-graduation-cap', '86 120 255', "2. Yangi so'zlarni yodlash", plan.news.length ? `${plan.news.length} ta so'z · 6 ta o'yinda` : `${plan.day.news} ta so'z yodlandi`, learnState, 'homePrimaryAction()'),
+          row('fa-solid fa-gamepad', '25 196 138', '3. Erkin mashq', "Ixtiyoriy · xato qilingan so'zlarni o'yinda mustahkamlang", 'next', "switchTab('vocab')")
         ].join('');
       }
 
